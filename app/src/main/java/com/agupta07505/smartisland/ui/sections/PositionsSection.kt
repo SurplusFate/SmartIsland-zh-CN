@@ -89,14 +89,14 @@ fun PositionsSection(
     var localShadowElevation by remember(settings.shadowElevation) { mutableFloatStateOf(settings.shadowElevation) }
 
     val screenWidthDp = configuration.screenWidthDp.toFloat()
-    val calculatedLeftX = (-(screenWidthDp / 2f - 40f)).coerceIn(
-        SmartIslandSettings.MIN_X_OFFSET,
-        -30f
-    )
-    val calculatedRightX = ((screenWidthDp / 2f - 40f)).coerceIn(
-        30f,
-        SmartIslandSettings.MAX_X_OFFSET
-    )
+    // Preset geometry scales with the screen width so narrow and wide devices look alike.
+    val centerPreset = PresetGeometry.center(screenWidthDp)
+    val widePreset = PresetGeometry.wide(screenWidthDp)
+    val leftCornerPreset = PresetGeometry.corner(screenWidthDp, -1)
+    val rightCornerPreset = PresetGeometry.corner(screenWidthDp, 1)
+    val notchPreset = PresetGeometry.notch(screenWidthDp)
+    val calculatedLeftX = leftCornerPreset.xOffset
+    val calculatedRightX = rightCornerPreset.xOffset
 
     Column(
         modifier = Modifier
@@ -123,10 +123,10 @@ fun PositionsSection(
                             scope.launch {
                                 repository.setEnableNotchMode(false)
                                 repository.setPosition(
-                                    width = 112f,
-                                    height = 34f,
-                                    xOffset = 0f,
-                                    yOffset = 10f
+                                    width = centerPreset.width,
+                                    height = centerPreset.height,
+                                    xOffset = centerPreset.xOffset,
+                                    yOffset = centerPreset.yOffset
                                 )
                                 repository.setCornerRadius(20f)
                             }
@@ -165,10 +165,10 @@ fun PositionsSection(
                             scope.launch {
                                 repository.setEnableNotchMode(true)
                                 repository.setPosition(
-                                    width = 175f,
-                                    height = 35f,
-                                    xOffset = 0f,
-                                    yOffset = 0f
+                                    width = notchPreset.width,
+                                    height = notchPreset.height,
+                                    xOffset = notchPreset.xOffset,
+                                    yOffset = notchPreset.yOffset
                                 )
                                 repository.setCornerRadius(20f)
                             }
@@ -242,7 +242,7 @@ fun PositionsSection(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    val isCenterSelected = abs(settings.xOffset) < 5f && abs(settings.width - 112f) < 8f
+                    val isCenterSelected = abs(settings.xOffset) < 5f && abs(settings.width - centerPreset.width) < 8f
                     PresetChipItem(
                         title = stringResource(R.string.preset_center_hole),
                         icon = Icons.Rounded.CenterFocusStrong,
@@ -250,10 +250,10 @@ fun PositionsSection(
                         onClick = {
                             scope.launch {
                                 repository.setPosition(
-                                    width = 112f,
-                                    height = 34f,
-                                    xOffset = 0f,
-                                    yOffset = 10f
+                                    width = centerPreset.width,
+                                    height = centerPreset.height,
+                                    xOffset = centerPreset.xOffset,
+                                    yOffset = centerPreset.yOffset
                                 )
                                 repository.setCornerRadius(20f)
                             }
@@ -262,7 +262,7 @@ fun PositionsSection(
                         modifier = Modifier.weight(1f)
                     )
 
-                    val isWideSelected = abs(settings.xOffset) < 5f && abs(settings.width - 150f) < 8f
+                    val isWideSelected = abs(settings.xOffset) < 5f && abs(settings.width - widePreset.width) < 8f
                     PresetChipItem(
                         title = stringResource(R.string.preset_wide_island),
                         icon = Icons.Rounded.FitScreen,
@@ -270,10 +270,10 @@ fun PositionsSection(
                         onClick = {
                             scope.launch {
                                 repository.setPosition(
-                                    width = 150f,
-                                    height = 38f,
-                                    xOffset = 0f,
-                                    yOffset = 12f
+                                    width = widePreset.width,
+                                    height = widePreset.height,
+                                    xOffset = widePreset.xOffset,
+                                    yOffset = widePreset.yOffset
                                 )
                                 repository.setCornerRadius(22f)
                             }
@@ -287,7 +287,7 @@ fun PositionsSection(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    val isLeftSelected = settings.xOffset < -30f
+                    val isLeftSelected = settings.xOffset < -30f && abs(settings.width - leftCornerPreset.width) < 8f
                     PresetChipItem(
                         title = stringResource(R.string.preset_left_corner),
                         icon = Icons.AutoMirrored.Rounded.AlignHorizontalLeft,
@@ -295,10 +295,10 @@ fun PositionsSection(
                         onClick = {
                             scope.launch {
                                 repository.setPosition(
-                                    width = 105f,
-                                    height = 34f,
-                                    xOffset = calculatedLeftX,
-                                    yOffset = 10f
+                                    width = leftCornerPreset.width,
+                                    height = leftCornerPreset.height,
+                                    xOffset = leftCornerPreset.xOffset,
+                                    yOffset = leftCornerPreset.yOffset
                                 )
                                 repository.setCornerRadius(20f)
                             }
@@ -307,7 +307,7 @@ fun PositionsSection(
                         modifier = Modifier.weight(1f)
                     )
 
-                    val isRightSelected = settings.xOffset > 30f
+                    val isRightSelected = settings.xOffset > 30f && abs(settings.width - rightCornerPreset.width) < 8f
                     PresetChipItem(
                         title = stringResource(R.string.preset_right_corner),
                         icon = Icons.AutoMirrored.Rounded.AlignHorizontalRight,
@@ -315,10 +315,10 @@ fun PositionsSection(
                         onClick = {
                             scope.launch {
                                 repository.setPosition(
-                                    width = 105f,
-                                    height = 34f,
-                                    xOffset = calculatedRightX,
-                                    yOffset = 10f
+                                    width = rightCornerPreset.width,
+                                    height = rightCornerPreset.height,
+                                    xOffset = rightCornerPreset.xOffset,
+                                    yOffset = rightCornerPreset.yOffset
                                 )
                                 repository.setCornerRadius(20f)
                             }
