@@ -56,6 +56,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import androidx.compose.runtime.collectAsState
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.conflate
@@ -201,6 +202,29 @@ class SmartIslandOverlayService : AccessibilityService() {
         }
     )
 
+    /**
+     * Watches the keyguard for the locked -> unlocked edge.
+     *
+     * The unlock itself has to be noticed while the scanner is up, and no event is delivered at
+     * that moment on every ROM. A short poll of KeyguardManager.isKeyguardLocked is enough, and it
+     * works no matter what the vendor's face service logs.
+     */
+    private fun startKeyguardUnlockWatch() {
+        if (keyguardUnlockWatchJob?.isActive == true) return
+        keyguardUnlockWatchJob = serviceScope.launch {
+            val keyguard = getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+            var wasLocked = keyguard?.isKeyguardLocked == true
+            while (isActive) {
+                kotlinx.coroutines.delay(KEYGUARD_UNLOCK_POLL_MS)
+                val locked = keyguard?.isKeyguardLocked == true
+                if (wasLocked && !locked) {
+                    faceUnlockCoordinator.onKeyguardUnlocked(android.os.SystemClock.elapsedRealtime())
+                }
+                wasLocked = locked
+            }
+        }
+    }
+
     private fun handleMiuiAppLock(event: com.agupta07505.smartisland.util.MiuiAppLockEvent) {
         val now = android.os.SystemClock.elapsedRealtime()
         when (event) {
@@ -254,6 +278,7 @@ class SmartIslandOverlayService : AccessibilityService() {
     }
 
     private var lastFaceUnlockConfig: String? = null
+    private var keyguardUnlockWatchJob: kotlinx.coroutines.Job? = null
 
     private val screenStateReceiver = object : android.content.BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -321,6 +346,12 @@ class SmartIslandOverlayService : AccessibilityService() {
             val keyguardManager = getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
             val locked = keyguardManager?.isKeyguardLocked == true
             if (isLockScreenActive != locked) {
+                // Locked -> unlocked while the island was scanning: the face unlock happened.
+                // This is the signal that works on every ROM, including the ones whose face
+                // service logs nothing (ASUS/ANC).
+                if (!locked && isLockScreenActive) {
+                    faceUnlockCoordinator.onKeyguardUnlocked(android.os.SystemClock.elapsedRealtime())
+                }
                 isLockScreenActive = locked
                 if (locked) viewModel.closeWidgetIsland(snap = true)
                 updateWindowLayoutParams(isWindowExpanded, viewModel.displaySettings.value)
@@ -751,6 +782,9 @@ class SmartIslandOverlayService : AccessibilityService() {
             return
         }
         viewModel = initializedViewModel
+        // Watch the keyguard for the unlock edge: the face unlock has to be noticed the moment it
+        // happens, and no event is delivered then on every ROM.
+        startKeyguardUnlockWatch()
         lastConfigOrientation = resources.configuration.orientation
         refreshOrientation()
         registerRotationListener()
@@ -2250,6 +2284,8 @@ class SmartIslandOverlayService : AccessibilityService() {
         private const val WIDGET_ISLAND_EVENT_GRACE_MS = 500L
         private const val INPUT_METHOD_CACHE_MS = 60_000L
         private const val KEYGUARD_POLL_MS = 1_000L
+        /** How often the keyguard is polled for the locked -> unlocked edge. */
+        private const val KEYGUARD_UNLOCK_POLL_MS = 200L
         private const val WINDOW_REFRESH_MIN_MS = 120L
         private const val SETTLE_SCAN_FIRST_MS = 400L
         private const val SETTLE_SCAN_SECOND_MS = 1_100L

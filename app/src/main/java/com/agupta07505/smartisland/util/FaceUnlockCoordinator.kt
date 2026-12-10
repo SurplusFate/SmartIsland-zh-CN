@@ -119,8 +119,13 @@ class FaceUnlockCoordinator(private val out: Output) {
         if (!enabled || !locked || out.isScanning()) return
         val startedByLog = pendingStartAt != NONE && now - pendingStartAt <= START_LEAD_MS
         pendingStartAt = NONE
-        val startLinesTrusted = startLineSeenAt != NONE && now - startLineSeenAt in 0..START_TRUST_MS
-        if (startedByLog || !(faceOnly && startLinesTrusted)) beginScan(now)
+        // Scan on the locked screen even when the "recognition started" line was never seen.
+        //
+        // Some ROMs (ASUS/ANC) log no verdict and no start line at all — the face service only
+        // talks to the system over a binder — so waiting for a trusted start line meant the island
+        // never scanned and therefore never showed an unlock. The unlock itself is detected by the
+        // keyguard state change (see onKeyguardUnlocked), which does not depend on any log.
+        beginScan(now)
     }
 
     fun onScreenOff() {
@@ -165,6 +170,30 @@ class FaceUnlockCoordinator(private val out: Output) {
                 }
             }
         }
+    }
+
+    /**
+     * The keyguard went from locked to unlocked while the island was scanning.
+     *
+     * Some ROMs (ASUS/ANC, for one) log no unlock verdict at all — the face service only talks to
+     * the system over a binder, so there is nothing for the log matcher to read. But the keyguard
+     * state itself always changes, and ACTION_USER_PRESENT always arrives. So the state change is
+     * the reliable signal, and it does not depend on any vendor's log wording.
+     *
+     * In face-only mode this is what makes the island react at all.
+     */
+    fun onKeyguardUnlocked(now: Long) {
+        if (appScanning) return
+        if (!enabled || !out.isScanning()) {
+            resetUnlock()
+            return
+        }
+        if (accepted) {
+            resetUnlock()
+            return
+        }
+        // The unlock happened while the scanner was up: that is the face unlock we were waiting for.
+        acceptNow()
     }
 
     fun onLog(event: FaceUnlockLogEvent, now: Long, strong: Boolean = true, fromApp: Boolean = false) {
