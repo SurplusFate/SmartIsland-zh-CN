@@ -165,6 +165,11 @@ data class SmartIslandSettings(
      * is put away.
      */
     val contentPillSameAsIdle: Boolean = false,
+    /**
+     * With a card on it, the pill takes the card's own width instead of a share of its idle width.
+     * The card knows how wide its content wants to be; the pill follows it.
+     */
+    val contentPillMatchCard: Boolean = false,
     val contentPillWidthPercent: Float = DEFAULT_CONTENT_PILL_PERCENT,
     /**
      * Landscape: the pill with a card on it against the pill that only carries the idle widgets (the landscape
@@ -580,6 +585,7 @@ data class SmartIslandSettings(
         settingsObj.put("idleOffAfterLongPressLandscape", idleOffAfterLongPressLandscape)
         settingsObj.put("idleOffWhenStored", idleOffWhenStored)
         settingsObj.put("contentPillSameAsIdle", contentPillSameAsIdle)
+        settingsObj.put("contentPillMatchCard", contentPillMatchCard)
         settingsObj.put("islandExemptApps", JSONArray().also { a -> islandExemptApps.forEach { a.put(it) } })
         settingsObj.put("islandExemptAppsLandscape", JSONArray().also { a -> islandExemptAppsLandscape.forEach { a.put(it) } })
         settingsObj.put("islandExemptAppsStatic", JSONArray().also { a -> islandExemptAppsStatic.forEach { a.put(it) } })
@@ -1032,6 +1038,7 @@ data class SmartIslandSettings(
                 idleOffAfterLongPressLandscape = obj.optBoolean("idleOffAfterLongPressLandscape", defaults.idleOffAfterLongPressLandscape),
                 idleOffWhenStored = obj.optBoolean("idleOffWhenStored", defaults.idleOffWhenStored),
                 contentPillSameAsIdle = obj.optBoolean("contentPillSameAsIdle", defaults.contentPillSameAsIdle),
+                contentPillMatchCard = obj.optBoolean("contentPillMatchCard", defaults.contentPillMatchCard),
                 islandExemptApps = safeStringSet("islandExemptApps", defaults.islandExemptApps),
                 islandExemptAppsLandscape = safeStringSet("islandExemptAppsLandscape", defaults.islandExemptAppsLandscape),
                 islandExemptAppsStatic = safeStringSet("islandExemptAppsStatic", defaults.islandExemptAppsStatic),

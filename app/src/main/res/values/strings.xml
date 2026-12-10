@@ -3787,4 +3787,6 @@
     <string name="color_red">Red</string>
     <string name="content_pill_actual_width">%1$d dp（%2$d dp）</string>
     <string name="content_pill_room_hint">药丸撑到最宽也只能到这么宽：再宽就会超出屏幕（或被拉回屏幕边缘）。</string>
+    <string name="content_pill_match_card_title">Follow the card width</string>
+    <string name="content_pill_match_card_desc">With a card on it, the pill takes the width the card needs, so a long message is shown in full.</string>
 </resources>

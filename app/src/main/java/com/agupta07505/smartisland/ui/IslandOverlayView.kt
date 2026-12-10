@@ -72,6 +72,8 @@ fun IslandOverlayView(
      */
     tickPillHold: Boolean = false,
     onTickPillHold: (Boolean) -> Unit = {},
+    /** The shown card's natural content width, reported back so the pill can take it (match-the-card). */
+    onCardNaturalWidthMeasured: (Float) -> Unit = {},
     modifier: Modifier = Modifier,
     isInputActive: Boolean = false,
     onReplyStateChanged: (Boolean) -> Unit = {},
@@ -517,6 +519,7 @@ fun IslandOverlayView(
                 onNaturalWidthMeasured = { measured ->
                     if (measured > 0f && kotlin.math.abs(measured - naturalContentWidthDp) > NATURAL_WIDTH_SAME_DP) {
                         naturalContentWidthDp = measured
+                        onCardNaturalWidthMeasured(measured)
                     }
                 },
                 onSplitCardWidthMeasured = { measured ->

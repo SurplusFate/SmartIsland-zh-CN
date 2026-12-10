@@ -203,6 +203,7 @@ fun OverlayIsland(
             )
     ) {
     IslandOverlayView(
+        onCardNaturalWidthMeasured = { viewModel.reportCardNaturalWidth(notifications.getOrNull(selectedIndex)?.key, it) },
         settings = settings,
         expanded = expanded && !quiet,
         // The Open Apps shortcut shows the quick-launch grid, which is what the island draws for an empty list.

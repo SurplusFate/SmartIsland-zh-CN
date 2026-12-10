@@ -506,14 +506,43 @@ class IslandViewModel(
      * corner pill). The overlay window, its touch region and the island view read this one; everything in this class keeps
      * reading [settings] (the cards depend on it, so using this flow there would be circular).
      */
+    /**
+     * The natural width of the shown card's content, reported by the card itself (0 until measured).
+     * With "match the card" on, the pill takes this width when a card is on it.
+     */
+    val cardNaturalWidth = MutableStateFlow(0f)
+
+    /**
+     * Reports the shown card's natural width. The pill may take that width, which changes the card's
+     * own container, so the report is damped: a new value only lands when it differs enough, and the
+     * card's key is remembered so a different card starts from a clean slate.
+     */
+    private var reportedCardKey: String? = null
+    fun reportCardNaturalWidth(key: String?, widthDp: Float) {
+        if (widthDp <= 0f) return
+        if (key != reportedCardKey) {
+            reportedCardKey = key
+            cardNaturalWidth.value = 0f
+        }
+        if (kotlin.math.abs(widthDp - cardNaturalWidth.value) > CARD_NATURAL_WIDTH_EPSILON_DP) {
+            cardNaturalWidth.value = widthDp
+        }
+    }
+
     val displaySettings: StateFlow<SmartIslandSettings> = combine(
         settingsRepo.settings,
         orientation,
         visibleNotifications,
-        landscapeWidgetPill
-    ) { raw, state, cards, widgetPill ->
+        landscapeWidgetPill,
+        cardNaturalWidth
+    ) { raw, state, cards, widgetPill, naturalWidth ->
         // The landscape widget pill keeps the collapsed pill's geometry while no card is on the island.
-        raw.forOrientation(state, hasContent = pillOnIsland(cards.isNotEmpty(), widgetPill), hasCards = cards.isNotEmpty())
+        raw.forOrientation(
+            state,
+            hasContent = pillOnIsland(cards.isNotEmpty(), widgetPill),
+            hasCards = cards.isNotEmpty(),
+            cardNaturalWidthDp = naturalWidth
+        )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Eagerly,
@@ -1563,3 +1592,6 @@ class IslandViewModel(
         }
     }
 }
+
+/** The measured natural width only counts as a change when it moved by more than this (dp). */
+private const val CARD_NATURAL_WIDTH_EPSILON_DP = 0.5f

@@ -32,9 +32,17 @@ fun SmartIslandSettings.forOrientation(
     state: OrientationState,
     hasContent: Boolean = false,
     /** A card is on the island (the pill may also be on it only to carry the idle widgets: [hasContent] without cards). */
-    hasCards: Boolean = hasContent
+    hasCards: Boolean = hasContent,
+    /**
+     * The natural width of the shown card's content (0 until the card measured it).
+     * Used when the pill is set to take the card's own width.
+     */
+    cardNaturalWidthDp: Float = 0f
 ): SmartIslandSettings {
-    if (!state.isLandscape) return if (hasContent) withContentPillWidth(state.screenWidthDp) else this
+    if (!state.isLandscape) {
+        if (!hasContent) return this
+        return withContentPillWidth(state.screenWidthDp, cardNaturalWidthDp)
+    }
 
     val base = copy(
         disabledEvents = disabledEventsLandscape,
@@ -112,8 +120,8 @@ fun SmartIslandSettings.forOrientation(
  * Portrait collapsed cutout with a card on it: the idle width stretched to
  * [SmartIslandSettings.contentPillWidthPercent], unless "same as idle" is on.
  */
-fun SmartIslandSettings.withContentPillWidth(screenWidthDp: Float): SmartIslandSettings {
-    val stretched = contentPillWidthDp(screenWidthDp)
+fun SmartIslandSettings.withContentPillWidth(screenWidthDp: Float, cardNaturalWidthDp: Float = 0f): SmartIslandSettings {
+    val stretched = contentPillWidthDp(screenWidthDp, cardNaturalWidthDp)
     return if (stretched == width) this else copy(width = stretched)
 }
 
@@ -144,12 +152,17 @@ private fun contentRoomDp(screenWidthDp: Float, xOffsetDp: Float, baseWidthDp: F
 fun SmartIslandSettings.contentRoomDpForScreen(screenWidthDp: Float): Float =
     contentRoomDp(screenWidthDp, xOffset, width)
 
-fun SmartIslandSettings.contentPillWidthDp(screenWidthDp: Float): Float {
+fun SmartIslandSettings.contentPillWidthDp(screenWidthDp: Float, cardNaturalWidthDp: Float = 0f): Float {
     if (contentPillSameAsIdle) return width
+    val room = contentRoomDp(screenWidthDp, xOffset, width)
+    // "Match the card": the pill takes the width the card's content actually wants, so a long message
+    // is shown in full instead of being squeezed into a narrow strip.
+    if (contentPillMatchCard && cardNaturalWidthDp > 0f) {
+        return cardNaturalWidthDp.coerceAtMost(room).coerceAtLeast(width)
+    }
     val percent = if (contentPillWidthPercent.isNaN()) SmartIslandSettings.DEFAULT_CONTENT_PILL_PERCENT
     else contentPillWidthPercent.coerceIn(SmartIslandSettings.MIN_CONTENT_PILL_PERCENT, SmartIslandSettings.MAX_CONTENT_PILL_PERCENT)
     val wanted = width * percent / 100f
-    val room = contentRoomDp(screenWidthDp, xOffset, width)
     return wanted.coerceAtMost(room).coerceAtLeast(width)
 }
 

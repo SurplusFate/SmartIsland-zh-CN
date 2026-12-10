@@ -171,6 +171,7 @@ class SmartIslandSettingsRepository(private val context: Context) {
         val IdleOffAfterLongPress = booleanPreferencesKey("idle_off_after_long_press")
         val IdleOffAfterLongPressLandscape = booleanPreferencesKey("idle_off_after_long_press_landscape")
         val ContentPillSameAsIdle = booleanPreferencesKey("content_pill_same_as_idle")
+        val ContentPillMatchCard = booleanPreferencesKey("content_pill_match_card")
         val ContentPillWidthPercent = floatPreferencesKey("content_pill_width_percent")
         val IslandExemptApps = stringSetPreferencesKey("island_exempt_apps")
         val IslandExemptAppsLandscape = stringSetPreferencesKey("island_exempt_apps_landscape")
@@ -489,6 +490,7 @@ class SmartIslandSettingsRepository(private val context: Context) {
                 idleOffAfterLongPressLandscape = prefs[Keys.IdleOffAfterLongPressLandscape] ?: defaults.idleOffAfterLongPressLandscape,
                 idleOffWhenStored = prefs[Keys.IdleOffWhenStored] ?: defaults.idleOffWhenStored,
                 contentPillSameAsIdle = prefs[Keys.ContentPillSameAsIdle] ?: defaults.contentPillSameAsIdle,
+                contentPillMatchCard = prefs[Keys.ContentPillMatchCard] ?: defaults.contentPillMatchCard,
                 islandExemptApps = prefs[Keys.IslandExemptApps]
                     ?.filter { it.isNotBlank() && it.length <= MAX_PACKAGE_NAME_LENGTH }?.toSet() ?: defaults.islandExemptApps,
                 islandExemptAppsLandscape = prefs[Keys.IslandExemptAppsLandscape]
@@ -1058,6 +1060,10 @@ class SmartIslandSettingsRepository(private val context: Context) {
             it[Keys.IslandExemptApps] = off + packageName
         }
     }
+    suspend fun setContentPillMatchCard(value: Boolean) = editSafely {
+        it[Keys.ContentPillMatchCard] = value
+    }
+
     suspend fun setContentPillSameAsIdle(landscape: Boolean, value: Boolean) = editSafely {
         it[if (landscape) Keys.ContentPillSameAsIdleLandscape else Keys.ContentPillSameAsIdle] = value
     }

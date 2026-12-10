@@ -484,17 +484,18 @@ fun PositionsSection(
                     )
                 }
                 if (!settings.contentPillSameAsIdle) {
+                    // 有卡片时药丸撑多宽：按默认宽度的百分比，百分比再高也超不出药丸所在位置的空间。
+                    val contentRoom = settings.contentRoomDpForScreen(screenWidthDp)
                     SliderSettingItem(
                         label = stringResource(R.string.slider_content_pill_width),
                         value = localContentPercent,
                         range = SmartIslandSettings.MIN_CONTENT_PILL_PERCENT..SmartIslandSettings.MAX_CONTENT_PILL_PERCENT,
                         suffix = "%",
                         step = 5f,
-                        // 显示实际能撑到多宽：百分比再高，也超不出药丸所在位置的空间。
+                        // 显示实际能撑到多宽；被位置卡住时同时显示「想要 / 实际」。
                         valueText = { percent ->
                             val wanted = settings.width * percent / 100f
-                            val room = settings.contentRoomDpForScreen(screenWidthDp)
-                            val actual = wanted.coerceAtMost(room)
+                            val actual = wanted.coerceAtMost(contentRoom)
                             "${
                                 if (actual >= wanted) "${wanted.roundToInt()} dp"
                                 else "${actual.roundToInt()} / ${wanted.roundToInt()} dp"
@@ -509,6 +510,29 @@ fun PositionsSection(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(bottom = 4.dp)
                     )
+                    // 「与卡片同宽」：有卡片时药丸不额外撑开，就用卡片自己的宽度。
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.content_pill_match_card_title),
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = stringResource(R.string.content_pill_match_card_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Switch(
+                            checked = settings.contentPillMatchCard,
+                            onCheckedChange = { scope.launch { repository.setContentPillMatchCard(it) } }
+                        )
+                    }
                 }
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
 
