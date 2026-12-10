@@ -30,6 +30,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.getValue
+import com.agupta07505.smartisland.util.collapsedPillWidthDp
 
 /**
  * The separate round tap target for the idle dot (a capsule in portrait, where it is as wide as the idle pill). Draws
@@ -104,13 +105,17 @@ internal fun PortraitPillCenterTarget(
 @Composable
 internal fun rememberExpandedCloseZone(
     settings: com.agupta07505.smartisland.data.SmartIslandSettings,
-    isLandscape: Boolean
+    isLandscape: Boolean,
+    /** The camera hole's own width (dp); 0 when there is none. */
+    rawCutoutWidthDp: Float = 0f
 ): com.agupta07505.smartisland.model.ExpandedCloseZone {
     val context = androidx.compose.ui.platform.LocalContext.current
     val configuration = androidx.compose.ui.platform.LocalConfiguration.current
     val cutout = remember(context, configuration) { com.agupta07505.smartisland.util.CameraCutoutDetector.detect(context) }
+    // The hole's own width, so the collapsed pill can be sized to it.
+    val pillWidthDp = settings.collapsedPillWidthDp(rawCutoutWidthDp)
     return remember(
-        cutout, settings.width, settings.height, settings.yOffset, settings.enableNotchMode, isLandscape,
+        cutout, pillWidthDp, settings.height, settings.yOffset, settings.enableNotchMode, isLandscape,
         settings.cameraCutoutManual, settings.cameraCutoutX, settings.cameraCutoutY,
         settings.cameraCutoutWidth, settings.cameraCutoutHeight
     ) {
@@ -125,9 +130,34 @@ internal fun rememberExpandedCloseZone(
             cutoutTopDp = if (manual) settings.cameraCutoutY else cutout.yOffsetDp,
             // The overlay window itself sits at the pill's Y offset in portrait (see the service's window params).
             windowTopDp = if (settings.enableNotchMode || isLandscape) 0f else settings.yOffset,
-            pillWidthDp = settings.width,
+            pillWidthDp = pillWidthDp,
             pillHeightDp = settings.height
         )
+    }
+}
+
+/**
+ * The camera hole's own width in dp (the hole itself, without the padding the pill adds around it).
+ *
+ * [rememberCameraCutoutArea] returns the area the content may use, which is the hole minus that
+ * padding — the other way round is what the pill's own size needs.
+ */
+@Composable
+internal fun rememberRawCutoutWidthDp(
+    settings: com.agupta07505.smartisland.data.SmartIslandSettings,
+    isLandscape: Boolean
+): Float {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val configuration = androidx.compose.ui.platform.LocalConfiguration.current
+    val cutout = remember(context, configuration) { com.agupta07505.smartisland.util.CameraCutoutDetector.detect(context) }
+    return remember(cutout, isLandscape, settings.enableNotchMode, settings.cameraCutoutManual, settings.cameraCutoutWidth) {
+        when {
+            settings.cameraCutoutManual -> settings.cameraCutoutWidth
+            isLandscape || settings.enableNotchMode -> 0f
+            cutout.hasHardwareCutout ->
+                (cutout.widthDp - com.agupta07505.smartisland.util.CameraCutoutDetector.PADDING_W_DP).coerceAtLeast(1f)
+            else -> 0f
+        }
     }
 }
 

@@ -89,6 +89,9 @@ fun PositionsSection(
     var localCornerRadius by remember(settings.cornerRadius) { mutableFloatStateOf(settings.cornerRadius) }
     var localShadowElevation by remember(settings.shadowElevation) { mutableFloatStateOf(settings.shadowElevation) }
     var localExpandedWidthPercent by remember(settings.expandedWidthPercent) { mutableFloatStateOf(settings.expandedWidthPercent) }
+    var localCutoutPadding by remember(settings.cutoutSidePaddingDp) { mutableFloatStateOf(settings.cutoutSidePaddingDp) }
+    var localCutoutWidthMin by remember(settings.cutoutWidthMinDp) { mutableFloatStateOf(settings.cutoutWidthMinDp) }
+    var localCutoutWidthMax by remember(settings.cutoutWidthMaxDp) { mutableFloatStateOf(settings.cutoutWidthMaxDp) }
     var localExpandedMaxHeight by remember(settings.expandedMaxHeightDp) { mutableFloatStateOf(settings.expandedMaxHeightDp) }
 
     val screenWidthDp = configuration.screenWidthDp.toFloat()
@@ -652,6 +655,79 @@ fun PositionsSection(
             initiallyExpanded = false,
             framed = false
         ) {
+            // The collapsed pill is sized to the camera hole: it then just clears the hole instead of
+            // being a fixed length that may cover it.
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.cutout_sized_pill_title),
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = stringResource(R.string.cutout_sized_pill_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Switch(
+                    checked = settings.cutoutSizedPill,
+                    onCheckedChange = { scope.launch { repository.setCutoutSizedPill(it) } }
+                )
+            }
+            if (settings.cutoutSizedPill) {
+                SliderSettingItem(
+                    label = stringResource(R.string.cutout_side_padding),
+                    value = localCutoutPadding,
+                    range = SmartIslandSettings.MIN_CUTOUT_PADDING_DP..SmartIslandSettings.MAX_CUTOUT_PADDING_DP,
+                    suffix = "dp",
+                    step = 1f,
+                    onValueChange = { localCutoutPadding = it },
+                    onValueChangeFinished = { scope.launch { repository.setCutoutSidePaddingDp(localCutoutPadding) } }
+                )
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
+                // The allowed range for the hole: a narrower hole gets the lower bound, a wider one
+                // the upper bound. 0 on both ends means "follow the hole exactly".
+                Text(
+                    text = stringResource(R.string.cutout_width_range_title),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Text(
+                    text = stringResource(R.string.cutout_width_range_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(bottom = 4.dp)
+                )
+                SliderSettingItem(
+                    label = stringResource(R.string.cutout_width_min),
+                    value = localCutoutWidthMin,
+                    range = SmartIslandSettings.MIN_CUTOUT_WIDTH_RANGE_DP..SmartIslandSettings.MAX_CUTOUT_WIDTH_RANGE_DP,
+                    suffix = "dp",
+                    step = 1f,
+                    onValueChange = { localCutoutWidthMin = it },
+                    onValueChangeFinished = {
+                        scope.launch { repository.setCutoutWidthRangeDp(localCutoutWidthMin, localCutoutWidthMax) }
+                    }
+                )
+                SliderSettingItem(
+                    label = stringResource(R.string.cutout_width_max),
+                    value = localCutoutWidthMax,
+                    range = SmartIslandSettings.MIN_CUTOUT_WIDTH_RANGE_DP..SmartIslandSettings.MAX_CUTOUT_WIDTH_RANGE_DP,
+                    suffix = "dp",
+                    step = 1f,
+                    onValueChange = { localCutoutWidthMax = it },
+                    onValueChangeFinished = {
+                        scope.launch { repository.setCutoutWidthRangeDp(localCutoutWidthMin, localCutoutWidthMax) }
+                    }
+                )
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
+            }
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),

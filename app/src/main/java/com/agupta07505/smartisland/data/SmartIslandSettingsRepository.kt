@@ -173,6 +173,10 @@ class SmartIslandSettingsRepository(private val context: Context) {
         val ContentPillSameAsIdle = booleanPreferencesKey("content_pill_same_as_idle")
         val ContentPillMatchCard = booleanPreferencesKey("content_pill_match_card")
         val ExpandedWidthPercent = floatPreferencesKey("expanded_width_percent")
+        val CutoutSizedPill = booleanPreferencesKey("cutout_sized_pill")
+        val CutoutSidePaddingDp = floatPreferencesKey("cutout_side_padding_dp")
+        val CutoutWidthMinDp = floatPreferencesKey("cutout_width_min_dp")
+        val CutoutWidthMaxDp = floatPreferencesKey("cutout_width_max_dp")
         val ExpandedMaxHeightDp = floatPreferencesKey("expanded_max_height_dp")
         val ContentPillWidthPercent = floatPreferencesKey("content_pill_width_percent")
         val IslandExemptApps = stringSetPreferencesKey("island_exempt_apps")
@@ -494,6 +498,10 @@ class SmartIslandSettingsRepository(private val context: Context) {
                 contentPillSameAsIdle = prefs[Keys.ContentPillSameAsIdle] ?: defaults.contentPillSameAsIdle,
                 contentPillMatchCard = prefs[Keys.ContentPillMatchCard] ?: defaults.contentPillMatchCard,
                 expandedWidthPercent = prefs[Keys.ExpandedWidthPercent] ?: defaults.expandedWidthPercent,
+                cutoutSizedPill = prefs[Keys.CutoutSizedPill] ?: defaults.cutoutSizedPill,
+                cutoutSidePaddingDp = prefs[Keys.CutoutSidePaddingDp] ?: defaults.cutoutSidePaddingDp,
+                cutoutWidthMinDp = prefs[Keys.CutoutWidthMinDp] ?: defaults.cutoutWidthMinDp,
+                cutoutWidthMaxDp = prefs[Keys.CutoutWidthMaxDp] ?: defaults.cutoutWidthMaxDp,
                 expandedMaxHeightDp = prefs[Keys.ExpandedMaxHeightDp] ?: defaults.expandedMaxHeightDp,
                 islandExemptApps = prefs[Keys.IslandExemptApps]
                     ?.filter { it.isNotBlank() && it.length <= MAX_PACKAGE_NAME_LENGTH }?.toSet() ?: defaults.islandExemptApps,
@@ -1064,6 +1072,24 @@ class SmartIslandSettingsRepository(private val context: Context) {
             it[Keys.IslandExemptApps] = off + packageName
         }
     }
+    suspend fun setCutoutSizedPill(value: Boolean) = editSafely {
+        it[Keys.CutoutSizedPill] = value
+    }
+
+    suspend fun setCutoutSidePaddingDp(value: Float) = editSafely {
+        it[Keys.CutoutSidePaddingDp] = value.coerceIn(
+            SmartIslandSettings.MIN_CUTOUT_PADDING_DP,
+            SmartIslandSettings.MAX_CUTOUT_PADDING_DP
+        )
+    }
+
+    suspend fun setCutoutWidthRangeDp(min: Float, max: Float) = editSafely {
+        val lo = min.coerceIn(SmartIslandSettings.MIN_CUTOUT_WIDTH_RANGE_DP, SmartIslandSettings.MAX_CUTOUT_WIDTH_RANGE_DP)
+        val hi = max.coerceIn(SmartIslandSettings.MIN_CUTOUT_WIDTH_RANGE_DP, SmartIslandSettings.MAX_CUTOUT_WIDTH_RANGE_DP)
+        it[Keys.CutoutWidthMinDp] = minOf(lo, hi)
+        it[Keys.CutoutWidthMaxDp] = maxOf(lo, hi)
+    }
+
     suspend fun setExpandedWidthPercent(value: Float) = editSafely {
         it[Keys.ExpandedWidthPercent] = value.coerceIn(
             SmartIslandSettings.MIN_EXPANDED_WIDTH_PERCENT,

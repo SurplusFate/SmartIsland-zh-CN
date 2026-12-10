@@ -3797,4 +3797,11 @@
     <string name="faceid_state_locked">Locked</string>
     <string name="faceid_state_unlocked">Unlocked</string>
     <string name="faceid_error_no_detection_source">Shizuku is needed to tell an unlock happened.</string>
+    <string name="cutout_sized_pill_title">Size the pill to the hole</string>
+    <string name="cutout_sized_pill_desc">The collapsed pill is sized to the camera hole, so it just clears the hole instead of covering it.</string>
+    <string name="cutout_side_padding">Room beside the hole</string>
+    <string name="cutout_width_range_title">Hole size range</string>
+    <string name="cutout_width_range_desc">A hole narrower than the lower bound uses the lower bound, a wider one the upper bound. Both 0 means the hole is followed exactly.</string>
+    <string name="cutout_width_min">Smallest hole</string>
+    <string name="cutout_width_max">Largest hole</string>
 </resources>

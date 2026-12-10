@@ -3799,4 +3799,11 @@
     <string name="faceid_state_locked">已锁屏</string>
     <string name="faceid_state_unlocked">已解锁</string>
     <string name="faceid_error_no_detection_source">需要 Shizuku 才能判断是否已解锁。</string>
+    <string name="cutout_sized_pill_title">药丸跟着挖孔走</string>
+    <string name="cutout_sized_pill_desc">收起状态的药丸按摄像头挖孔的大小来定，正好让开孔，不会把孔盖住。</string>
+    <string name="cutout_side_padding">孔两侧留白</string>
+    <string name="cutout_width_range_title">挖孔大小区间</string>
+    <string name="cutout_width_range_desc">比下限窄的孔按下限算，比上限宽的孔按上限算。两项都是 0 就完全跟着孔走。</string>
+    <string name="cutout_width_min">孔宽下限</string>
+    <string name="cutout_width_max">孔宽上限</string>
 </resources>

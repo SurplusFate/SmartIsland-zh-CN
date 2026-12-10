@@ -44,6 +44,7 @@ import com.agupta07505.smartisland.util.HapticStrength
 import com.agupta07505.smartisland.util.IslandHaptics
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
+import com.agupta07505.smartisland.util.collapsedPillWidthDp
 
 /**
  * The island overlay. This function only wires the pieces together; each behaviour lives in its own file.
@@ -253,6 +254,9 @@ fun IslandOverlayView(
     val cutoutNotifications = if (holdCutouts && heldCutouts != null) heldCutouts.first else notifications
     val cutoutIndex = if (holdCutouts && heldCutouts != null) heldCutouts.second else safeIndex
 
+    // The camera hole's own width, so the collapsed pill can be sized to it.
+    val rawCutoutWidthDp = rememberRawCutoutWidthDp(settings, isLandscape)
+    val collapsedPillWidthDp = settings.collapsedPillWidthDp(rawCutoutWidthDp)
     val layout = rememberIslandLayout(
         settings = settings,
         notifications = cutoutNotifications,
@@ -264,6 +268,7 @@ fun IslandOverlayView(
         pickerSideBySide = pickerSideBySide,
         surfaceTwoIslands = twoIslandsDrawn,
         splitCardWidthDp = splitWidthEffective,
+        cutoutWidthDp = rawCutoutWidthDp,
         naturalContentWidthDp = naturalContentWidthDp,
         expandedHeight = expandedHeight,
         isAutoHidden = ui.isAutoHidden,
@@ -289,7 +294,7 @@ fun IslandOverlayView(
             // longer once per animation frame, so it must not read the animated size (it would be the first frame's value).
             centerXDp = layout.collapsedMainOffset.value,
             topDp = layout.collapsedTopShift.value,
-            widthDp = settings.width,
+            widthDp = collapsedPillWidthDp,
             heightDp = settings.height
         )
     }
@@ -412,7 +417,7 @@ fun IslandOverlayView(
         SideEffect {
             pillExit.dotCoversHandover = landscapeDot != null
             pillExit.shellSettled = {
-                val wantWidth = if (layout.isHiding && layout.hidingAlpha <= 0.01f) 0f else settings.width
+                val wantWidth = if (layout.isHiding && layout.hidingAlpha <= 0.01f) 0f else collapsedPillWidthDp
                 val wantHeight = if (layout.isHiding && layout.hidingAlpha <= 0.01f) 0f else settings.height
                 kotlin.math.abs(layout.safeWidth.value - wantWidth) < SHELL_SETTLED_DP &&
                     kotlin.math.abs(layout.safeHeight.value - wantHeight) < SHELL_SETTLED_DP &&
@@ -433,7 +438,7 @@ fun IslandOverlayView(
         val cutoutArea = rememberCameraCutoutArea(settings, isLandscape)
         val centreOverlapsCutout = com.agupta07505.smartisland.model.centreBandOverlapsCutout(
             bandCentreXDp = layout.collapsedMainOffset.value,
-            bandWidthDp = settings.width * com.agupta07505.smartisland.model.PILL_CENTER_ZONE_SHARE,
+            bandWidthDp = collapsedPillWidthDp * com.agupta07505.smartisland.model.PILL_CENTER_ZONE_SHARE,
             bandTopDp = settings.yOffset,
             bandHeightDp = settings.height,
             cutoutCentreXDp = cutoutArea?.centreXDp,
@@ -480,6 +485,7 @@ fun IslandOverlayView(
                     ui = ui,
                     animSpeed = settings.animationSpeed(isLandscape),
                     idleSuppressed = idleWidgetsSuppressed || tickPillHold,
+                    collapsedPillWidthDp = collapsedPillWidthDp,
                     modifier = Modifier.align(Alignment.TopCenter).then(pillContentFade)
                 )
                 // The clock widget's tick on the full hour, over whatever the pill shows (also while the idle widgets
@@ -565,7 +571,7 @@ fun IslandOverlayView(
         TertiaryPill(settings, layout, secondary, switchScaleAnim, cornerLockY, screenCenter, onPageSelected, cb)
 
         // Portrait: no separate idle pill. While expanded, the pill's glyph-free centre closes the island.
-        val closeZone = rememberExpandedCloseZone(settings, isLandscape)
+        val closeZone = rememberExpandedCloseZone(settings, isLandscape, rawCutoutWidthDp)
         // Collapsed, centre band clear of the camera cutout: a long press on the cutout itself hides / shows the pill. The window
         // is the pill's row, so the target sits at the cutout's spot inside it (the service adds the same rectangle to the touchable region).
         val cutoutTarget = cutoutArea?.let { com.agupta07505.smartisland.model.cutoutTouchTarget(it) }

@@ -38,6 +38,7 @@ import com.agupta07505.smartisland.model.IslandNotification
 import com.agupta07505.smartisland.model.hasSecondaryCutout
 import com.agupta07505.smartisland.model.siblingPickerCutoutActive
 import androidx.compose.runtime.getValue
+import com.agupta07505.smartisland.util.collapsedPillWidthDp
 
 /** Geometry and transition values for [IslandOverlayView]; computed outside it to keep that composable
  * small enough for the dex register limit (a 299-register method made D8 emit invalid bytecode). */
@@ -125,10 +126,12 @@ internal fun CollapsedContentLayer(
     animSpeed: com.agupta07505.smartisland.util.AnimationSpeed,
     /** The idle widgets are held off the pill (see [com.agupta07505.smartisland.model.IdleWidgetOff]). */
     idleSuppressed: Boolean = false,
+    /** The collapsed pill's width (dp) — sized to the camera hole when that is on. */
+    collapsedPillWidthDp: Float = 0f,
     modifier: Modifier = Modifier
 ) {
     val density = androidx.compose.ui.platform.LocalDensity.current
-    val maxSlidePx = with(density) { pillContentMaxSlideDp(settings.width).dp.toPx() }
+    val maxSlidePx = with(density) { pillContentMaxSlideDp(collapsedPillWidthDp).dp.toPx() }
     // With no card on the island the cutout can show the idle widgets (null when they are off or not due).
     val shownMode = fade.notification?.mode ?: activeMode
     val idleFrame = rememberIdleWidgetFrame(settings, noCard = shownMode == IslandMode.Empty, ui = ui, suppressed = idleSuppressed)
@@ -175,7 +178,7 @@ internal fun CollapsedContentLayer(
             // While the pill stretches or shrinks the content is laid out at the shell's width, so it grows and shrinks with it.
             // Otherwise (expanding, collapsing, hidden) it keeps the settled width.
             .layout { measurable, constraints ->
-                val settled = settings.width.dp.roundToPx()
+                val settled = collapsedPillWidthDp.dp.roundToPx()
                 val follow = layout.expandProgress <= 0.001f && !layout.isHiding
                 val w = if (follow) layout.width.roundToPx().coerceAtLeast(0) else settled
                 val h = settings.height.dp.roundToPx()
@@ -248,6 +251,8 @@ internal fun rememberIslandLayout(
      */
     surfaceTwoIslands: Boolean = pickerSideBySide,
     splitCardWidthDp: Float,
+    /** The camera hole's own width (dp); 0 when there is no hole. The collapsed pill is sized to it. */
+    cutoutWidthDp: Float = 0f,
     // Measured natural width of the shown card's content (portrait); 0 = not measured yet.
     naturalContentWidthDp: Float = 0f,
     expandedHeight: Dp,
@@ -315,32 +320,36 @@ internal fun rememberIslandLayout(
         androidx.compose.animation.core.snap()
     val alphaMs = animSpeed.durationMs(if (isLandscape) 280 else 220)
     val compactGap = COMPACT_INDICATOR_GAP_DP.dp
-    val miniPillWidth = settings.width.dp
+    // The collapsed pill is sized to the camera hole (unless the user turned that off), so it just
+    // clears the hole instead of being a fixed length that may cover it.
+    val collapsedPillWidth = settings.collapsedPillWidthDp(cutoutWidthDp).dp
+    val collapsedPillWidthFloat = settings.collapsedPillWidthDp(cutoutWidthDp)
+    val miniPillWidth = collapsedPillWidth
     val circleSize = com.agupta07505.smartisland.data.collapsedCompanionSizeDp(settings).dp
     val cutoutCards = com.agupta07505.smartisland.model.cutoutCardCount(notifications, expanded, safeIndex)
     val compactShapes = compactNotificationShapes(cutoutCards, expanded)
     val hasCompanion = hasSecondaryCutout(cutoutCards, settings.enableNotchMode)
     val isCircleLeft = settings.circlePosition == SmartIslandSettings.CIRCLE_POSITION_LEFT
-    val collapsedGroupWidth = settings.width.dp + if (hasCompanion) compactGap + circleSize else 0.dp
+    val collapsedGroupWidth = collapsedPillWidth + if (hasCompanion) compactGap + circleSize else 0.dp
 
-    val desiredMainLeft = screenCenter + settings.xOffset.dp - settings.width.dp / 2f
+    val desiredMainLeft = screenCenter + settings.xOffset.dp - collapsedPillWidth / 2f
     // Landscape: the cutout may touch the screen edge (the camera sits right at it); elsewhere keep a margin.
     val edgeMargin = if (isLandscape && !settings.enableNotchMode) 0.dp else compactGap
     val (minMainLeft, maxMainLeft) = when {
-        !hasCompanion -> edgeMargin to (screenWidth - edgeMargin - settings.width.dp).coerceAtLeast(edgeMargin)
-        isCircleLeft -> (edgeMargin + circleSize + compactGap) to (screenWidth - edgeMargin - settings.width.dp).coerceAtLeast(edgeMargin + circleSize + compactGap)
+        !hasCompanion -> edgeMargin to (screenWidth - edgeMargin - collapsedPillWidth).coerceAtLeast(edgeMargin)
+        isCircleLeft -> (edgeMargin + circleSize + compactGap) to (screenWidth - edgeMargin - collapsedPillWidth).coerceAtLeast(edgeMargin + circleSize + compactGap)
         else -> edgeMargin to (screenWidth - edgeMargin - collapsedGroupWidth).coerceAtLeast(edgeMargin)
     }
     val collapsedMainLeft = desiredMainLeft.coerceIn(minMainLeft, maxMainLeft)
-    val mainCenter = collapsedMainLeft + settings.width.dp / 2f
+    val mainCenter = collapsedMainLeft + collapsedPillWidth / 2f
     val circleLeft = if (isCircleLeft) {
         collapsedMainLeft - compactGap - circleSize
     } else {
-        collapsedMainLeft + settings.width.dp + compactGap
+        collapsedMainLeft + collapsedPillWidth + compactGap
     }
     val circleCenter = circleLeft + circleSize / 2f
     val groupStart = if (isCircleLeft && hasCompanion) circleLeft else collapsedMainLeft
-    val groupEnd = if (!isCircleLeft && hasCompanion) circleLeft + circleSize else collapsedMainLeft + settings.width.dp
+    val groupEnd = if (!isCircleLeft && hasCompanion) circleLeft + circleSize else collapsedMainLeft + collapsedPillWidth
     val groupCenter = (groupStart + groupEnd) / 2f
 
     val collapsedMainOffset = if (settings.enableNotchMode) {
@@ -471,7 +480,7 @@ internal fun rememberIslandLayout(
             stiffness = animSpeed.stiffness(PILL_STRETCH_STIFFNESS)
         )
     val widthState = transition.animateDp(transitionSpec = { if (initialState == targetState) stretchSpec else if (!targetState && collapseOnPill) collapseWidthSpec else sizeSpec }, label = "islandWidth") {
-        if (it) expandedWidth else settings.width.dp
+        if (it) expandedWidth else collapsedPillWidth
     }
     // The height of an island that STAYS expanded (another card is swiped in, a text opens, a step finishes).
     val heightFollowSpec = spring<androidx.compose.ui.unit.Dp>(
@@ -523,8 +532,8 @@ internal fun rememberIslandLayout(
                     // From how far the island is open right now, not always from full size.
                     delayMillis = com.agupta07505.smartisland.model.CollapseMotion.pillContentDelayFromMs(
                         expandProgress = androidx.compose.runtime.snapshots.Snapshot.withoutReadObservation {
-                            val pillW = settings.width.dp.value
-                            val travel = expandedWidth.value - pillW
+                            val pillW = collapsedPillWidthFloat
+                            val travel = expandedWidth.value.toFloat() - pillW
                             if (travel <= 0f) 1f else ((widthState.value.value - pillW) / travel)
                         },
                         stiffness = closeStiffness,
@@ -633,8 +642,8 @@ internal fun rememberIslandLayout(
         pulse.animateTo(0f, spring(dampingRatio = androidx.compose.animation.core.Spring.DampingRatioNoBouncy, stiffness = animSpeed.stiffness(PILL_PULSE_BACK_STIFFNESS)))
     }
     LaunchedEffect(expanded, holdArrivalPulse) { if (expanded || holdArrivalPulse) pulse.snapTo(0f) }
-    val pulseWidthState = remember(widthState, pulse, settings.width) {
-        derivedStateOf { widthState.value + (settings.width * PILL_PULSE_WIDTH_FRACTION * pulse.value).dp }
+    val pulseWidthState = remember(widthState, pulse, collapsedPillWidth) {
+        derivedStateOf { widthState.value + (collapsedPillWidthFloat * PILL_PULSE_WIDTH_FRACTION * pulse.value).dp }
     }
 
     return IslandLayout(

@@ -137,6 +137,23 @@ data class SmartIslandSettings(
     val enableNotchMode: Boolean = false,
     /** Manual camera cutout area, for phones where the hardware detection fails. Used by the expanded island's close target. */
     val cameraCutoutManual: Boolean = false,
+    /**
+     * Size the collapsed pill to the camera hole instead of the hand-set width: the pill then just
+     * clears the hole (with [cutoutSidePaddingDp] of breathing room) instead of being a fixed length
+     * that may be too wide for the hole or hide it.
+     */
+    val cutoutSizedPill: Boolean = true,
+    /**
+     * Extra room beside the hole, in dp, when the pill is sized to it (0 = just clears the hole).
+     */
+    val cutoutSidePaddingDp: Float = 8f,
+    /**
+     * How wide the hole may be, in dp. The pill is sized to the hole within this range: a hole
+     * narrower than the minimum gets the minimum, a wider one the maximum. 0 = follow the hole
+     * exactly (no range).
+     */
+    val cutoutWidthMinDp: Float = 0f,
+    val cutoutWidthMaxDp: Float = 0f,
     /** Manual cutout centre, dp from the screen centre. */
     val cameraCutoutX: Float = 0f,
     /** Manual cutout top edge, dp from the top of the screen. */
@@ -595,6 +612,10 @@ data class SmartIslandSettings(
         settingsObj.put("idleOffWhenStored", idleOffWhenStored)
         settingsObj.put("contentPillSameAsIdle", contentPillSameAsIdle)
         settingsObj.put("contentPillMatchCard", contentPillMatchCard)
+        settingsObj.put("cutoutSizedPill", cutoutSizedPill)
+        settingsObj.put("cutoutSidePaddingDp", cutoutSidePaddingDp.toDouble())
+        settingsObj.put("cutoutWidthMinDp", cutoutWidthMinDp.toDouble())
+        settingsObj.put("cutoutWidthMaxDp", cutoutWidthMaxDp.toDouble())
         settingsObj.put("expandedWidthPercent", expandedWidthPercent.toDouble())
         settingsObj.put("expandedMaxHeightDp", expandedMaxHeightDp.toDouble())
         settingsObj.put("islandExemptApps", JSONArray().also { a -> islandExemptApps.forEach { a.put(it) } })
@@ -796,6 +817,10 @@ data class SmartIslandSettings(
         const val BACKUP_FORMAT_VERSION = 1
 
         const val MIN_CONTENT_PILL_PERCENT = 100f
+        const val MIN_CUTOUT_PADDING_DP = 0f
+        const val MAX_CUTOUT_PADDING_DP = 40f
+        const val MIN_CUTOUT_WIDTH_RANGE_DP = 0f
+        const val MAX_CUTOUT_WIDTH_RANGE_DP = 120f
         /** The expanded card follows its content's width (no fixed share of the screen). */
         const val DEFAULT_EXPANDED_WIDTH_PERCENT = 0f
         const val MIN_EXPANDED_WIDTH_PERCENT = 0f
@@ -1057,6 +1082,10 @@ data class SmartIslandSettings(
                 idleOffWhenStored = obj.optBoolean("idleOffWhenStored", defaults.idleOffWhenStored),
                 contentPillSameAsIdle = obj.optBoolean("contentPillSameAsIdle", defaults.contentPillSameAsIdle),
                 contentPillMatchCard = obj.optBoolean("contentPillMatchCard", defaults.contentPillMatchCard),
+                cutoutSizedPill = obj.optBoolean("cutoutSizedPill", defaults.cutoutSizedPill),
+                cutoutSidePaddingDp = obj.optDouble("cutoutSidePaddingDp", defaults.cutoutSidePaddingDp.toDouble()).toFloat(),
+                cutoutWidthMinDp = obj.optDouble("cutoutWidthMinDp", defaults.cutoutWidthMinDp.toDouble()).toFloat(),
+                cutoutWidthMaxDp = obj.optDouble("cutoutWidthMaxDp", defaults.cutoutWidthMaxDp.toDouble()).toFloat(),
                 expandedWidthPercent = obj.optDouble("expandedWidthPercent", defaults.expandedWidthPercent.toDouble()).toFloat(),
                 expandedMaxHeightDp = obj.optDouble("expandedMaxHeightDp", defaults.expandedMaxHeightDp.toDouble()).toFloat(),
                 islandExemptApps = safeStringSet("islandExemptApps", defaults.islandExemptApps),
