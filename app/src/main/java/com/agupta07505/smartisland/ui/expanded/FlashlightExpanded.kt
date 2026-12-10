@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui.expanded
-
 import android.content.Context
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
@@ -28,19 +27,21 @@ import androidx.compose.material.icons.rounded.FlashlightOn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import com.agupta07505.smartisland.ui.IslandText as Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.model.IslandNotification
+import com.agupta07505.smartisland.ui.IslandText as Text
 
 @Composable
 fun FlashlightExpanded(
@@ -73,7 +74,7 @@ fun FlashlightExpanded(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.FlashlightOn,
-                    contentDescription = "Flashlight Active",
+                    contentDescription = stringResource(R.string.u_110),
                     tint = torchColor,
                     modifier = Modifier.size(24.dp)
                 )
@@ -81,7 +82,7 @@ fun FlashlightExpanded(
 
             Column {
                 Text(
-                    text = "Flashlight ON",
+                    text = stringResource(R.string.u_111),
                     color = LocalIslandPalette.current.text,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold
@@ -96,7 +97,7 @@ fun FlashlightExpanded(
                     )
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        text = "Torch Active",
+                        text = stringResource(R.string.u_292),
                         color = torchColor,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold
@@ -117,7 +118,7 @@ fun FlashlightExpanded(
             )
         ) {
             Text(
-                text = "Turn Off",
+                text = stringResource(R.string.u_295),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold
             )

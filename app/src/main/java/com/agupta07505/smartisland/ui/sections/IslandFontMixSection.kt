@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui.sections
-
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,7 +21,6 @@ import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import com.agupta07505.smartisland.ui.glass.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -43,6 +41,7 @@ import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.model.FontMix
 import com.agupta07505.smartisland.model.FontSlot
 import com.agupta07505.smartisland.ui.IslandFontOptions
+import com.agupta07505.smartisland.ui.glass.Switch
 import com.agupta07505.smartisland.ui.islandFontFamily
 import com.agupta07505.smartisland.util.CustomFonts
 
@@ -180,6 +179,6 @@ private fun slotNote(slot: FontSlot): String = when (slot) {
 @Composable
 private fun fontName(id: String): String {
     if (id.isEmpty()) return stringResource(R.string.font_mix_same)
-    IslandFontOptions.firstOrNull { it.id == id }?.let { return it.label }
+    IslandFontOptions.firstOrNull { it.id == id }?.let { return stringResource(it.labelRes) }
     return CustomFonts.fileNameOf(id)?.let { CustomFonts.labelOf(it) } ?: stringResource(R.string.font_mix_same)
 }

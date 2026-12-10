@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui.sections
-
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -50,13 +49,11 @@ import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import com.agupta07505.smartisland.ui.glass.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import com.agupta07505.smartisland.ui.glass.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -81,17 +78,19 @@ import com.agupta07505.smartisland.BuildConfig
 import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.data.SmartIslandSettingsRepository
+import com.agupta07505.smartisland.ui.glass.Card
+import com.agupta07505.smartisland.ui.glass.Switch
 import com.agupta07505.smartisland.util.AppLogRecorder
 import com.agupta07505.smartisland.util.OemDeviceRules
 import com.agupta07505.smartisland.util.ShizukuManager
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 @Composable
 fun DeveloperOptionsSection(
@@ -114,7 +113,7 @@ fun DeveloperOptionsSection(
     }
 
     val exportLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.CreateDocument("text/plain")
+        contract = ActivityResultContracts.CreateDocument(stringResource(R.string.u_395))
     ) { uri: Uri? ->
         if (uri == null) {
             isExporting = false
@@ -263,7 +262,7 @@ fun DeveloperOptionsSection(
 
                 Button(
                     onClick = {
-                        val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
+                        val timestamp = SimpleDateFormat(context.getString(R.string.u_408), Locale.US).format(Date())
                         exportLauncher.launch("smartisland_logs_$timestamp.txt")
                     },
                     modifier = Modifier.fillMaxWidth(),
@@ -294,7 +293,7 @@ fun DeveloperOptionsSection(
                                     val sendIntent = Intent().apply {
                                         action = Intent.ACTION_SEND
                                         putExtra(Intent.EXTRA_TEXT, report)
-                                        type = "text/plain"
+                                        type = context.getString(R.string.u_395)
                                     }
                                     val shareIntent = Intent.createChooser(sendIntent, context.getString(R.string.share_logs_title))
                                     context.startActivity(shareIntent)
@@ -319,7 +318,7 @@ fun DeveloperOptionsSection(
                                 val report = AppLogRecorder.generateDiagnosticReport(context, settings)
                                 withContext(Dispatchers.Main) {
                                     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                    val clip = ClipData.newPlainText("Smart Island Diagnostic Logs", report)
+                                    val clip = ClipData.newPlainText(context.getString(R.string.u_257), report)
                                     clipboard.setPrimaryClip(clip)
                                     Toast.makeText(context, context.getString(R.string.toast_logs_copied), Toast.LENGTH_SHORT).show()
                                 }
@@ -407,11 +406,11 @@ fun DeveloperOptionsSection(
                 )
                 DiagnosticItem(
                     label = "Overlay Permission",
-                    value = if (Settings.canDrawOverlays(context)) "Granted" else "Denied"
+                    value = if (Settings.canDrawOverlays(context)) "Granted" else stringResource(R.string.u_080)
                 )
                 DiagnosticItem(
                     label = "Shizuku Status",
-                    value = if (ShizukuManager.isBinderAvailable() && ShizukuManager.hasPermission()) "Authorized" else "Not Connected"
+                    value = if (ShizukuManager.isBinderAvailable() && ShizukuManager.hasPermission()) "Authorized" else stringResource(R.string.u_180)
                 )
                 DiagnosticItem(
                     label = "Island Geometry",

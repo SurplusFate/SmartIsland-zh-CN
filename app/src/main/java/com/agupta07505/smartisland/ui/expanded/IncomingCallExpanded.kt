@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui.expanded
-
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,7 +24,6 @@ import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.MicOff
 import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.Icon
-import com.agupta07505.smartisland.ui.IslandText as Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -34,14 +32,17 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.model.IslandNotification
 import com.agupta07505.smartisland.model.IslandNotificationAction
+import com.agupta07505.smartisland.ui.IslandText as Text
 import com.agupta07505.smartisland.ui.bounceClick
 import com.agupta07505.smartisland.util.CallActionRole
 import com.agupta07505.smartisland.util.VoipCallDetector
@@ -98,7 +99,7 @@ fun IncomingCallExpanded(
             Text(
                 text = notification?.title?.takeIf { it.isNotBlank() }
                     ?: notification?.text?.takeIf { it.isNotBlank() }
-                    ?: if (isRinging) "Incoming call" else "Active call",
+                    ?: if (isRinging) stringResource(R.string.u_135) else stringResource(R.string.u_024),
                 color = LocalIslandPalette.current.text,
                 fontSize = 17.sp,
                 fontWeight = FontWeight.SemiBold,

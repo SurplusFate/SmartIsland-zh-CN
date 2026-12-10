@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui.sections
-
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -26,14 +25,18 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.data.INotificationRepository
 import com.agupta07505.smartisland.model.LabIdle
 import com.agupta07505.smartisland.model.LabPill
@@ -41,8 +44,6 @@ import com.agupta07505.smartisland.model.LabRotation
 import com.agupta07505.smartisland.model.labStageDurationMs
 import com.agupta07505.smartisland.model.labStages
 import com.agupta07505.smartisland.util.LandscapeDemo
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 
 /**
  * Landscape Lab: plays every landscape situation on the real island (entry, expand, second and third app with both
@@ -93,11 +94,11 @@ fun LandscapeLabSection(notificationRepository: INotificationRepository?) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            ChipRow("Rotation", rotationName == "ALL", { rotationName = "ALL" }, LabRotation.entries.map { it.name to it.label },
+            ChipRow("Rotation", rotationName == "ALL", { rotationName = "ALL" }, LabRotation.entries.map { it.name to stringResource(it.labelRes) },
                 rotationName) { rotationName = it }
-            ChipRow("Idle circle", idleName == "ALL", { idleName = "ALL" }, LabIdle.entries.map { it.name to it.label },
+            ChipRow("Idle circle", idleName == "ALL", { idleName = "ALL" }, LabIdle.entries.map { it.name to stringResource(it.labelRes) },
                 idleName) { idleName = it }
-            ChipRow("Pill with a card", pillName == "ALL", { pillName = "ALL" }, LabPill.entries.map { it.name to it.label },
+            ChipRow("Pill with a card", pillName == "ALL", { pillName = "ALL" }, LabPill.entries.map { it.name to stringResource(it.labelRes) },
                 pillName) { pillName = it }
 
             Row(
@@ -119,10 +120,10 @@ fun LandscapeLabSection(notificationRepository: INotificationRepository?) {
                 val shown = progress.stage
                 Text(
                     text = when {
-                        progress.waitingForLandscape || !landscape -> "Waiting for landscape. Turn the phone."
-                        shown != null -> "${progress.stageIndex + 1} / ${progress.stageCount}: ${shown.rotation.label}, " +
-                            "${shown.idle.label.lowercase()}, ${shown.pill.label.lowercase()}"
-                        else -> "Starting"
+                        progress.waitingForLandscape || !landscape -> stringResource(R.string.u_309)
+                        shown != null -> "${progress.stageIndex + 1} / ${progress.stageCount}: ${stringResource(shown.rotation.labelRes)}, " +
+                            "${stringResource(shown.idle.labelRes)}, ${stringResource(shown.pill.labelRes)}"
+                        else -> stringResource(R.string.u_262)
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
@@ -142,13 +143,13 @@ fun LandscapeLabSection(notificationRepository: INotificationRepository?) {
                     )
                 }
                 OutlinedButton(onClick = { LandscapeDemo.stop(notificationRepository) }, modifier = Modifier.fillMaxWidth()) {
-                    Text("Stop")
+                    Text(stringResource(R.string.u_266))
                 }
             } else {
                 Text(
                     text = when {
-                        notificationRepository == null -> "The island is not ready yet. Open the app again."
-                        stages.isEmpty() -> "Nothing selected."
+                        notificationRepository == null -> stringResource(R.string.u_280)
+                        stages.isEmpty() -> stringResource(R.string.u_183)
                         progress.finished -> "Done. ${stages.size} layouts played."
                         else -> "${stages.size} layout${if (stages.size == 1) "" else "s"}, about " +
                             "${totalSeconds / 60} min ${totalSeconds % 60} s."
@@ -161,7 +162,7 @@ fun LandscapeLabSection(notificationRepository: INotificationRepository?) {
                     enabled = notificationRepository != null && stages.isNotEmpty(),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(if (landscape) "Play" else "Play (starts when you turn to landscape)")
+                    Text(if (landscape) "Play" else stringResource(R.string.u_206))
                 }
             }
         }

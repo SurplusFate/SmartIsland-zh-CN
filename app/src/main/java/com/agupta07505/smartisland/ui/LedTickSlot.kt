@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui
-
 import android.content.Context
 import android.os.SystemClock
 import androidx.compose.foundation.Canvas
@@ -32,7 +31,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.model.IdleSlots
 import com.agupta07505.smartisland.model.IdleWidgetKind
 import com.agupta07505.smartisland.model.IdleWidgets
@@ -45,20 +46,20 @@ import com.agupta07505.smartisland.model.LedIcon
 import com.agupta07505.smartisland.model.LedMotion
 import com.agupta07505.smartisland.model.LedMotionFrames
 import com.agupta07505.smartisland.model.LedMotions
-import com.agupta07505.smartisland.model.weatherLook
-import com.agupta07505.smartisland.model.NetSpeedRules
 import com.agupta07505.smartisland.model.LedTick
 import com.agupta07505.smartisland.model.LedTickConfig
+import com.agupta07505.smartisland.model.NetSpeedRules
 import com.agupta07505.smartisland.model.WeatherDisplay
 import com.agupta07505.smartisland.model.WeatherLook
 import com.agupta07505.smartisland.model.WeatherSlotFace
 import com.agupta07505.smartisland.model.WidgetIslandContent
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.withTimeoutOrNull
+import com.agupta07505.smartisland.model.weatherLook
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 
 /*
  * The LED footsteps tick (Settings > Idle widgets > Tick style): the slots of the collapsed pill drawn as a grid of LEDs whose

@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui
-
 import android.content.res.Configuration
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
@@ -18,19 +17,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.data.LaunchableApp
 import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.model.IslandMode
@@ -39,8 +42,6 @@ import com.agupta07505.smartisland.model.SwipeAction
 import com.agupta07505.smartisland.util.HapticKind
 import com.agupta07505.smartisland.util.HapticStrength
 import com.agupta07505.smartisland.util.IslandHaptics
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
 
@@ -318,7 +319,7 @@ fun IslandOverlayView(
             kotlinx.coroutines.delay(com.agupta07505.smartisland.model.ShellStateGuard.waitMs(sideBySideHold, sideBySideHoldMs))
             val reason = reasonNow() ?: return@collectLatest
             com.agupta07505.smartisland.util.AppLogRecorder.w(
-                "ShellState",
+                context.getString(R.string.u_248),
                 "Shell state stuck: reason=$reason pickerSideBySide=$pickerSideBySide now=$pickerSideBySideNow hold=$sideBySideHold " +
                     "splitShown=${stepDragForHold.splitShown} radius=${layoutForSurface.safeRadius.value} " +
                     "singleSurfaceAlpha=${layoutForSurface.singleSurfaceAlpha} cardPop=${ui.cardPop.value} cardDragX=${ui.cardDragX} " +

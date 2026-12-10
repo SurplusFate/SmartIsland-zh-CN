@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui.expanded
-
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -31,31 +30,33 @@ import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material3.Icon
-import com.agupta07505.smartisland.ui.IslandText as Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.di.SmartIslandRepositories
 import com.agupta07505.smartisland.model.IslandNotification
 import com.agupta07505.smartisland.model.IslandNotificationAction
+import com.agupta07505.smartisland.ui.IslandText as Text
 import com.agupta07505.smartisland.ui.bounceClick
 import com.agupta07505.smartisland.ui.formatRecordingTime
 import com.agupta07505.smartisland.ui.rememberRecordingSeconds
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 
 /** Shared expanded card for screen and audio recorders. */
 @Composable
@@ -170,7 +171,7 @@ fun RecorderCard(
                 Spacer(Modifier.height(2.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = if (isPaused) "Paused • " else "$statusLabel • ",
+                        text = if (isPaused) stringResource(R.string.u_197) else "$statusLabel • ",
                         color = LocalIslandPalette.current.textMuted,
                         fontSize = 12.sp
                     )
@@ -202,7 +203,7 @@ fun RecorderCard(
                 ) {
                     Icon(
                         imageVector = if (isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
-                        contentDescription = toggleAction.title.ifBlank { if (isPaused) "Resume" else "Pause" },
+                        contentDescription = toggleAction.title.ifBlank { if (isPaused) "Resume" else stringResource(R.string.u_194) },
                         tint = LocalIslandPalette.current.text,
                         modifier = Modifier.size(20.dp)
                     )
@@ -227,7 +228,7 @@ fun RecorderCard(
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Icon(
-                            imageVector = if (recorderSaveLabel(stopAction.title) == "Save") Icons.Rounded.Check else Icons.Rounded.Stop,
+                            imageVector = if (recorderSaveLabel(stopAction.title) == stringResource(R.string.u_234)) Icons.Rounded.Check else Icons.Rounded.Stop,
                             contentDescription = stopAction.title,
                             tint = Color.White,
                             modifier = Modifier.size(16.dp)

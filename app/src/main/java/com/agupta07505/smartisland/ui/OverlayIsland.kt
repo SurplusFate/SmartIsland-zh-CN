@@ -6,20 +6,21 @@
  */
 
 package com.agupta07505.smartisland.ui
-
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.data.AppShortcutProvider
 import com.agupta07505.smartisland.data.LaunchableApp
 import com.agupta07505.smartisland.model.IslandNotification
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import androidx.compose.runtime.getValue
 
 @Composable
 fun OverlayIsland(
@@ -103,7 +104,7 @@ fun OverlayIsland(
                 if (notif.mode == com.agupta07505.smartisland.model.IslandMode.Notification) {
                     notif.copy(
                         title = notif.appName,
-                        text = "Contents hidden",
+                        text = context.getString(R.string.u_072),
                         actionIntents = emptyList(),
                         media = emptyList()
                     )

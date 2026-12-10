@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui
-
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.ComponentName
@@ -21,7 +20,6 @@ import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.fadeIn
@@ -57,33 +55,28 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Apps
-import com.agupta07505.smartisland.ui.sections.UpdatesAndDownloadsSection
-import com.agupta07505.smartisland.ui.sections.SupportSection
-import com.agupta07505.smartisland.ui.sections.DeveloperOptionsSection
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.People
+import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.Code
-
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.FlashOn
+import androidx.compose.material.icons.rounded.FontDownload
 import androidx.compose.material.icons.rounded.Gesture
 import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Palette
-import androidx.compose.material.icons.rounded.BugReport
-import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.People
 import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.SettingsBackupRestore
 import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Warning
-import androidx.compose.material.icons.rounded.FontDownload
-import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.Widgets
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import com.agupta07505.smartisland.ui.glass.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.Icon
@@ -94,23 +87,19 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
-import com.agupta07505.smartisland.ui.glass.LocalGlassDark
-import com.agupta07505.smartisland.ui.glass.LocalLiquidGlass
-import com.agupta07505.smartisland.ui.glass.ThemedBackdrop
-import com.agupta07505.smartisland.ui.glass.glassEdge
-import com.agupta07505.smartisland.ui.glass.Switch
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
-import com.agupta07505.smartisland.ui.components.CollapsibleCard
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -129,6 +118,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -138,34 +128,13 @@ import com.agupta07505.smartisland.data.INotificationRepository
 import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.data.SmartIslandSettingsRepository
 import com.agupta07505.smartisland.di.SmartIslandRepositories
-import com.agupta07505.smartisland.ui.sections.DemoSection
-import com.agupta07505.smartisland.ui.sections.EventTogglesSection
-import com.agupta07505.smartisland.ui.sections.IslandFontPicker
-import com.agupta07505.smartisland.ui.sections.LandscapeSection
-import com.agupta07505.smartisland.ui.sections.OrientationTab
-import com.agupta07505.smartisland.ui.sections.OrientationTabs
-import com.agupta07505.smartisland.ui.sections.AppShortcutsSection
-import com.agupta07505.smartisland.ui.sections.AnimationSpeedSection
-import com.agupta07505.smartisland.ui.sections.MergeStyleSection
-import com.agupta07505.smartisland.ui.sections.IdleWidgetsSection
-import com.agupta07505.smartisland.ui.sections.IdleWidgetsSettingsSection
-import com.agupta07505.smartisland.ui.sections.WeatherSettingsCard
-import com.agupta07505.smartisland.ui.sections.NetSpeedSettingsCard
-import com.agupta07505.smartisland.ui.sections.CalendarSettingsCard
-import com.agupta07505.smartisland.ui.search.searchAnchor
-import com.agupta07505.smartisland.ui.sections.AboutSection
-import com.agupta07505.smartisland.ui.sections.BackupRestoreSection
-import com.agupta07505.smartisland.ui.sections.CustomizationsSection
-import com.agupta07505.smartisland.ui.sections.DiagnosticsSection
-import com.agupta07505.smartisland.ui.sections.FaceIdSettingsSection
-import com.agupta07505.smartisland.ui.sections.TimingSection
-import com.agupta07505.smartisland.ui.sections.GesturesSection
-import com.agupta07505.smartisland.ui.sections.NotificationHistorySection
-import com.agupta07505.smartisland.ui.sections.NotificationsAndPrivacySection
-import com.agupta07505.smartisland.ui.sections.PermissionsSection
-import com.agupta07505.smartisland.ui.sections.PositionsSection
-import com.agupta07505.smartisland.util.SystemServiceRecovery
-import com.agupta07505.smartisland.util.runCatchingLogged
+import com.agupta07505.smartisland.ui.components.CollapsibleCard
+import com.agupta07505.smartisland.ui.glass.Card
+import com.agupta07505.smartisland.ui.glass.LocalGlassDark
+import com.agupta07505.smartisland.ui.glass.LocalLiquidGlass
+import com.agupta07505.smartisland.ui.glass.Switch
+import com.agupta07505.smartisland.ui.glass.ThemedBackdrop
+import com.agupta07505.smartisland.ui.glass.glassEdge
 import com.agupta07505.smartisland.ui.search.LocalSearchFocus
 import com.agupta07505.smartisland.ui.search.SEARCH_FOCUS_ARMED_MS
 import com.agupta07505.smartisland.ui.search.SearchFocusState
@@ -175,10 +144,39 @@ import com.agupta07505.smartisland.ui.search.SettingsSearchEntry
 import com.agupta07505.smartisland.ui.search.SettingsSearchField
 import com.agupta07505.smartisland.ui.search.SettingsSearchResults
 import com.agupta07505.smartisland.ui.search.buildSettingsSearchIndex
+import com.agupta07505.smartisland.ui.search.searchAnchor
+import com.agupta07505.smartisland.ui.sections.AboutSection
+import com.agupta07505.smartisland.ui.sections.AnimationSpeedSection
+import com.agupta07505.smartisland.ui.sections.AppShortcutsSection
+import com.agupta07505.smartisland.ui.sections.BackupRestoreSection
+import com.agupta07505.smartisland.ui.sections.CalendarSettingsCard
+import com.agupta07505.smartisland.ui.sections.CustomizationsSection
+import com.agupta07505.smartisland.ui.sections.DemoSection
+import com.agupta07505.smartisland.ui.sections.DeveloperOptionsSection
+import com.agupta07505.smartisland.ui.sections.DiagnosticsSection
+import com.agupta07505.smartisland.ui.sections.EventTogglesSection
+import com.agupta07505.smartisland.ui.sections.FaceIdSettingsSection
+import com.agupta07505.smartisland.ui.sections.GesturesSection
+import com.agupta07505.smartisland.ui.sections.IdleWidgetsSection
+import com.agupta07505.smartisland.ui.sections.IdleWidgetsSettingsSection
+import com.agupta07505.smartisland.ui.sections.IslandFontPicker
+import com.agupta07505.smartisland.ui.sections.LandscapeSection
+import com.agupta07505.smartisland.ui.sections.MergeStyleSection
+import com.agupta07505.smartisland.ui.sections.NetSpeedSettingsCard
+import com.agupta07505.smartisland.ui.sections.NotificationHistorySection
+import com.agupta07505.smartisland.ui.sections.NotificationsAndPrivacySection
+import com.agupta07505.smartisland.ui.sections.OrientationTab
+import com.agupta07505.smartisland.ui.sections.OrientationTabs
+import com.agupta07505.smartisland.ui.sections.PermissionsSection
+import com.agupta07505.smartisland.ui.sections.PositionsSection
+import com.agupta07505.smartisland.ui.sections.SupportSection
+import com.agupta07505.smartisland.ui.sections.TimingSection
+import com.agupta07505.smartisland.ui.sections.UpdatesAndDownloadsSection
+import com.agupta07505.smartisland.ui.sections.WeatherSettingsCard
+import com.agupta07505.smartisland.util.SystemServiceRecovery
+import com.agupta07505.smartisland.util.runCatchingLogged
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 
 internal enum class StudioTab {
     Studio,
@@ -423,7 +421,7 @@ fun SmartIslandHomeScreen(
                         .togetherWith(slideOutHorizontally(targetOffsetX = { it }) + fadeOut())
                 }
             },
-            label = "ScreenTransition"
+            label = stringResource(R.string.hs_002)
         ) { detailSection ->
             Box(Modifier.fillMaxSize()) {
             ThemedBackdrop()
@@ -660,7 +658,7 @@ private fun StudioTopHeader(
             if (appIcon != null) {
                 Image(
                     bitmap = appIcon,
-                    contentDescription = "Smart Island Logo",
+                    contentDescription = stringResource(R.string.hs_005),
                     modifier = Modifier
                         .size(42.dp)
                         .clip(RoundedCornerShape(12.dp))
@@ -793,8 +791,8 @@ private fun MasterPowerCard(
                     .padding(bottom = 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                SetupChip("Accessibility", overlayGranted, onSetupPermissionsClick)
-                SetupChip("Notifications", notificationGranted, onSetupPermissionsClick)
+                SetupChip(stringResource(R.string.hs_006), overlayGranted, onSetupPermissionsClick)
+                SetupChip(stringResource(R.string.hs_007), notificationGranted, onSetupPermissionsClick)
             }
             Box(
                 modifier = Modifier
@@ -828,7 +826,7 @@ private fun MasterPowerCard(
 
 @Composable
 private fun ThemeModeSelector(selected: String, onSelected: (String) -> Unit) {
-    val options = listOf("system" to "System", "light" to "Light", "dark" to "Dark")
+    val options = listOf("system" to stringResource(R.string.hs_008), "light" to stringResource(R.string.hs_009), "dark" to stringResource(R.string.hs_010))
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -906,7 +904,7 @@ private fun SettingsOverviewSection(
         SettingsCategoryGroup(title = stringResource(R.string.category_system_core)) {
             FeatureStudioNavigationCard(
                 title = stringResource(R.string.card_permissions_setup_title),
-                subtitle = "Accessibility, notification access, battery",
+                subtitle = stringResource(R.string.hs_011),
                 icon = Icons.Rounded.Shield,
                 iconColor = BadgeGreen,
                 statusText = if (!canEnable) stringResource(R.string.status_action_required) else null,
@@ -916,7 +914,7 @@ private fun SettingsOverviewSection(
 
             FeatureStudioNavigationCard(
                 title = stringResource(R.string.card_backup_restore_title),
-                subtitle = "Export or import all settings",
+                subtitle = stringResource(R.string.hs_012),
                 icon = Icons.Rounded.SettingsBackupRestore,
                 iconColor = BadgeBlue,
                 onClick = { onNavigateTo(FeatureDetailSection.BackupRestore) }
@@ -924,7 +922,7 @@ private fun SettingsOverviewSection(
 
             FeatureStudioNavigationCard(
                 title = stringResource(R.string.card_updates_downloads_title),
-                subtitle = "Check GitHub releases and download updates",
+                subtitle = stringResource(R.string.hs_013),
                 icon = Icons.Rounded.Download,
                 iconColor = BadgeTeal,
                 onClick = { onNavigateTo(FeatureDetailSection.UpdatesAndDownloads) }
@@ -932,7 +930,7 @@ private fun SettingsOverviewSection(
 
             FeatureStudioNavigationCard(
                 title = stringResource(R.string.card_support_requests_title),
-                subtitle = "Report issues, feature requests & community",
+                subtitle = stringResource(R.string.hs_014),
                 icon = Icons.Rounded.People,
                 iconColor = BadgePink,
                 onClick = { onNavigateTo(FeatureDetailSection.SupportCommunity) }
@@ -940,10 +938,10 @@ private fun SettingsOverviewSection(
 
             FeatureStudioNavigationCard(
                 title = stringResource(R.string.card_developer_options_title),
-                subtitle = "Diagnostics, log recording & developer options",
+                subtitle = stringResource(R.string.hs_015),
                 icon = Icons.Rounded.Code,
                 iconColor = BadgeSlate,
-                statusText = if (settings.recordLogs) "Recording" else null,
+                statusText = if (settings.recordLogs) stringResource(R.string.hs_016) else null,
                 statusColor = MaterialTheme.colorScheme.primary,
                 onClick = { onNavigateTo(FeatureDetailSection.DeveloperOptions) }
             )
@@ -978,7 +976,7 @@ private fun SettingsOverviewSection(
 
                 FeatureStudioNavigationCard(
                     title = stringResource(R.string.card_color_studio_title),
-                    subtitle = "Colours, opacity, gradients and card styles",
+                    subtitle = stringResource(R.string.hs_017),
                     icon = Icons.Rounded.Palette,
                     iconColor = BadgeViolet,
                     statusText = stringResource(R.string.card_color_studio_status, (settings.opacity * 100).toInt()),
@@ -988,7 +986,7 @@ private fun SettingsOverviewSection(
                 CollapsibleCard(
                     title = stringResource(R.string.island_font_title),
                     stateKey = "settings_appearance_fonts",
-                    summary = "Typography and font mixing",
+                    summary = stringResource(R.string.hs_018),
                     icon = Icons.Rounded.FontDownload,
                     initiallyExpanded = false
                 ) {
@@ -1003,7 +1001,7 @@ private fun SettingsOverviewSection(
             SettingsCategoryGroup(title = stringResource(R.string.category_behaviors_launcher)) {
                 FeatureStudioNavigationCard(
                     title = stringResource(R.string.card_notifications_privacy_title),
-                    subtitle = "Which apps and events show, lock screen privacy",
+                    subtitle = stringResource(R.string.hs_019),
                     icon = Icons.Rounded.Notifications,
                     statusText = if (settings.showOnLockScreen) stringResource(R.string.card_notifications_privacy_status_lock) else null,
                     onClick = { onNavigateTo(FeatureDetailSection.NotificationRules) }
@@ -1011,7 +1009,7 @@ private fun SettingsOverviewSection(
 
                 FeatureStudioNavigationCard(
                     title = stringResource(R.string.card_notification_history_title),
-                    subtitle = "Browse notifications the island has shown",
+                    subtitle = stringResource(R.string.hs_020),
                     icon = Icons.Rounded.History,
                     iconColor = BadgeIndigo,
                     statusText = if (settings.enableNotificationHistory) stringResource(R.string.card_notification_history_status_active) else null,
@@ -1021,7 +1019,7 @@ private fun SettingsOverviewSection(
 
                 FeatureStudioNavigationCard(
                     title = stringResource(R.string.card_app_shortcuts_title),
-                    subtitle = "Launch favourite apps from the island",
+                    subtitle = stringResource(R.string.hs_021),
                     icon = Icons.Rounded.Apps,
                     iconColor = BadgeTeal,
                     statusText = if (settings.enableAppShortcuts) {
@@ -1036,7 +1034,7 @@ private fun SettingsOverviewSection(
             SettingsCategoryGroup(title = stringResource(R.string.category_interaction)) {
                 FeatureStudioNavigationCard(
                     title = stringResource(R.string.card_gestures_guide_title),
-                    subtitle = "Swipes, taps, long press, sensitivity and vibration",
+                    subtitle = stringResource(R.string.hs_022),
                     icon = Icons.Rounded.Gesture,
                     iconColor = BadgePink,
                     onClick = { onNavigateTo(FeatureDetailSection.GesturesGuide) }
@@ -1279,7 +1277,7 @@ private fun DetailScreenHost(
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                    contentDescription = "Back",
+                    contentDescription = stringResource(R.string.hs_024),
                     tint = MaterialTheme.colorScheme.onSurface
                 )
             }
@@ -1292,14 +1290,14 @@ private fun DetailScreenHost(
                 FeatureDetailSection.GesturesGuide -> stringResource(R.string.detail_title_gestures_guide)
                 FeatureDetailSection.PermissionsCenter -> stringResource(R.string.detail_title_permissions_center)
                 FeatureDetailSection.BackupRestore -> stringResource(R.string.detail_title_backup_restore)
-                FeatureDetailSection.Diagnostics -> "Diagnostic log"
+                FeatureDetailSection.Diagnostics -> stringResource(R.string.hs_025)
                 FeatureDetailSection.Timing -> stringResource(R.string.detail_title_timing)
                 FeatureDetailSection.IdleWidgets -> stringResource(R.string.idle_widgets_title)
                 FeatureDetailSection.About -> stringResource(R.string.detail_title_about)
                 FeatureDetailSection.UpdatesAndDownloads -> stringResource(R.string.detail_title_updates_downloads)
                 FeatureDetailSection.SupportCommunity -> stringResource(R.string.detail_title_support_community)
                 FeatureDetailSection.DeveloperOptions -> stringResource(R.string.detail_title_developer_options)
-                FeatureDetailSection.FaceIdSettings -> "Face ID settings"
+                FeatureDetailSection.FaceIdSettings -> stringResource(R.string.hs_026)
                 FeatureDetailSection.WeatherSettings -> stringResource(R.string.weather_cfg_title)
                 FeatureDetailSection.NetSpeedSettings -> stringResource(R.string.net_cfg_title)
                 FeatureDetailSection.CalendarSettings -> stringResource(R.string.cal_cfg_title)
@@ -1455,7 +1453,7 @@ private fun WelcomeDialog(
 ) {
     val context = LocalContext.current
     val appIcon = remember(context) {
-        runCatchingLogged("WelcomeDialog", "Failed to get app icon") {
+        runCatchingLogged("HeaderSection", "Failed to get application icon") {
             val drawable = context.packageManager.getApplicationIcon(context.packageName)
             val width = drawable.intrinsicWidth.takeIf { it > 0 } ?: 144
             val height = drawable.intrinsicHeight.takeIf { it > 0 } ?: 144
@@ -1492,7 +1490,7 @@ private fun WelcomeDialog(
                 if (appIcon != null) {
                     Image(
                         bitmap = appIcon,
-                        contentDescription = "Smart Island Logo",
+                        contentDescription = stringResource(R.string.hs_029),
                         modifier = Modifier
                             .size(68.dp)
                             .clip(RoundedCornerShape(18.dp))
@@ -1531,7 +1529,7 @@ private fun WelcomeDialog(
 
                 Button(
                     onClick = {
-                        runCatchingLogged("WelcomeDialog", "Failed to open GitHub link") {
+                        runCatchingLogged("HeaderSection", "Failed to get application icon") {
                             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/agupta07505/SmartIsland")))
                         }
                     },
@@ -1561,7 +1559,7 @@ private fun WelcomeDialog(
 
                 OutlinedButton(
                     onClick = {
-                        runCatchingLogged("WelcomeDialog", "Failed to open Telegram link") {
+                        runCatchingLogged("HeaderSection", "Failed to get application icon") {
                             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://telegram.me/SmartIslandApp")))
                         }
                     },
@@ -1597,7 +1595,7 @@ private fun WelcomeDialog(
                 }
 
                 TextButton(onClick = onTakeTour, modifier = Modifier.fillMaxWidth()) {
-                    Text("Take a quick tour of the gestures", fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.hs_034), fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -1623,7 +1621,7 @@ fun SmartIslandHomeScreenLightPreview() {
     }
 }
 
-@Preview(showBackground = true, name = "Dark Mode")
+@Preview(showBackground = true, name = "Light Mode")
 @Composable
 fun SmartIslandHomeScreenDarkPreview() {
     SmartIslandTheme(darkTheme = true) {

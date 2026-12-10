@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui.sections
-
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -17,32 +16,34 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
-import com.agupta07505.smartisland.ui.glass.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import com.agupta07505.smartisland.ui.glass.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.data.SmartIslandSettingsRepository
+import com.agupta07505.smartisland.ui.glass.Card
+import com.agupta07505.smartisland.ui.glass.Switch
 import com.agupta07505.smartisland.util.AppLogRecorder
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
  * Diagnostic log: switch recording on, reproduce the problem (a WhatsApp or VoIP call that the island did not pick
@@ -66,14 +67,14 @@ fun DiagnosticsSection(
     }
 
     val exportLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.CreateDocument("text/plain")
+        contract = ActivityResultContracts.CreateDocument(stringResource(R.string.u_395))
     ) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
         scope.launch {
             val result = AppLogRecorder.exportLogsToUri(context, uri, settings)
             Toast.makeText(
                 context,
-                if (result.isSuccess) "Log exported" else "Export failed: ${result.exceptionOrNull()?.localizedMessage ?: "IO error"}",
+                if (result.isSuccess) context.getString(R.string.u_158) else "Export failed: ${result.exceptionOrNull()?.localizedMessage ?: "IO error"}",
                 Toast.LENGTH_LONG
             ).show()
         }
@@ -96,13 +97,13 @@ fun DiagnosticsSection(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Record diagnostic log",
+                            text = stringResource(R.string.u_220),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold
                         )
                         Text(
-                            text = "Turn this on, then reproduce the missed WhatsApp or VoIP call. " +
-                                "The log keeps going after the app is restarted or killed.",
+                            text = stringResource(R.string.u_299) +
+                                stringResource(R.string.u_282),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -117,7 +118,7 @@ fun DiagnosticsSection(
                     )
                 }
                 Text(
-                    text = "${if (settings.recordLogs) "Recording" else "Not recording"} • $entryCount entries",
+                    text = "${if (settings.recordLogs) "Recording" else stringResource(R.string.u_181)} • $entryCount entries",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -133,26 +134,26 @@ fun DiagnosticsSection(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Text(
-                    text = "Export or clear",
+                    text = stringResource(R.string.u_105),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold
                 )
                 Text(
-                    text = "The report holds device details, permission status, your settings, the recorded " +
-                        "events and the app's logcat. It can contain notification titles from the apps being " +
-                        "logged, so check it before sharing.",
+                    text = stringResource(R.string.u_284) +
+                        stringResource(R.string.u_337) +
+                        stringResource(R.string.u_362),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Button(onClick = {
-                        val stamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
+                        val stamp = SimpleDateFormat(context.getString(R.string.u_408), Locale.US).format(Date())
                         exportLauncher.launch("smartisland_log_$stamp.txt")
-                    }) { Text("Export log") }
+                    }) { Text(stringResource(R.string.u_104)) }
                     OutlinedButton(onClick = {
                         AppLogRecorder.clear(context)
                         entryCount = AppLogRecorder.getLogCount()
-                    }) { Text("Clear") }
+                    }) { Text(stringResource(R.string.u_061)) }
                 }
             }
         }

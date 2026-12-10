@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui.sections
-
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -32,18 +31,18 @@ import androidx.compose.material.icons.rounded.CenterFocusStrong
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.FitScreen
 import androidx.compose.material.icons.rounded.Smartphone
-import com.agupta07505.smartisland.ui.glass.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import com.agupta07505.smartisland.ui.glass.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -59,12 +58,12 @@ import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.data.SmartIslandSettingsRepository
 import com.agupta07505.smartisland.ui.SliderSettingItem
-import com.agupta07505.smartisland.ui.components.CollapsibleCard
 import com.agupta07505.smartisland.ui.bounceClick
-import kotlinx.coroutines.launch
+import com.agupta07505.smartisland.ui.components.CollapsibleCard
+import com.agupta07505.smartisland.ui.glass.Card
+import com.agupta07505.smartisland.ui.glass.Switch
 import kotlin.math.abs
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
+import kotlinx.coroutines.launch
 
 @Composable
 fun PositionsSection(
@@ -199,9 +198,9 @@ fun PositionsSection(
         }
 
         CollapsibleCard(
-            title = "Quick presets",
+            title = stringResource(R.string.mi_001),
             stateKey = "pos_presets_${if (settings.enableNotchMode) "notch" else "pill"}",
-            summary = "One-tap layouts for common camera cutouts",
+            summary = stringResource(R.string.mi_002),
             initiallyExpanded = false,
             framed = false
         ) {
@@ -402,18 +401,18 @@ fun PositionsSection(
         }
 
         CollapsibleCard(
-            title = "Exempt apps",
+            title = stringResource(R.string.u_097),
             stateKey = "pos_exempt_apps",
-            summary = "Apps that switch the island totally off in portrait",
+            summary = stringResource(R.string.u_034),
             initiallyExpanded = false
         ) {
             ExemptAppsCard(settings = settings, repository = repository, landscape = false)
         }
 
         CollapsibleCard(
-            title = "Size and position",
+            title = stringResource(R.string.u_254),
             stateKey = "pos_tuning_${if (settings.enableNotchMode) "notch" else "pill"}",
-            summary = "Width, height, offsets and corner radius",
+            summary = stringResource(R.string.u_313),
             initiallyExpanded = false,
             framed = false
         ) {
@@ -641,9 +640,9 @@ fun PositionsSection(
         }
 
         CollapsibleCard(
-            title = "Shadow",
+            title = stringResource(R.string.u_246),
             stateKey = "pos_look_${if (settings.enableNotchMode) "notch" else "pill"}",
-            summary = "Drop shadow under the island (opacity and colour are in Colors)",
+            summary = stringResource(R.string.u_087),
             initiallyExpanded = false,
             framed = false
         ) {

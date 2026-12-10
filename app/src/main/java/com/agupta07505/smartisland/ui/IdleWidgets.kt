@@ -6,62 +6,46 @@
  */
 
 package com.agupta07505.smartisland.ui
-
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Easing
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.FastOutLinearInEasing
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.fadeIn
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.core.graphics.drawable.toBitmap
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.res.stringResource
-import com.agupta07505.smartisland.R
-import com.agupta07505.smartisland.model.WidgetIslandContent
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AcUnit
+import androidx.compose.material.icons.rounded.AccessTime
 import androidx.compose.material.icons.rounded.Air
 import androidx.compose.material.icons.rounded.Alarm
 import androidx.compose.material.icons.rounded.ArrowDownward
@@ -70,65 +54,79 @@ import androidx.compose.material.icons.rounded.Battery5Bar
 import androidx.compose.material.icons.rounded.BatteryAlert
 import androidx.compose.material.icons.rounded.BatteryChargingFull
 import androidx.compose.material.icons.rounded.BatteryFull
+import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.CalendarToday
-import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Cloud
+import androidx.compose.material.icons.rounded.DataSaverOn
 import androidx.compose.material.icons.rounded.DirectionsCar
 import androidx.compose.material.icons.rounded.DoNotDisturbOn
-import androidx.compose.material.icons.rounded.NotificationsOff
-import androidx.compose.material.icons.rounded.Notifications
-import androidx.compose.material.icons.rounded.SportsEsports
-import androidx.compose.material.icons.rounded.TheaterComedy
-import androidx.compose.material.icons.rounded.VolumeOff
-import androidx.compose.material.icons.rounded.Work
-import androidx.compose.material.icons.rounded.NightsStay
-import androidx.compose.material.icons.rounded.AccessTime
-import androidx.compose.material.icons.rounded.DataSaverOn
 import androidx.compose.material.icons.rounded.Event
+import androidx.compose.material.icons.rounded.NightsStay
+import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.NotificationsOff
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.SettingsEthernet
 import androidx.compose.material.icons.rounded.SignalCellularAlt
 import androidx.compose.material.icons.rounded.SignalWifiOff
-import androidx.compose.material.icons.rounded.Wifi
+import androidx.compose.material.icons.rounded.SportsEsports
+import androidx.compose.material.icons.rounded.TheaterComedy
+import androidx.compose.material.icons.rounded.VolumeOff
 import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.material.icons.rounded.WbCloudy
 import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material.icons.rounded.WbTwilight
+import androidx.compose.material.icons.rounded.Wifi
+import androidx.compose.material.icons.rounded.Work
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.graphics.drawable.toBitmap
+import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.model.AttentionStates
 import com.agupta07505.smartisland.model.CalendarRules
+import com.agupta07505.smartisland.model.DndModes
 import com.agupta07505.smartisland.model.GlyphAttention
 import com.agupta07505.smartisland.model.GlyphMotion
 import com.agupta07505.smartisland.model.GlyphMotionKind
 import com.agupta07505.smartisland.model.GlyphMotions
 import com.agupta07505.smartisland.model.IdleSchedule
+import com.agupta07505.smartisland.model.IdleSlots
 import com.agupta07505.smartisland.model.IdleWidgetKind
 import com.agupta07505.smartisland.model.IdleWidgets
-import com.agupta07505.smartisland.model.IdleSlots
-import com.agupta07505.smartisland.model.DndModes
 import com.agupta07505.smartisland.model.ModeKind
 import com.agupta07505.smartisland.model.ModeStatus
 import com.agupta07505.smartisland.model.NetConnection
@@ -137,12 +135,13 @@ import com.agupta07505.smartisland.model.NetUsage
 import com.agupta07505.smartisland.model.NotificationCounts
 import com.agupta07505.smartisland.model.WeatherDisplay
 import com.agupta07505.smartisland.model.WeatherLook
+import com.agupta07505.smartisland.model.WeatherMorph
 import com.agupta07505.smartisland.model.WeatherPill
 import com.agupta07505.smartisland.model.WeatherReadouts
 import com.agupta07505.smartisland.model.WeatherRules
 import com.agupta07505.smartisland.model.WeatherSlotFace
 import com.agupta07505.smartisland.model.WeatherStat
-import com.agupta07505.smartisland.model.WeatherMorph
+import com.agupta07505.smartisland.model.WidgetIslandContent
 import com.agupta07505.smartisland.model.nextStepWithContent
 import com.agupta07505.smartisland.model.weatherLook
 import com.agupta07505.smartisland.ui.IslandText as Text
@@ -268,7 +267,7 @@ private fun PauseToggle(paused: Boolean, onClick: () -> Unit) {
     ) {
         Icon(
             imageVector = if (paused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
-            contentDescription = if (paused) "Resume widget switching" else "Pause widget switching",
+            contentDescription = if (paused) stringResource(R.string.u_226) else stringResource(R.string.u_195),
             tint = Color.White,
             modifier = Modifier.size(18.dp)
         )
@@ -294,7 +293,7 @@ private fun ClockIslandBody(frame: IdleWidgetFrame) {
     val locale = Locale.getDefault()
     val timeFormat = remember(is24, locale) { SimpleDateFormat(if (is24) "HH:mm" else "h:mm a", locale) }
     val dateFormat = remember(locale) {
-        SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM"), locale)
+        SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(locale, context.getString(R.string.u_088)), locale)
     }
     val date = Date(frame.data.nowMs)
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -331,7 +330,7 @@ private fun DateIslandBody(frame: IdleWidgetFrame) {
                 year = SimpleDateFormat("yyyy", locale).format(date).toIntOrNull() ?: 0
             )
         } else {
-            SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(locale, "EEEEdMMMMy"), locale).format(date)
+            SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(locale, context.getString(R.string.u_089)), locale).format(date)
         }
     }
     // The next calendar event (within 24 hours) under the date: its title, when it begins and how long until then.
@@ -480,7 +479,7 @@ private fun WindIslandBody(frame: IdleWidgetFrame) {
                 softWrap = false
             )
             Text(
-                text = listOfNotNull("Wind", direction).joinToString(" \u00B7 "),
+                text = listOfNotNull(stringResource(R.string.u_314), direction).joinToString(" \u00B7 "),
                 color = SOFT_WHITE,
                 fontSize = 11.sp,
                 maxLines = 1
@@ -1567,7 +1566,7 @@ internal fun IdleWidgetValue(kind: IdleWidgetKind, frame: IdleWidgetFrame, compa
     val locale = Locale.getDefault()
     val timeFormat = remember(is24, locale) { SimpleDateFormat(if (is24) "HH:mm" else "h:mm", locale) }
     val dateFormat = remember(locale) {
-        SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(locale, "EEEd"), locale)
+        SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(locale, context.getString(R.string.u_090)), locale)
     }
     val dayFormat = remember(locale) { SimpleDateFormat("d", locale) }
     val weekdayFormat = remember(locale) { SimpleDateFormat("EEE", locale) }

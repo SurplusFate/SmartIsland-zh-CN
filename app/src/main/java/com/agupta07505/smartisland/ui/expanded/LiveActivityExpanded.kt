@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui.expanded
-
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -27,7 +26,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material3.Icon
-import com.agupta07505.smartisland.ui.IslandText as Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -38,13 +36,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.model.IslandNotification
+import com.agupta07505.smartisland.ui.IslandText as Text
 import com.agupta07505.smartisland.ui.bounceClick
 import com.agupta07505.smartisland.util.LiveActivityParser
 
@@ -68,14 +69,14 @@ fun LiveActivityExpanded(
 
     val (etaText, progressRatio, statusTitle, subStatusText) = remember(notification) {
         if (notification == null) {
-            Tuple4("Active", 0.65f, "Live Tracking", "Tracking in real-time")
+            Tuple4("Active", 0.65f, "Live Tracking", context.getString(R.string.u_293))
         } else {
             val text = "${notification.title} ${notification.text}"
             val matcher = java.util.regex.Pattern.compile("(\\d+)\\s*(?:mins?|minutes?|min|m)\\b", java.util.regex.Pattern.CASE_INSENSITIVE).matcher(text)
             val eta = if (matcher.find()) "${matcher.group(1)} min" else "Active"
             val pct = if (notification.progressMax > 0) (notification.progress.toFloat() / notification.progressMax.toFloat()).coerceIn(0.15f, 0.95f) else 0.65f
             val title = if (notification.title.isNotBlank()) notification.title else notification.appName
-            val sub = if (notification.text.isNotBlank()) notification.text else "Live activity update"
+            val sub = if (notification.text.isNotBlank()) notification.text else context.getString(R.string.u_156)
             Tuple4(eta, pct, title, sub)
         }
     }
@@ -224,9 +225,9 @@ fun LiveActivityExpanded(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text("Initial", color = LocalIslandPalette.current.textMuted, fontSize = 10.sp)
+                Text(stringResource(R.string.u_139), color = LocalIslandPalette.current.textMuted, fontSize = 10.sp)
                 Text("Traveled ${(progressRatio * 100).toInt()}%", color = brandColor, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                Text("Destination", color = LocalIslandPalette.current.textMuted, fontSize = 10.sp)
+                Text(stringResource(R.string.u_081), color = LocalIslandPalette.current.textMuted, fontSize = 10.sp)
             }
         }
 
@@ -281,7 +282,7 @@ fun LiveActivityExpanded(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.KeyboardArrowDown,
-                    contentDescription = "Open App",
+                    contentDescription = stringResource(R.string.u_188),
                     tint = LocalIslandPalette.current.text,
                     modifier = Modifier.size(16.dp)
                 )

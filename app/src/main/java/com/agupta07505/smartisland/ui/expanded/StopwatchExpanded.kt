@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui.expanded
-
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -32,32 +31,33 @@ import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.Icon
-import com.agupta07505.smartisland.ui.IslandText as Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableLongStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.di.SmartIslandRepositories
 import com.agupta07505.smartisland.model.IslandNotification
+import com.agupta07505.smartisland.ui.IslandText as Text
 import com.agupta07505.smartisland.ui.bounceClick
 import com.agupta07505.smartisland.ui.rememberRecordingSeconds
 import com.agupta07505.smartisland.util.TimerStopwatchParser
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.mutableStateOf
 
 @Composable
 fun StopwatchExpanded(
@@ -244,12 +244,12 @@ private fun StopwatchExpandedMiui(
                     "Paused"
                 } else if (lapCount > 1) {
                     "Lap $lapCount"
-                } else if (notifText.isNotBlank() && !notifText.equals("Stopwatch", ignoreCase = true) && !notifText.contains("00:")) {
+                } else if (notifText.isNotBlank() && !notifText.equals(stringResource(R.string.u_267), ignoreCase = true) && !notifText.contains("00:")) {
                     notifText
                 } else if (notifTitle.isNotBlank() && !notifTitle.equals("Stopwatch", ignoreCase = true) && !notifTitle.contains("00:")) {
                     notifTitle
                 } else {
-                    "Stopwatch Active"
+                    stringResource(R.string.u_268)
                 }
                 Text(
                     text = subtitle,
@@ -337,7 +337,7 @@ private fun StopwatchExpandedMiui(
             ) {
                 Icon(
                     imageVector = if (isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
-                    contentDescription = if (isPaused) "Resume" else "Pause",
+                    contentDescription = if (isPaused) "Resume" else stringResource(R.string.u_194),
                     tint = Color.Black,
                     modifier = Modifier.size(18.dp)
                 )
@@ -364,7 +364,7 @@ private fun StopwatchExpandedMiui(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Refresh,
-                    contentDescription = "Reset",
+                    contentDescription = stringResource(R.string.u_224),
                     tint = Color(0xFFE4E4E7),
                     modifier = Modifier.size(16.dp)
                 )
@@ -456,12 +456,12 @@ private fun StopwatchExpandedCurrent(
                 val notifTitle = notification?.title.orEmpty()
                 val subtitle = if (isPaused) {
                     "Paused"
-                } else if (notifText.isNotBlank() && !notifText.equals("Stopwatch", ignoreCase = true) && !notifText.contains("00:")) {
+                } else if (notifText.isNotBlank() && !notifText.equals(stringResource(R.string.u_267), ignoreCase = true) && !notifText.contains("00:")) {
                     notifText
                 } else if (notifTitle.isNotBlank() && !notifTitle.equals("Stopwatch", ignoreCase = true) && !notifTitle.contains("00:")) {
                     notifTitle
                 } else {
-                    "Stopwatch Active"
+                    stringResource(R.string.u_268)
                 }
                 Text(
                     text = subtitle,

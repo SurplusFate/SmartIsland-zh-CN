@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui.sections
-
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -69,7 +68,7 @@ fun HeaderSection() {
             if (appIcon != null) {
                 Image(
                     bitmap = appIcon,
-                    contentDescription = "App Logo",
+                    contentDescription = stringResource(R.string.u_031),
                     modifier = Modifier
                         .size(64.dp)
                         .clip(RoundedCornerShape(16.dp))

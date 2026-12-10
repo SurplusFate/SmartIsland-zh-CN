@@ -8,89 +8,88 @@
 @file:OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 
 package com.agupta07505.smartisland.ui.expanded
-
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.outlined.PictureInPictureAlt
-import androidx.compose.material.icons.outlined.VerticalSplit
-import androidx.compose.material3.Icon
-import androidx.compose.ui.graphics.vector.ImageVector
-import com.agupta07505.smartisland.model.AppShortcutAction
-import com.agupta07505.smartisland.model.appShortcutMenu
-import com.agupta07505.smartisland.model.floatingWindowRoute
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import com.agupta07505.smartisland.ui.IslandText as Text
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.PictureInPictureAlt
+import androidx.compose.material.icons.outlined.VerticalSplit
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
-import com.agupta07505.smartisland.ui.LocalCardShown
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.fillMaxSize
-import com.agupta07505.smartisland.model.LauncherPage
-import com.agupta07505.smartisland.model.LauncherSwipe
-import com.agupta07505.smartisland.model.launcherPageAfter
-import androidx.compose.ui.layout.layout
-import androidx.compose.ui.layout.onSizeChanged
-import kotlin.math.roundToInt
-import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.boundsInRoot
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInRoot
-import com.agupta07505.smartisland.data.PinnedApps
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.graphics.drawable.toBitmap
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.data.LaunchableApp
+import com.agupta07505.smartisland.data.PinnedApps
+import com.agupta07505.smartisland.data.SmartIslandSettings
+import com.agupta07505.smartisland.model.AppShortcutAction
 import com.agupta07505.smartisland.model.IslandMode
 import com.agupta07505.smartisland.model.IslandNotification
-import com.agupta07505.smartisland.data.SmartIslandSettings
-import com.agupta07505.smartisland.data.LaunchableApp
+import com.agupta07505.smartisland.model.LauncherPage
+import com.agupta07505.smartisland.model.LauncherSwipe
+import com.agupta07505.smartisland.model.appShortcutMenu
+import com.agupta07505.smartisland.model.floatingWindowRoute
+import com.agupta07505.smartisland.model.launcherPageAfter
+import com.agupta07505.smartisland.ui.IslandText as Text
+import com.agupta07505.smartisland.ui.LocalCardShown
 import com.agupta07505.smartisland.util.GestureSensitivity
-import androidx.core.graphics.drawable.toBitmap
-import androidx.compose.ui.res.stringResource
-import com.agupta07505.smartisland.R
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
+import kotlin.math.roundToInt
 
 /** Card heights kept by the host so they outlive the card's own composition (the host rebuilds the card each time the island closes). */
 class CardHeightCache {
@@ -205,6 +204,7 @@ fun IslandExpandedContent(
         initialPage = selectedPage,
         pageCount = { pageCards.size }
     )
+    val context = LocalContext.current
 
     // A measured height is forgotten when the card's content changes, so the probe measures it again.
     val heightSignatures = cardHeightCache.signatures
@@ -275,7 +275,7 @@ fun IslandExpandedContent(
             if (byFinger && !com.agupta07505.smartisland.model.PagerSelection.dragStillValid(shapeChangedDuringDrag)) {
                 // The pages moved under the finger: show the shown card's page again and write nothing.
                 com.agupta07505.smartisland.util.AppLogRecorder.i(
-                    "IslandPager",
+                    context.getString(R.string.u_143),
                     "Pager drag dropped: the cards changed during the drag (settledPage=$settled, selectedPage=${selectedPageNow.value})"
                 )
                 com.agupta07505.smartisland.model.PagerSelection.jumpTarget(settled, selectedPageNow.value, cards.size)
@@ -2063,4 +2063,3 @@ private fun NeighbourHeightProbe(
         layout(0, 0) {}
     }
 }
-

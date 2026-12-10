@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui.sections
-
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -123,8 +122,8 @@ internal fun IslandFontPicker(
         }
         IslandFontOptions.forEach { option ->
             FontRow(
-                label = option.label,
-                note = option.note,
+                label = stringResource(option.labelRes),
+                note = stringResource(option.noteRes),
                 family = option.family,
                 isSelected = selected.isNotEmpty() && option.id == selected,
                 onClick = { onSelected(option.id) }

@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui.pickers
-
 import android.util.LruCache
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -135,7 +134,7 @@ fun AppPickerDialog(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Select Pinned Apps",
+                    text = stringResource(R.string.u_241),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -169,7 +168,7 @@ fun AppPickerDialog(
                     trailingIcon = {
                         if (query.isNotEmpty()) {
                             IconButton(onClick = { query = "" }) {
-                                Icon(Icons.Rounded.Close, contentDescription = "Clear search", modifier = Modifier.size(18.dp))
+                                Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.u_062), modifier = Modifier.size(18.dp))
                             }
                         }
                     },
@@ -288,7 +287,7 @@ fun AppPickerDialog(
             TextButton(
                 onClick = onDismiss
             ) {
-                Text("Done", fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.u_084), fontWeight = FontWeight.Bold)
             }
         }
     )

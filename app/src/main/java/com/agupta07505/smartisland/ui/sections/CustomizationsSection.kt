@@ -6,14 +6,12 @@
  */
 
 package com.agupta07505.smartisland.ui.sections
-
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -43,23 +41,24 @@ import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Videocam
 import androidx.compose.material.icons.rounded.WifiTethering
 import androidx.compose.material3.AlertDialog
-import com.agupta07505.smartisland.ui.glass.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
-import com.agupta07505.smartisland.ui.glass.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -77,38 +76,38 @@ import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.data.SmartIslandSettingsRepository
 import com.agupta07505.smartisland.ui.SliderSettingItem
 import com.agupta07505.smartisland.ui.bounceClick
-import kotlinx.coroutines.launch
+import com.agupta07505.smartisland.ui.glass.Card
+import com.agupta07505.smartisland.ui.glass.Switch
 import kotlin.math.abs
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
+import kotlinx.coroutines.launch
 
-private val PRESET_COLORS = listOf(
-    0xFF10B981L to "Emerald",
-    0xFF38BDF8L to "Sky",
-    0xFF6366F1L to "Indigo",
-    0xFFFF6B9AL to "Pink",
-    0xFFEF4444L to "Coral",
-    0xFFF59E0BL to "Amber",
-    0xFF8B5CF6L to "Purple"
+private val PRESET_COLORS: List<Pair<Long, Int>> = listOf(
+    0xFF10B981L to R.string.u_092,
+    0xFF38BDF8L to R.string.u_402,
+    0xFF6366F1L to R.string.u_138,
+    0xFFFF6B9AL to R.string.u_204,
+    0xFFEF4444L to R.string.u_073,
+    0xFFF59E0BL to R.string.u_027,
+    0xFF8B5CF6L to R.string.u_215
 )
 
-internal val GRADIENT_PRESET_COLORS = listOf(
-    0xFF2563EBL to "Blue",
-    0xFF7C3AEDL to "Purple",
-    0xFFDB2777L to "Pink",
-    0xFFEA580CL to "Orange",
-    0xFF10B981L to "Emerald",
-    0xFF38BDF8L to "Sky"
+internal val GRADIENT_PRESET_COLORS: List<Pair<Long, Int>> = listOf(
+    0xFF2563EBL to R.string.u_047,
+    0xFF7C3AEDL to R.string.u_215,
+    0xFFDB2777L to R.string.u_204,
+    0xFFEA580CL to R.string.u_190,
+    0xFF10B981L to R.string.u_092,
+    0xFF38BDF8L to R.string.u_402
 )
 
-internal val PILL_PRESET_COLORS = listOf(
-    0xFF000000L to "Black",
-    0xFF1C1C1EL to "Slate",
-    0xFF0A192FL to "Navy",
-    0xFF1E1B4BL to "Violet",
-    0xFF18181BL to "Zinc",
-    0xFF10B981L to "Emerald",
-    0xFF38BDF8L to "Sky"
+internal val PILL_PRESET_COLORS: List<Pair<Long, Int>> = listOf(
+    0xFF000000L to R.string.u_046,
+    0xFF1C1C1EL to R.string.u_256,
+    0xFF0A192FL to R.string.u_171,
+    0xFF1E1B4BL to R.string.u_307,
+    0xFF18181BL to R.string.u_317,
+    0xFF10B981L to R.string.u_092,
+    0xFF38BDF8L to R.string.u_402
 )
 
 private data class FeatureColorConfig(
@@ -550,7 +549,7 @@ fun CustomizationsSection(
 @Composable
 internal fun ColorPresetRow(
     selectedColor: Long,
-    swatches: List<Pair<Long, String>>,
+    swatches: List<Pair<Long, Int>>,
     onColorSelected: (Long) -> Unit,
     onCustomClicked: () -> Unit
 ) {
@@ -577,7 +576,7 @@ internal fun ColorPresetRow(
                 if (isSelected) {
                     Icon(
                         imageVector = Icons.Rounded.Check,
-                        contentDescription = "Selected",
+                        contentDescription = stringResource(R.string.u_243),
                         tint = Color.White,
                         modifier = Modifier.size(12.dp)
                     )
@@ -610,7 +609,7 @@ internal fun ColorPresetRow(
             if (isCustom) {
                 Icon(
                     imageVector = Icons.Rounded.Check,
-                    contentDescription = "Custom",
+                    contentDescription = stringResource(R.string.u_074),
                     tint = if (Color(selectedColor).red * 0.299 + Color(selectedColor).green * 0.587 + Color(selectedColor).blue * 0.114 > 0.5) Color.Black else Color.White,
                     modifier = Modifier.size(12.dp)
                 )

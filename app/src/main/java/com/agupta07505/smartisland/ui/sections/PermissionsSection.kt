@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui.sections
-
 import android.content.Intent
 import android.provider.Settings
 import android.widget.Toast
@@ -31,7 +30,6 @@ import androidx.compose.material.icons.rounded.FlashOn
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import com.agupta07505.smartisland.ui.glass.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -40,23 +38,26 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.ui.PermissionCard
+import com.agupta07505.smartisland.ui.glass.Card
 import com.agupta07505.smartisland.util.OemAutostartUtil
 import com.agupta07505.smartisland.util.ShizukuManager
 import com.agupta07505.smartisland.util.ShizukuMethodCheck
@@ -65,8 +66,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 
 @Composable
 fun PermissionsSection(
@@ -203,10 +202,10 @@ fun PermissionsSection(
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             val shizukuStateText = when {
-                                !ShizukuManager.isInstalled(context) -> "Not Installed"
-                                !ShizukuManager.isBinderAvailable() -> "Shizuku Not Running"
-                                !ShizukuManager.hasPermission() -> "Permission Required"
-                                else -> "Ready to Auto-Grant"
+                                !ShizukuManager.isInstalled(context) -> stringResource(R.string.pm_001)
+                                !ShizukuManager.isBinderAvailable() -> stringResource(R.string.pm_002)
+                                !ShizukuManager.hasPermission() -> stringResource(R.string.pm_003)
+                                else -> stringResource(R.string.pm_004)
                             }
                             Text(
                                 text = shizukuStateText,
@@ -268,7 +267,7 @@ fun PermissionsSection(
                                     result.onSuccess {
                                         Toast.makeText(
                                             context,
-                                            "Accessibility service repaired via Shizuku!",
+                                            context.getString(R.string.pm_005),
                                             Toast.LENGTH_SHORT
                                         ).show()
                                         onRefreshPermissions()
@@ -287,7 +286,7 @@ fun PermissionsSection(
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                 ) {
                     Text(
-                        text = if (isRepairingAccessibility) "Repairing Accessibility..." else "Repair Accessibility (Shizuku)",
+                        text = if (isRepairingAccessibility) stringResource(R.string.pm_006) else stringResource(R.string.pm_007),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -477,7 +476,7 @@ fun PermissionsSection(
                         }
                         Column {
                             Text(
-                                text = "Suppress System Overlay Warning",
+                                text = stringResource(R.string.pm_008),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -490,7 +489,7 @@ fun PermissionsSection(
                                         .padding(horizontal = 8.dp, vertical = 2.dp)
                                 ) {
                                     Text(
-                                        text = "Configured",
+                                        text = stringResource(R.string.pm_009),
                                         color = Color(0xFF0F9F6E),
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold
@@ -508,18 +507,18 @@ fun PermissionsSection(
                             }
                             context.safeStartActivity(
                                 intent,
-                                "Cannot open app notification settings on this device."
+                                context.getString(R.string.pm_010)
                             )
                         },
                         shape = RoundedCornerShape(10.dp),
                         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
                     ) {
-                        Text(if (isOverlayWarningDisabled) "Open" else "Hide Alert", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        Text(if (isOverlayWarningDisabled) stringResource(R.string.pm_011) else stringResource(R.string.pm_012), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    text = "Opens Android system notification channels to hide the persistent \"Smart Island is displaying over other apps\" banner.",
+                    text = stringResource(R.string.pm_013),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     lineHeight = 16.sp
@@ -566,7 +565,7 @@ fun PermissionsSection(
                         }
                         Column {
                             Text(
-                                text = "OEM Autostart & Kill Protection",
+                                text = stringResource(R.string.pm_014),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -579,7 +578,7 @@ fun PermissionsSection(
                                         .padding(horizontal = 8.dp, vertical = 2.dp)
                                 ) {
                                     Text(
-                                        text = "Configured",
+                                        text = stringResource(R.string.pm_015),
                                         color = Color(0xFF0F9F6E),
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold
@@ -597,7 +596,7 @@ fun PermissionsSection(
                                         val result = ShizukuManager.grantOemAutostartAndKillProtection(context)
                                         result.onSuccess {
                                             isOemAutostartEnabled = true
-                                            Toast.makeText(context, "OEM autostart granted via Shizuku!", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, context.getString(R.string.pm_016), Toast.LENGTH_SHORT).show()
                                         }.onFailure { err ->
                                             Toast.makeText(context, "Error: ${err.localizedMessage}", Toast.LENGTH_SHORT).show()
                                         }
@@ -606,7 +605,7 @@ fun PermissionsSection(
                                 shape = RoundedCornerShape(10.dp),
                                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                             ) {
-                                Text("Shizuku", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                Text(stringResource(R.string.pm_017), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                             }
                         }
                         OutlinedButton(
@@ -617,13 +616,13 @@ fun PermissionsSection(
                             shape = RoundedCornerShape(10.dp),
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
                         ) {
-                            Text("Fix Kills", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                            Text(stringResource(R.string.pm_018), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    text = "On Xiaomi/HyperOS, Samsung OneUI, OPPO ColorOS, and Vivo OriginOS, enable Autostart to prevent custom OEM task killers from terminating Smart Island.",
+                    text = stringResource(R.string.pm_019),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     lineHeight = 16.sp

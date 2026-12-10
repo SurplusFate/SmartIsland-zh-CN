@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui.sections
-
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
@@ -23,7 +22,6 @@ import androidx.compose.material.icons.rounded.Gavel
 import androidx.compose.material.icons.rounded.People
 import androidx.compose.material.icons.rounded.RateReview
 import androidx.compose.material.icons.rounded.Star
-import com.agupta07505.smartisland.ui.glass.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -32,11 +30,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.res.stringResource
 import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.ui.components.ClickableRowItem
+import com.agupta07505.smartisland.ui.glass.Card
 import com.agupta07505.smartisland.util.runCatchingLogged
 
 @Composable
@@ -71,7 +70,7 @@ fun SupportSection() {
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/agupta07505/SmartIsland"))
                         runCatchingLogged("SupportSection", "Failed to open Star on GitHub link") {
                             context.startActivity(intent)
-                        } ?: Toast.makeText(context, "Cannot open link", Toast.LENGTH_SHORT).show()
+                        } ?: Toast.makeText(context, context.getString(R.string.u_057), Toast.LENGTH_SHORT).show()
                     }
                 )
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
@@ -84,7 +83,7 @@ fun SupportSection() {
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://telegram.me/SmartIslandApp"))
                         runCatchingLogged("SupportSection", "Failed to open Telegram Community link") {
                             context.startActivity(intent)
-                        } ?: Toast.makeText(context, "Cannot open link", Toast.LENGTH_SHORT).show()
+                        } ?: Toast.makeText(context, context.getString(R.string.u_057), Toast.LENGTH_SHORT).show()
                     }
                 )
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
@@ -97,7 +96,7 @@ fun SupportSection() {
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/agupta07505/SmartIsland/issues/new?template=feature_request.md"))
                         runCatchingLogged("SupportSection", "Failed to open Feature Request link") {
                             context.startActivity(intent)
-                        } ?: Toast.makeText(context, "Cannot open link", Toast.LENGTH_SHORT).show()
+                        } ?: Toast.makeText(context, context.getString(R.string.u_057), Toast.LENGTH_SHORT).show()
                     }
                 )
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
@@ -110,7 +109,7 @@ fun SupportSection() {
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/agupta07505/SmartIsland/issues/new?template=bug_report.md"))
                         runCatchingLogged("SupportSection", "Failed to open Bug Report link") {
                             context.startActivity(intent)
-                        } ?: Toast.makeText(context, "Cannot open link", Toast.LENGTH_SHORT).show()
+                        } ?: Toast.makeText(context, context.getString(R.string.u_057), Toast.LENGTH_SHORT).show()
                     }
                 )
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
@@ -123,7 +122,7 @@ fun SupportSection() {
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/agupta07505/SmartIsland/blob/main/LICENSE"))
                         runCatchingLogged("SupportSection", "Failed to open License link") {
                             context.startActivity(intent)
-                        } ?: Toast.makeText(context, "Cannot open link", Toast.LENGTH_SHORT).show()
+                        } ?: Toast.makeText(context, context.getString(R.string.u_057), Toast.LENGTH_SHORT).show()
                     }
                 )
             }

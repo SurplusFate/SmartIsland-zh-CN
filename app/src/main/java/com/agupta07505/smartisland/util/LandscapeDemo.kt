@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.util
-
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
@@ -107,7 +106,7 @@ object LandscapeDemo {
                         }
                         _progress.value = LabProgress(
                             running = true, stageIndex = index, stageCount = stages.size,
-                            stage = stage, stepTitle = step.title
+                            stage = stage, stepTitle = appContext.getString(step.titleRes)
                         )
                         for (action in step.actions) perform(appContext, repo, action)
                         delay(step.holdMs)

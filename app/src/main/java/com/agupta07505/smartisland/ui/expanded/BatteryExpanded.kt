@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui.expanded
-
 import android.content.Context
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -27,26 +26,28 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
-import com.agupta07505.smartisland.ui.IslandText as Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.drawOutline
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.model.IslandNotification
+import com.agupta07505.smartisland.ui.IslandText as Text
 import com.agupta07505.smartisland.ui.components.BatteryBadge
 import com.agupta07505.smartisland.ui.components.BatteryVisual
 import com.agupta07505.smartisland.ui.components.batteryVisualColor
@@ -88,15 +89,15 @@ fun BatteryExpanded(
 
     val timeText = remember(pct, visual) {
         if (visual == BatteryVisual.PluggedIn) {
-            "Charger connected"
+            context.getString(R.string.u_060)
         } else if (visual == BatteryVisual.PluggedOut) {
-            "Running on battery"
+            context.getString(R.string.u_232)
         } else if (visual == BatteryVisual.Full) {
-            "Battery full"
+            context.getString(R.string.u_043)
         } else if (visual == BatteryVisual.Saver) {
-            "Power Saver active"
+            context.getString(R.string.u_213)
         } else if (visual == BatteryVisual.Low) {
-            "Connect charger"
+            context.getString(R.string.u_068)
         } else {
             val batteryManager = context.getSystemService(Context.BATTERY_SERVICE) as? android.os.BatteryManager
             val remainingMs = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
@@ -147,11 +148,11 @@ fun BatteryExpanded(
             Column {
                 Text(
                     text = notification.title.takeIf { it.isNotBlank() } ?: when (visual) {
-                        BatteryVisual.Saver -> "Battery Saver ON"
-                        BatteryVisual.Low -> "Low Battery"
-                        BatteryVisual.PluggedIn -> "Plugged in"
-                        BatteryVisual.PluggedOut -> "Unplugged"
-                        BatteryVisual.Full -> "Fully Charged"
+                        BatteryVisual.Saver -> stringResource(R.string.u_042)
+                        BatteryVisual.Low -> stringResource(R.string.u_161)
+                        BatteryVisual.PluggedIn -> stringResource(R.string.u_210)
+                        BatteryVisual.PluggedOut -> stringResource(R.string.u_303)
+                        BatteryVisual.Full -> stringResource(R.string.u_116)
                     },
                     color = LocalIslandPalette.current.text,
                     fontWeight = FontWeight.SemiBold,

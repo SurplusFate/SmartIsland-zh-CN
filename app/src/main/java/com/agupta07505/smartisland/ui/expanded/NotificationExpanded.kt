@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui.expanded
-
 import android.app.ActivityOptions
 import android.app.RemoteInput
 import android.content.Intent
@@ -46,13 +45,14 @@ import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import com.agupta07505.smartisland.ui.IslandText as Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -63,6 +63,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -71,15 +72,15 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.di.SmartIslandRepositories
 import com.agupta07505.smartisland.model.IslandNotification
 import com.agupta07505.smartisland.model.withSentReply
+import com.agupta07505.smartisland.ui.IslandText as Text
 import com.agupta07505.smartisland.ui.bounceClick
 import com.agupta07505.smartisland.util.formatNotificationTime
 import com.agupta07505.smartisland.util.lastReaderLine
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 
 // Tallest the title + message block grows once expanded; anything longer scrolls inside it.
 private val EXPANDED_TEXT_MAX_HEIGHT = 150.dp
@@ -482,7 +483,7 @@ fun NotificationExpanded(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.Send,
-                        contentDescription = "Send Reply",
+                        contentDescription = stringResource(R.string.u_244),
                         tint = if (replyText.isNotBlank()) Color.White else LocalIslandPalette.current.textTertiary,
                         modifier = Modifier.size(16.dp)
                     )
@@ -576,7 +577,7 @@ fun NotificationExpanded(
                     ) {
                         Icon(
                             imageVector = if (textExpanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
-                            contentDescription = if (textExpanded) "Show less" else "Show more",
+                            contentDescription = if (textExpanded) "Show less" else stringResource(R.string.u_252),
                             tint = LocalIslandPalette.current.text,
                             modifier = Modifier.size(16.dp)
                         )
@@ -647,7 +648,7 @@ internal fun ExpandedMediaViewer(
         ) {
             Icon(
                 imageVector = Icons.Rounded.KeyboardArrowUp,
-                contentDescription = "Close picture",
+                contentDescription = stringResource(R.string.u_064),
                 tint = Color.White,
                 modifier = Modifier.size(22.dp)
             )

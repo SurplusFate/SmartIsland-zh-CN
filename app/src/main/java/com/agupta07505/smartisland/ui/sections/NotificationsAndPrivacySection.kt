@@ -6,11 +6,12 @@
  */
 
 package com.agupta07505.smartisland.ui.sections
-
-import androidx.compose.runtime.saveable.listSaver
-import androidx.compose.runtime.saveable.Saver
-import androidx.compose.runtime.saveable.rememberSaveable
 import android.util.LruCache
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -36,37 +37,32 @@ import androidx.compose.material.icons.automirrored.rounded.VolumeOff
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.BluetoothConnected
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DoNotDisturbOn
-import androidx.compose.material.icons.rounded.OpenInFull
 import androidx.compose.material.icons.rounded.HourglassBottom
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.NotificationsActive
+import androidx.compose.material.icons.rounded.NotificationsOff
+import androidx.compose.material.icons.rounded.OpenInFull
 import androidx.compose.material.icons.rounded.Public
-import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Smartphone
+import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.VisibilityOff
-import androidx.compose.material.icons.rounded.Timer
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
-import com.agupta07505.smartisland.ui.SliderSettingItem
-import com.agupta07505.smartisland.ui.bounceClick
-import kotlin.math.roundToInt
-import com.agupta07505.smartisland.ui.glass.Card
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -74,51 +70,54 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import com.agupta07505.smartisland.ui.glass.Switch
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.graphics.drawable.toBitmap
 import com.agupta07505.smartisland.R
-import com.agupta07505.smartisland.ui.search.searchAnchor
 import com.agupta07505.smartisland.data.AppShortcutProvider
 import com.agupta07505.smartisland.data.LaunchableApp
 import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.data.SmartIslandSettingsRepository
+import com.agupta07505.smartisland.ui.SliderSettingItem
+import com.agupta07505.smartisland.ui.bounceClick
+import com.agupta07505.smartisland.ui.glass.Card
+import com.agupta07505.smartisland.ui.glass.Switch
+import com.agupta07505.smartisland.ui.search.searchAnchor
 import com.agupta07505.smartisland.util.AppAutoExpand
 import com.agupta07505.smartisland.util.AppEventRules
 import com.agupta07505.smartisland.util.NotificationFilter
 import com.agupta07505.smartisland.util.OemDeviceRules
 import com.agupta07505.smartisland.util.OemDeviceType
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.NotificationsOff
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.Surface
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.core.graphics.drawable.toBitmap
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -641,7 +640,7 @@ fun NotificationsAndPrivacySection(
                     val label = runCatching {
                         val pm = context.packageManager
                         pm.getApplicationLabel(pm.getApplicationInfo(dmPackage, 0)).toString()
-                    }.getOrNull()?.takeIf { it.isNotBlank() } ?: "Download Manager"
+                    }.getOrNull()?.takeIf { it.isNotBlank() } ?: context.getString(R.string.u_085)
                     (apps + LaunchableApp(packageName = dmPackage, label = label))
                         .sortedBy { it.label.lowercase() }
                 }
@@ -847,13 +846,13 @@ fun NotificationsAndPrivacySection(
                                 ) {
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
-                                            text = event.shortLabel,
+                                            text = stringResource(event.shortRes),
                                             style = MaterialTheme.typography.bodyMedium,
                                             fontWeight = FontWeight.SemiBold,
                                             color = MaterialTheme.colorScheme.onSurface
                                         )
                                         Text(
-                                            text = event.label,
+                                            text = stringResource(event.labelRes),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -1108,7 +1107,7 @@ fun NotificationsAndPrivacySection(
                                 color = MaterialTheme.colorScheme.primary
                             )
                             Text(
-                                text = "Active",
+                                text = stringResource(R.string.u_023),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer
                             )
@@ -1132,7 +1131,7 @@ fun NotificationsAndPrivacySection(
                                 color = if (excludedCount > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(
-                                text = "Excluded",
+                                text = stringResource(R.string.u_096),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (excludedCount > 0) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -1156,7 +1155,7 @@ fun NotificationsAndPrivacySection(
                                 color = if (mutedCount > 0) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(
-                                text = "Muted",
+                                text = stringResource(R.string.u_170),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (mutedCount > 0) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -1257,7 +1256,7 @@ fun NotificationsAndPrivacySection(
 
                                 Icon(
                                     imageVector = Icons.Rounded.Tune,
-                                    contentDescription = "Configure",
+                                    contentDescription = stringResource(R.string.u_067),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -1381,7 +1380,7 @@ fun NotificationsAndPrivacySection(
                             trailingIcon = {
                                 if (query.isNotEmpty()) {
                                     IconButton(onClick = { query = "" }) {
-                                        Icon(Icons.Rounded.Close, contentDescription = "Clear search", modifier = Modifier.size(18.dp))
+                                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.u_062), modifier = Modifier.size(18.dp))
                                     }
                                 }
                             },
@@ -1556,7 +1555,7 @@ fun NotificationsAndPrivacySection(
                                                         )
                                                     } else {
                                                         Text(
-                                                            text = if (isSoundMuted) "Active • Muted" else "Active",
+                                                            text = if (isSoundMuted) "Active • Muted" else stringResource(R.string.u_023),
                                                             style = MaterialTheme.typography.labelSmall,
                                                             color = if (isSoundMuted) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant
                                                         )
@@ -1587,7 +1586,7 @@ fun NotificationsAndPrivacySection(
                                             ) {
                                                 Icon(
                                                     imageVector = Icons.Rounded.Tune,
-                                                    contentDescription = "Options",
+                                                    contentDescription = stringResource(R.string.u_189),
                                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                                     modifier = Modifier.size(18.dp)
                                                 )
@@ -1601,7 +1600,7 @@ fun NotificationsAndPrivacySection(
                 },
                 confirmButton = {
                     TextButton(onClick = { showAppManagerDialog = false }) {
-                        Text("Done", fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.u_084), fontWeight = FontWeight.Bold)
                     }
                 }
             )
@@ -1814,7 +1813,7 @@ fun NotificationsAndPrivacySection(
                 },
                 confirmButton = {
                     TextButton(onClick = { selectedAppForOptions = null }) {
-                        Text("Done", fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.u_084), fontWeight = FontWeight.Bold)
                     }
                 },
                 dismissButton = {
@@ -2014,7 +2013,7 @@ private fun LockScreenEventList(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = event.label,
+                        text = stringResource(event.labelRes),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.weight(1f)

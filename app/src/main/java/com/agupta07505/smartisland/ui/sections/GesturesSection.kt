@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui.sections
-
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -20,8 +19,6 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
-import com.agupta07505.smartisland.ui.glass.Card
-import com.agupta07505.smartisland.ui.glass.Switch
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -41,6 +38,8 @@ import com.agupta07505.smartisland.data.SmartIslandSettingsRepository
 import com.agupta07505.smartisland.model.FIXED_EXPANDED_SWIPE_DOWN_ACTION
 import com.agupta07505.smartisland.model.FIXED_PILL_SWIPE_DOWN_ACTION
 import com.agupta07505.smartisland.model.SwipeAction
+import com.agupta07505.smartisland.ui.glass.Card
+import com.agupta07505.smartisland.ui.glass.Switch
 import kotlinx.coroutines.launch
 
 private enum class ConfigurableGesture(
@@ -366,7 +365,7 @@ fun GesturesSection(
                                 modifier = Modifier.size(18.dp)
                             )
                             Text(
-                                text = "Swipe actions on the collapsed pill are disabled. Tapping still expands the pill.",
+                                text = stringResource(R.string.u_275),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onErrorContainer
                             )
@@ -417,10 +416,10 @@ fun GesturesSection(
                                 )
                             }
                             val gestureLabel = when (gesture) {
-                                ConfigurableGesture.PillSwipeLeft -> "Swipe Left"
-                                ConfigurableGesture.PillSwipeRight -> "Swipe Right"
-                                ConfigurableGesture.PillSwipeUp -> "Swipe Up"
-                                ConfigurableGesture.PillSwipeDown -> "Swipe Down"
+                                ConfigurableGesture.PillSwipeLeft -> stringResource(R.string.u_272)
+                                ConfigurableGesture.PillSwipeRight -> stringResource(R.string.u_273)
+                                ConfigurableGesture.PillSwipeUp -> stringResource(R.string.u_274)
+                                ConfigurableGesture.PillSwipeDown -> stringResource(R.string.u_271)
                                 else -> stringResource(gesture.titleRes)
                             }
                             Column(modifier = Modifier.padding(end = 8.dp)) {
@@ -631,11 +630,11 @@ fun GesturesSection(
                                 )
                             }
                             val gestureLabel = when (gesture) {
-                                ConfigurableGesture.ExpandedSwipeUp -> "Swipe Up"
-                                ConfigurableGesture.ExpandedSwipeHoldUp -> "Hold & Swipe Up"
-                                ConfigurableGesture.ExpandedSwipeDown -> "Swipe Down"
-                                ConfigurableGesture.ExpandedSwipeLeft -> "Swipe Left"
-                                ConfigurableGesture.ExpandedSwipeRight -> "Swipe Right"
+                                ConfigurableGesture.ExpandedSwipeUp -> stringResource(R.string.u_274)
+                                ConfigurableGesture.ExpandedSwipeHoldUp -> stringResource(R.string.u_126)
+                                ConfigurableGesture.ExpandedSwipeDown -> stringResource(R.string.u_271)
+                                ConfigurableGesture.ExpandedSwipeLeft -> stringResource(R.string.u_272)
+                                ConfigurableGesture.ExpandedSwipeRight -> stringResource(R.string.u_273)
                                 else -> stringResource(gesture.titleRes)
                             }
                             Column(modifier = Modifier.padding(end = 8.dp)) {

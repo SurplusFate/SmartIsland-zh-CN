@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui.sections
-
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -51,7 +50,6 @@ import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import com.agupta07505.smartisland.ui.glass.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
@@ -73,16 +71,17 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.res.stringResource
 import com.agupta07505.smartisland.BuildConfig
 import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.data.SmartIslandSettingsRepository
 import com.agupta07505.smartisland.ui.components.ClickableRowItem
+import com.agupta07505.smartisland.ui.glass.Card
 import com.agupta07505.smartisland.util.GitHubApiService
 import com.agupta07505.smartisland.util.GitHubCommit
 import com.agupta07505.smartisland.util.GitHubContributor
@@ -121,7 +120,7 @@ fun AboutSection(
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Column {
                     Text(
-                        text = "Smart Island",
+                        text = stringResource(R.string.ab_001),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -140,7 +139,7 @@ fun AboutSection(
                 ) {
                     RepoBadge(
                         icon = Icons.Rounded.Star,
-                        label = "Stars",
+                        label = stringResource(R.string.ab_002),
                         value = repoStats?.stars?.toString() ?: "—",
                         tint = MaterialTheme.colorScheme.primary,
                         onClick = {
@@ -150,7 +149,7 @@ fun AboutSection(
                     )
                     RepoBadge(
                         icon = Icons.Rounded.ForkRight,
-                        label = "Forks",
+                        label = stringResource(R.string.ab_003),
                         value = repoStats?.forks?.toString() ?: "—",
                         tint = MaterialTheme.colorScheme.primary,
                         onClick = {
@@ -160,7 +159,7 @@ fun AboutSection(
                     )
                     RepoBadge(
                         icon = Icons.Rounded.BugReport,
-                        label = "Issues",
+                        label = stringResource(R.string.ab_004),
                         value = repoStats?.openIssues?.toString() ?: "—",
                         tint = MaterialTheme.colorScheme.primary,
                         onClick = {
@@ -170,8 +169,8 @@ fun AboutSection(
                     )
                     RepoBadge(
                         icon = Icons.Rounded.Description,
-                        label = "License",
-                        value = repoStats?.licenseName ?: "GPL-3.0",
+                        label = stringResource(R.string.ab_005),
+                        value = repoStats?.licenseName ?: stringResource(R.string.ab_006),
                         tint = MaterialTheme.colorScheme.primary,
                         onClick = {
                             val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/agupta07505/SmartIsland/blob/main/LICENSE"))
@@ -203,20 +202,20 @@ fun AboutSection(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Security,
-                        contentDescription = "Privacy Shield",
+                        contentDescription = stringResource(R.string.ab_007),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(22.dp)
                     )
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        text = "100% On-Device & Zero Telemetry",
+                        text = stringResource(R.string.ab_008),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
                     )
                     Text(
-                        text = "Smart Island does not collect, store, or transmit any user data, identifiers, or notification details. All operations and settings remain strictly on your device. Network queries are unauthenticated, read-only requests for GitHub repository updates.",
+                        text = stringResource(R.string.ab_009),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         lineHeight = 18.sp
@@ -257,7 +256,7 @@ fun AboutSection(
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/agupta07505/SmartIsland/blob/main/PRIVACY.md"))
                         runCatchingLogged("AboutSection", "Failed to open Privacy Policy") {
                             context.startActivity(intent)
-                        } ?: Toast.makeText(context, "Cannot open link", Toast.LENGTH_SHORT).show()
+                        } ?: Toast.makeText(context, context.getString(R.string.ab_012), Toast.LENGTH_SHORT).show()
                     }
                 )
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
@@ -268,9 +267,9 @@ fun AboutSection(
                     icon = Icons.Rounded.Description,
                     onClick = {
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/agupta07505/SmartIsland/blob/main/TERMS.md"))
-                        runCatchingLogged("AboutSection", "Failed to open Terms of Use") {
+                        runCatchingLogged("AboutSection", "Failed to open Privacy Policy") {
                             context.startActivity(intent)
-                        } ?: Toast.makeText(context, "Cannot open link", Toast.LENGTH_SHORT).show()
+                        } ?: Toast.makeText(context, context.getString(R.string.ab_015), Toast.LENGTH_SHORT).show()
                     }
                 )
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
@@ -281,15 +280,14 @@ fun AboutSection(
                     icon = Icons.Rounded.Code,
                     onClick = {
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/agupta07505/SmartIsland"))
-                        runCatchingLogged("AboutSection", "Failed to open Open Source link") {
+                        runCatchingLogged("AboutSection", "Failed to open Privacy Policy") {
                             context.startActivity(intent)
-                        } ?: Toast.makeText(context, "Cannot open link", Toast.LENGTH_SHORT).show()
+                        } ?: Toast.makeText(context, context.getString(R.string.ab_018), Toast.LENGTH_SHORT).show()
                     }
                 )
             }
         }
 
-        
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
@@ -334,23 +332,23 @@ fun AboutSection(
                 ) {
                     ContactButton(
                         icon = { GithubIcon(tint = MaterialTheme.colorScheme.onSurface) },
-                        label = "GitHub",
+                        label = stringResource(R.string.ab_019),
                         onClick = {
                             val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/agupta07505"))
-                            runCatchingLogged("AboutSection", "Failed to open GitHub profile") {
+                            runCatchingLogged("AboutSection", "Failed to open Privacy Policy") {
                                 context.startActivity(intent)
-                            } ?: Toast.makeText(context, "Cannot open link", Toast.LENGTH_SHORT).show()
+                            } ?: Toast.makeText(context, context.getString(R.string.ab_022), Toast.LENGTH_SHORT).show()
                         },
                         modifier = Modifier.weight(1f)
                     )
                     ContactButton(
                         icon = { LinkedinIcon() },
-                        label = "LinkedIn",
+                        label = stringResource(R.string.ab_023),
                         onClick = {
                             val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://linkedin.com/in/agupta07505"))
-                            runCatchingLogged("AboutSection", "Failed to open LinkedIn profile") {
+                            runCatchingLogged("AboutSection", "Failed to open Privacy Policy") {
                                 context.startActivity(intent)
-                            } ?: Toast.makeText(context, "Cannot open link", Toast.LENGTH_SHORT).show()
+                            } ?: Toast.makeText(context, context.getString(R.string.ab_026), Toast.LENGTH_SHORT).show()
                         },
                         modifier = Modifier.weight(1f)
                     )
@@ -362,26 +360,26 @@ fun AboutSection(
                 ) {
                     ContactButton(
                         icon = { InstagramIcon() },
-                        label = "Instagram",
+                        label = stringResource(R.string.ab_027),
                         onClick = {
                             val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://instagram.com/agupta07505"))
-                            runCatchingLogged("AboutSection", "Failed to open Instagram profile") {
+                            runCatchingLogged("AboutSection", "Failed to open Privacy Policy") {
                                 context.startActivity(intent)
-                            } ?: Toast.makeText(context, "Cannot open link", Toast.LENGTH_SHORT).show()
+                            } ?: Toast.makeText(context, context.getString(R.string.ab_030), Toast.LENGTH_SHORT).show()
                         },
                         modifier = Modifier.weight(1f)
                     )
                     ContactButton(
                         icon = { EmailIcon(tint = Color(0xFFEA4335)) },
-                        label = "Email",
+                        label = context.getString(R.string.ab_031),
                         onClick = {
                             val intent = Intent(Intent.ACTION_SENDTO).apply {
-                                data = Uri.parse("mailto:agupta07505@gmail.com")
-                                putExtra(Intent.EXTRA_SUBJECT, "Smart Island App Feedback")
+                                data = Uri.parse(context.getString(R.string.ab_032))
+                                putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.ab_033))
                             }
-                            runCatchingLogged("AboutSection", "Failed to send email") {
+                            runCatchingLogged("AboutSection", "Failed to open Privacy Policy") {
                                 context.startActivity(intent)
-                            } ?: Toast.makeText(context, "Cannot open email app", Toast.LENGTH_SHORT).show()
+                            } ?: Toast.makeText(context, context.getString(R.string.ab_036), Toast.LENGTH_SHORT).show()
                         },
                         modifier = Modifier.weight(1f)
                     )
@@ -555,7 +553,7 @@ private fun EmailIcon(tint: Color = Color.Black) {
 }
 
 private fun getAppVersion(context: Context): String {
-    return runCatchingLogged("AboutSection", "Failed to get app version") {
+    return runCatchingLogged("AboutSection", "Failed to open Privacy Policy") {
         val packageInfo = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
             context.packageManager.getPackageInfo(context.packageName, PackageManager.PackageInfoFlags.of(0))
         } else {

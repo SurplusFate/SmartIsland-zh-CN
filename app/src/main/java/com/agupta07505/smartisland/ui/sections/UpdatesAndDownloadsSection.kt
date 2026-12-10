@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui.sections
-
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -58,7 +57,6 @@ import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.WifiOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import com.agupta07505.smartisland.ui.glass.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
@@ -91,6 +89,7 @@ import com.agupta07505.smartisland.BuildConfig
 import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.data.SmartIslandSettingsRepository
+import com.agupta07505.smartisland.ui.glass.Card
 import com.agupta07505.smartisland.util.GitHubApiService
 import com.agupta07505.smartisland.util.GitHubCommit
 import com.agupta07505.smartisland.util.GitHubContributor
@@ -149,7 +148,7 @@ fun UpdatesAndDownloadsSection(
                     updateStatus = UpdateCheckStatus.UpToDate(tagName)
                 }
             }.onFailure { err ->
-                updateStatus = UpdateCheckStatus.Error(err.localizedMessage ?: "Failed to connect to GitHub")
+                updateStatus = UpdateCheckStatus.Error(err.localizedMessage ?: context.getString(R.string.ud_001))
             }
         }
     }
@@ -196,7 +195,7 @@ fun UpdatesAndDownloadsSection(
                 val intent = Intent(Intent.ACTION_VIEW, Uri.parse(apkUrl))
                 runCatchingLogged("UpdatesAndDownloads", "Failed to open APK URL") {
                     context.startActivity(intent)
-                } ?: Toast.makeText(context, "Cannot open download link", Toast.LENGTH_SHORT).show()
+                } ?: Toast.makeText(context, context.getString(R.string.ud_004), Toast.LENGTH_SHORT).show()
             }
         )
 
@@ -204,13 +203,13 @@ fun UpdatesAndDownloadsSection(
             contributors = contributors,
             onContributeClick = {
                 val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/agupta07505/SmartIsland/blob/main/CONTRIBUTING.md"))
-                runCatchingLogged("UpdatesAndDownloads", "Failed to open Contributing link") {
+                runCatchingLogged("UpdatesAndDownloads", "Failed to open APK URL") {
                     context.startActivity(intent)
                 }
             },
             onContributorClick = { contributor ->
                 val intent = Intent(Intent.ACTION_VIEW, Uri.parse(contributor.htmlUrl))
-                runCatchingLogged("UpdatesAndDownloads", "Failed to open Contributor profile") {
+                runCatchingLogged("UpdatesAndDownloads", "Failed to open APK URL") {
                     context.startActivity(intent)
                 }
             }
@@ -221,7 +220,7 @@ fun UpdatesAndDownloadsSection(
                 commits = recentCommits,
                 onCommitClick = { commit ->
                     val intent = Intent(Intent.ACTION_VIEW, Uri.parse(commit.htmlUrl))
-                    runCatchingLogged("UpdatesAndDownloads", "Failed to open Commit URL") {
+                    runCatchingLogged("UpdatesAndDownloads", "Failed to open APK URL") {
                         context.startActivity(intent)
                     }
                 }
@@ -229,7 +228,6 @@ fun UpdatesAndDownloadsSection(
         }
     }
 }
-
 
 @Composable
 private fun AppUpdateCheckerCard(
@@ -241,7 +239,7 @@ private fun AppUpdateCheckerCard(
     onToggleChangelogs: () -> Unit,
     onDownloadApk: (String) -> Unit
 ) {
-    val infiniteTransition = rememberInfiniteTransition(label = "spinTransition")
+    val infiniteTransition = rememberInfiniteTransition(label = stringResource(R.string.ud_011))
     val rotation by infiniteTransition.animateFloat(
         initialValue = 0f,
         targetValue = 360f,
@@ -289,7 +287,7 @@ private fun AppUpdateCheckerCard(
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f))
                 ) {
                     Text(
-                        text = "Installed",
+                        text = stringResource(R.string.ud_012),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Bold,
@@ -307,14 +305,14 @@ private fun AppUpdateCheckerCard(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Update Status",
+                        text = stringResource(R.string.ud_013),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     when (updateStatus) {
                         is UpdateCheckStatus.Idle -> {
                             Text(
-                                text = "Ready to check",
+                                text = stringResource(R.string.ud_014),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -378,7 +376,7 @@ private fun AppUpdateCheckerCard(
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Text(
-                                    text = "Offline Mode (Network Checks Disabled)",
+                                    text = stringResource(R.string.ud_015),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -425,7 +423,7 @@ private fun AppUpdateCheckerCard(
                         }
                         Icon(
                             imageVector = Icons.Rounded.Refresh,
-                            contentDescription = "Check",
+                            contentDescription = stringResource(R.string.ud_016),
                             modifier = iconModifier
                         )
                         Text(
@@ -509,7 +507,7 @@ private fun AppUpdateCheckerCard(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.Article,
-                            contentDescription = "Changelogs",
+                            contentDescription = stringResource(R.string.ud_017),
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(18.dp)
                         )
@@ -531,7 +529,7 @@ private fun AppUpdateCheckerCard(
 
                 Icon(
                     imageVector = if (isChangelogsExpanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                    contentDescription = if (isChangelogsExpanded) "Collapse" else "Expand",
+                    contentDescription = if (isChangelogsExpanded) stringResource(R.string.ud_018) else stringResource(R.string.ud_019),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
@@ -554,7 +552,7 @@ private fun AppUpdateCheckerCard(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text(
-                                text = "Tap 'Check for updates' to fetch the latest release notes & changelogs.",
+                                text = stringResource(R.string.ud_020),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(12.dp)
@@ -653,7 +651,7 @@ private fun TopContributorsCard(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.People,
-                            contentDescription = "Contributors",
+                            contentDescription = stringResource(R.string.ud_021),
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(20.dp)
                         )
@@ -678,7 +676,7 @@ private fun TopContributorsCard(
                     shape = RoundedCornerShape(10.dp),
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 6.dp)
                 ) {
-                    Text("Contribute", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.ud_022), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                 }
             }
 
@@ -795,7 +793,7 @@ private fun RecentCommitsCard(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Commit,
-                        contentDescription = "Commits",
+                        contentDescription = stringResource(R.string.ud_023),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(20.dp)
                     )
@@ -808,7 +806,7 @@ private fun RecentCommitsCard(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "Latest activity on main branch",
+                        text = stringResource(R.string.ud_024),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -878,7 +876,7 @@ private fun CommitRow(
 }
 
 private fun getAppVersion(context: Context): String {
-    return runCatchingLogged("UpdatesAndDownloads", "Failed to get app version") {
+    return runCatchingLogged("UpdatesAndDownloads", "Failed to open APK URL") {
         val packageInfo = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
             context.packageManager.getPackageInfo(context.packageName, PackageManager.PackageInfoFlags.of(0))
         } else {

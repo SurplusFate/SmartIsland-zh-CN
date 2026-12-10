@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui
-
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -15,7 +14,9 @@ import androidx.compose.ui.graphics.asComposePath
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.res.stringResource
 import androidx.core.graphics.PathParser
+import com.agupta07505.smartisland.R
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin

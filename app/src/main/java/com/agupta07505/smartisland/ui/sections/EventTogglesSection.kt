@@ -6,20 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui.sections
-
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.semantics.Role
-import androidx.compose.foundation.layout.Box
-import androidx.compose.material.icons.rounded.CloseFullscreen
-import androidx.compose.material.icons.rounded.OpenInFull
-import androidx.compose.ui.res.stringResource
-import com.agupta07505.smartisland.R
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -29,44 +15,51 @@ import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Headphones
-import androidx.compose.material.icons.rounded.HeadsetOff
-import androidx.compose.material.icons.rounded.UsbOff
-import androidx.compose.material.icons.rounded.Usb
 import androidx.compose.material.icons.rounded.AvTimer
 import androidx.compose.material.icons.rounded.Backup
-import androidx.compose.material.icons.rounded.DeleteSweep
-import androidx.compose.material.icons.rounded.Face
-import androidx.compose.material.icons.rounded.FileCopy
-import androidx.compose.material.icons.rounded.InstallMobile
 import androidx.compose.material.icons.rounded.BatteryAlert
 import androidx.compose.material.icons.rounded.BatteryFull
 import androidx.compose.material.icons.rounded.BatterySaver
 import androidx.compose.material.icons.rounded.BluetoothConnected
 import androidx.compose.material.icons.rounded.Call
+import androidx.compose.material.icons.rounded.Cast
+import androidx.compose.material.icons.rounded.CloseFullscreen
+import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.Face
+import androidx.compose.material.icons.rounded.FileCopy
 import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.FlashlightOn
+import androidx.compose.material.icons.rounded.Headphones
+import androidx.compose.material.icons.rounded.HeadsetOff
 import androidx.compose.material.icons.rounded.HourglassBottom
+import androidx.compose.material.icons.rounded.InstallMobile
+import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Navigation
 import androidx.compose.material.icons.rounded.Notifications
-import androidx.compose.material.icons.rounded.Power
-import androidx.compose.material.icons.rounded.Cast
-import androidx.compose.material.icons.rounded.LocationOn
+import androidx.compose.material.icons.rounded.OpenInFull
 import androidx.compose.material.icons.rounded.PhotoCamera
+import androidx.compose.material.icons.rounded.Power
 import androidx.compose.material.icons.rounded.PowerOff
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Usb
+import androidx.compose.material.icons.rounded.UsbOff
 import androidx.compose.material.icons.rounded.Videocam
 import androidx.compose.material.icons.rounded.VpnKey
 import androidx.compose.material.icons.rounded.VpnKeyOff
@@ -75,32 +68,38 @@ import androidx.compose.material.icons.rounded.WifiOff
 import androidx.compose.material.icons.rounded.WifiTethering
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import com.agupta07505.smartisland.ui.glass.Switch
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.data.SmartIslandSettingsRepository
 import com.agupta07505.smartisland.model.IslandEvent
 import com.agupta07505.smartisland.ui.components.CollapsibleCard
+import com.agupta07505.smartisland.ui.glass.Switch
 import com.agupta07505.smartisland.ui.search.searchAnchor
 import kotlinx.coroutines.launch
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 
 internal fun eventSearchKey(event: IslandEvent): String = "event.${event.group}.${event.id}"
 
@@ -178,9 +177,9 @@ fun EventTogglesSection(
 
             val onCount = events.count { isOn(it) }
             CollapsibleCard(
-                title = group,
+                title = stringResource(events.first().groupRes),
                 stateKey = "events_${if (landscape) "land" else "port"}_$group",
-                summary = "$onCount of ${events.size} on",
+                summary = stringResource(R.string.mi_003, onCount, events.size),
                 icon = iconFor(events.first()),
                 initiallyExpanded = groupIndex == 0,
                 searchKeyPrefix = "event.$group.",
@@ -226,7 +225,7 @@ fun EventTogglesSection(
                         ) {
                             rowEvents.forEach { event ->
                                 EventTile(
-                                    title = event.shortLabel,
+                                    title = stringResource(event.shortRes),
                                     icon = iconFor(event),
                                     checked = isOn(event),
                                     autoExpand = if (event.canSwitchAutoExpand) settings.isEventAutoExpand(event.id) else null,
@@ -259,17 +258,17 @@ fun EventTogglesSection(
                         val needsLocation = event == IslandEvent.WIFI && !locationGranted
                         val needsLocationSwitch = event == IslandEvent.WIFI && locationGranted && !locationOn
                         val note = when {
-                            needsLocation -> "Wi-Fi: grant location permission to show the network name"
-                            needsLocationSwitch -> "Wi-Fi: turn on location services to show the network name"
-                            event == IslandEvent.VPN && !settings.allowNetworkChecks -> "VPN: location needs network checks turned on"
+                            needsLocation -> stringResource(R.string.u_311)
+                            needsLocationSwitch -> stringResource(R.string.u_312)
+                            event == IslandEvent.VPN && !settings.allowNetworkChecks -> stringResource(R.string.u_305)
                             else -> null
                         }
                         if (note != null) {
                             EventNote(
                                 text = note,
                                 actionLabel = when {
-                                    needsLocation -> "Grant"
-                                    needsLocationSwitch -> "Turn on"
+                                    needsLocation -> stringResource(R.string.u_118)
+                                    needsLocationSwitch -> stringResource(R.string.u_298)
                                     else -> null
                                 },
                                 onAction = {

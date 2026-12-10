@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui.sections
-
 import android.os.Build
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -42,32 +41,34 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.ui.glass.Switch
 
 // Settings > Appearance: the liquid glass switch, Material You, and the Material colour picker for the app's accent.
 
-private val MaterialAccentSwatches = listOf(
-    0xFFF44336L to "Red",
-    0xFFE91E63L to "Pink",
-    0xFF9C27B0L to "Purple",
-    0xFF673AB7L to "Deep purple",
-    0xFF3F51B5L to "Indigo",
-    0xFF2196F3L to "Blue",
-    0xFF03A9F4L to "Light blue",
-    0xFF00BCD4L to "Cyan",
-    0xFF009688L to "Teal",
-    0xFF4CAF50L to "Green",
-    0xFF8BC34AL to "Light green",
-    0xFFCDDC39L to "Lime",
-    0xFFFFC107L to "Amber",
-    0xFFFF9800L to "Orange",
-    0xFFFF5722L to "Deep orange",
-    0xFF795548L to "Brown",
-    0xFF607D8BL to "Blue grey",
-    0xFF4A8CFFL to "Azure (default)"
+private val MaterialAccentSwatches: List<Pair<Long, Int>> = listOf(
+    0xFFF44336L to R.string.u_401,
+    0xFFE91E63L to R.string.u_204,
+    0xFF9C27B0L to R.string.u_215,
+    0xFF673AB7L to R.string.u_079,
+    0xFF3F51B5L to R.string.u_138,
+    0xFF2196F3L to R.string.u_047,
+    0xFF03A9F4L to R.string.u_149,
+    0xFF00BCD4L to R.string.u_076,
+    0xFF009688L to R.string.u_279,
+    0xFF4CAF50L to R.string.u_121,
+    0xFF8BC34AL to R.string.u_150,
+    0xFFCDDC39L to R.string.u_154,
+    0xFFFFC107L to R.string.u_027,
+    0xFFFF9800L to R.string.u_190,
+    0xFFFF5722L to R.string.u_078,
+    0xFF795548L to R.string.u_053,
+    0xFF607D8BL to R.string.u_048,
+    0xFF4A8CFFL to R.string.u_039
 )
 
 private const val SWATCHES_PER_ROW = 6
@@ -94,16 +95,16 @@ fun AppThemeOptions(
     val usingDynamic = settings.materialYou && dynamicAvailable
     Column {
         ThemeToggleRow(
-            title = "Vibrant colors",
-            subtitle = "Translucent glass panels with a lit rim over a soft colour backdrop. Off gives the flat Material look.",
+            title = stringResource(R.string.u_306),
+            subtitle = stringResource(R.string.u_294),
             checked = settings.liquidGlassTheme,
             onChange = onLiquidGlassChange
         )
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
         if (dynamicAvailable) {
             ThemeToggleRow(
-                title = "Material You colours",
-                subtitle = "Take the colours from your wallpaper instead of the accent colour below.",
+                title = stringResource(R.string.u_163),
+                subtitle = stringResource(R.string.u_277),
                 checked = settings.materialYou,
                 onChange = onMaterialYouChange
             )
@@ -118,13 +119,13 @@ fun AppThemeOptions(
         ) {
             Column {
                 Text(
-                    text = "Accent colour",
+                    text = stringResource(R.string.u_022),
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = if (usingDynamic) "Not used while Material You is on." else "Pick a Material colour. The whole app palette is built from it.",
+                    text = if (usingDynamic) stringResource(R.string.u_182) else stringResource(R.string.u_198),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -132,10 +133,10 @@ fun AppThemeOptions(
             val selected = settings.accentColor
             MaterialAccentSwatches.chunked(SWATCHES_PER_ROW).forEach { row ->
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    row.forEach { (argb, name) ->
+                    row.forEach { (argb, nameRes) ->
                         AccentSwatch(
                             color = argb.toComposeColor(),
-                            name = name,
+                            name = stringResource(nameRes),
                             selected = selected == argb,
                             enabled = !usingDynamic,
                             onClick = { onAccentChange(argb) }
@@ -191,7 +192,7 @@ private fun CustomHueSlider(accent: Long, enabled: Boolean, onAccentChange: (Lon
     var hue by remember(accent) { mutableFloatStateOf(hueOf(accent)) }
     val rainbow = remember { (0..12).map { Color.hsv(it * 30f, 0.80f, 0.95f) } }
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text("Custom hue", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.u_075), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Box(modifier = Modifier.fillMaxWidth().height(36.dp), contentAlignment = Alignment.Center) {
             Box(
                 modifier = Modifier

@@ -6,7 +6,6 @@
  */
 
 package com.agupta07505.smartisland.ui.expanded
-
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -21,40 +20,40 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.SkipPrevious
-import com.agupta07505.smartisland.ui.IslandText as Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.mutableLongStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.di.SmartIslandRepositories
 import com.agupta07505.smartisland.model.IslandNotification
+import com.agupta07505.smartisland.ui.IslandText as Text
 import com.agupta07505.smartisland.ui.LocalCardShown
 import com.agupta07505.smartisland.ui.WavyMusicSeekBar
-import androidx.compose.ui.res.stringResource
-import com.agupta07505.smartisland.R
-import kotlinx.coroutines.launch
 import com.agupta07505.smartisland.util.MediaArt
 import com.agupta07505.smartisland.util.runCatchingLogged
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.graphicsLayer
+import kotlinx.coroutines.launch
 
 @Composable
 fun MusicExpanded(
@@ -272,7 +271,7 @@ fun MusicExpanded(
             ) {
                 Column(Modifier.weight(1f)) {
                     Text(
-                        notification?.title?.takeIf { it.isNotBlank() } ?: "Song",
+                        notification?.title?.takeIf { it.isNotBlank() } ?: stringResource(R.string.u_261),
                         color = palette.text,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -285,7 +284,7 @@ fun MusicExpanded(
                     ) {
                         if (isExplicit) ExplicitBadge(palette.textSecondary)
                         Text(
-                            notification?.text?.takeIf { it.isNotBlank() } ?: notification?.appName ?: "Artist",
+                            notification?.text?.takeIf { it.isNotBlank() } ?: notification?.appName ?: stringResource(R.string.u_036),
                             color = palette.textSecondary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -320,7 +319,7 @@ fun MusicExpanded(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 if (controls.hasPrevious) {
-                    MediaShadeIconButton(Icons.Rounded.SkipPrevious, "Previous", onClick = {
+                    MediaShadeIconButton(Icons.Rounded.SkipPrevious, stringResource(R.string.u_214), onClick = {
                         resetTimer()
                         if (controller != null) {
                             runCatchingLogged("MusicExpanded", "Failed to skipToPrevious") {
@@ -382,7 +381,7 @@ fun MusicExpanded(
                     }
                 }
                 if (controls.hasNext) {
-                    MediaShadeIconButton(Icons.Rounded.SkipNext, "Next", onClick = {
+                    MediaShadeIconButton(Icons.Rounded.SkipNext, stringResource(R.string.u_175), onClick = {
                         resetTimer()
                         if (controller != null) {
                             runCatchingLogged("MusicExpanded", "Failed to skipToNext") {

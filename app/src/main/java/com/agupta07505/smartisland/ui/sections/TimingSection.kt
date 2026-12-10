@@ -6,21 +6,21 @@
  */
 
 package com.agupta07505.smartisland.ui.sections
-
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import com.agupta07505.smartisland.ui.glass.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -29,11 +29,12 @@ import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.data.SmartIslandSettingsRepository
 import com.agupta07505.smartisland.ui.SliderSettingItem
+import com.agupta07505.smartisland.ui.glass.Card
 import com.agupta07505.smartisland.ui.search.searchAnchor
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import android.content.Context
 
 /** "7.5 s" style text for a value in milliseconds. Whole seconds drop the decimal. */
 internal fun formatSeconds(ms: Float): String {
@@ -43,9 +44,9 @@ internal fun formatSeconds(ms: Float): String {
     return if (frac == 0) "$whole s" else "$whole.$frac s"
 }
 
-internal fun formatMinutes(minutes: Float): String {
+internal fun formatMinutes(context: Context, minutes: Float): String {
     val m = minutes.roundToInt()
-    return if (m <= 0) "Never" else "$m min"
+    return if (m <= 0) context.getString(R.string.u_173) else "$m min"
 }
 
 /** Rounds [value] to the nearest multiple of [step] and keeps it inside [min]..[max]. */
@@ -62,6 +63,7 @@ fun TimingSection(
     repository: SmartIslandSettingsRepository
 ) {
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     val neverText = stringResource(R.string.timing_never)
 
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -134,7 +136,7 @@ fun TimingSection(
                     min = 0,
                     max = SmartIslandSettings.MAX_TRANSFER_EXPIRY_MINUTES,
                     step = 5,
-                    valueText = ::formatMinutes,
+                    valueText = { formatMinutes(context, it) },
                     onCommit = { scope.launch { repository.setTransferExpiryMinutes(it) } }
                 )
             }

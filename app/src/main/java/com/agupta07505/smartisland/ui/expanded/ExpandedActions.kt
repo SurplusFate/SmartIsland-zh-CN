@@ -6,15 +6,16 @@
  */
 
 package com.agupta07505.smartisland.ui.expanded
-
 import android.app.ActivityOptions
 import android.app.PendingIntent
 import android.content.Context
 import android.os.Build
+import androidx.compose.ui.res.stringResource
+import com.agupta07505.smartisland.R
+import com.agupta07505.smartisland.data.SmartIslandCommand
 import com.agupta07505.smartisland.di.SmartIslandRepositories
 import com.agupta07505.smartisland.model.IslandMode
 import com.agupta07505.smartisland.model.IslandNotification
-import com.agupta07505.smartisland.data.SmartIslandCommand
 
 fun IslandNotification?.trySendFirstAction(context: Context, vararg keywords: String): Boolean {
     if (this == null) return false
@@ -129,14 +130,14 @@ fun IslandNotification.fireAction(context: Context, action: com.agupta07505.smar
     )
     if (refusal != null || intent == null) {
         com.agupta07505.smartisland.util.AppLogRecorder.w(
-            "ButtonPress",
+            context.getString(R.string.u_054),
             "pkg=$packageName '${action.title}' (${classifyAction(action.title)}) not sent: $refusal"
         )
         return false
     }
     val sent = triggerAction(context, packageName, intent, action.title, contentIntent)
     com.agupta07505.smartisland.util.AppLogRecorder.d(
-        "ButtonPress",
+        context.getString(R.string.u_054),
         "pkg=$packageName '${action.title}' (${classifyAction(action.title)}) via=${if (action.viaView) "view" else "app"} sent=$sent"
     )
     if (sent) SmartIslandRepositories.notificationRepository(context).resetTimer()
