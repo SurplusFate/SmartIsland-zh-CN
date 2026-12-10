@@ -133,6 +133,11 @@ fun IslandExpandedContent(
     splitPickerWidth: Dp = 320.dp,
     singleIslandWidth: Dp = 420.dp,
     onSplitCardWidthMeasured: (Dp) -> Unit = {},
+    /**
+     * The card's natural width (what its content needs), reported back so the portrait island can
+     * size itself to the content instead of a fixed share of the screen.
+     */
+    onNaturalWidthMeasured: (Dp) -> Unit = {},
     // True while a swipe swaps the card itself: the pager jumps to the page.
     snapPageSync: () -> Boolean = { false },
     sideBarsAlpha: () -> Float = { 1f },
@@ -745,6 +750,20 @@ fun IslandExpandedContent(
             }
         }
 
+        // Measure how wide the shown card's content wants to be, so the island can size itself to it.
+        // (The probe is throw-away: it lays the card out with unbounded width off-screen.)
+        if (!sideBySide && currentNotification != null && LocalCardShown.current) {
+            androidx.compose.runtime.key(currentNotification.key) {
+                CardNaturalWidthProbe(
+                    notification = currentNotification,
+                    bottomPadding = bottomPadding,
+                    settings = settings,
+                    launcherApps = launcherApps,
+                    density = LocalDensity.current,
+                    onWidth = { w -> if (w.value > 0f) onNaturalWidthMeasured(w) }
+                )
+            }
+        }
         // Single-island layout: the card layer, with the picker layer on top while the swap runs or the picker is open.
         if (!sideBySide) Box(modifier = Modifier.fillMaxWidth()) {
         if (cardLayerShown) Row(
@@ -2015,6 +2034,66 @@ internal fun liveCardTextDoesNotChangeHeight(mode: IslandMode?): Boolean = when 
 }
 
 private const val NEIGHBOUR_PROBE_DELAY_MS = 350L
+
+/**
+ * Measures how wide the shown card's content wants to be.
+ *
+ * The card is laid out with unbounded width so its text does not wrap, and the widest
+ * intrinsic width of the result is the width the content actually needs. The portrait island
+ * uses it to size itself to the content instead of a fixed share of the screen, so a long
+ * message is not cut off.
+ */
+@Composable
+private fun CardNaturalWidthProbe(
+    notification: IslandNotification,
+    bottomPadding: Dp,
+    settings: SmartIslandSettings,
+    launcherApps: List<LaunchableApp>?,
+    density: androidx.compose.ui.unit.Density,
+    onWidth: (Dp) -> Unit
+) {
+    val isolatedReaderScroll = remember { com.agupta07505.smartisland.util.ReaderScrollTracker() }
+    val isolatedReplyDrafts = remember { com.agupta07505.smartisland.model.ReplyDrafts() }
+    androidx.compose.ui.layout.SubcomposeLayout { constraints ->
+        if (constraints.maxWidth == androidx.compose.ui.unit.Constraints.Infinity) {
+            return@SubcomposeLayout layout(0, 0) {}
+        }
+        // Unbounded width: the content lays out on one line, so its intrinsic width is the width it needs.
+        // (The card page below is @Composable, so it can only be built inside subcompose.)
+        val unbounded = androidx.compose.ui.unit.Constraints(
+            minWidth = 0,
+            maxWidth = androidx.compose.ui.unit.Constraints.Infinity,
+            minHeight = 0,
+            maxHeight = androidx.compose.ui.unit.Constraints.Infinity
+        )
+        subcompose(Unit) {
+            androidx.compose.runtime.CompositionLocalProvider(
+                LocalCardShown provides false,
+                LocalReaderScroll provides isolatedReaderScroll,
+                LocalReplyDrafts provides isolatedReplyDrafts
+            ) {
+                ExpandedCardPage(
+                    notification = notification,
+                    bottomPadding = bottomPadding,
+                    settings = settings,
+                    launcherApps = launcherApps,
+                    onOpenNotification = {},
+                    onLaunchApp = {},
+                    onCollapse = {},
+                    onReplyStateChanged = {},
+                    onTextExpandedChanged = {},
+                    onHeightChanged = {}
+                )
+            }
+        }.forEach { measurable ->
+            // The card lays out with unbounded width, so its widest intrinsic width is what it needs.
+            val w = measurable.maxIntrinsicWidth(0)
+            if (w > 0) onWidth(with(density) { w.toDp() })
+            measurable.measure(unbounded)
+        }
+        layout(0, 0) {}
+    }
+}
 
 @Composable
 private fun NeighbourHeightProbe(

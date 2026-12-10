@@ -117,13 +117,39 @@ fun SmartIslandSettings.withContentPillWidth(screenWidthDp: Float): SmartIslandS
     return if (stretched == width) this else copy(width = stretched)
 }
 
+/**
+ * How wide the pill may grow on screen without leaving it.
+ *
+ * The room depends on where the pill sits: it is pinned by [xOffset] (the offset of its
+ * centre from the screen centre), so a pill pushed to one side has less space to grow into
+ * than a centred one. The overlay clamps the pill back inside the screen afterwards, which
+ * makes it jump sideways when it is too wide — so the width has to be capped here instead.
+ */
+private fun contentRoomDp(screenWidthDp: Float, xOffsetDp: Float, baseWidthDp: Float): Float {
+    if (screenWidthDp <= 0f) return Float.MAX_VALUE       // unknown screen width: no clamp
+    val margin = 2f * CONTENT_PILL_SCREEN_MARGIN_DP
+    val centre = screenWidthDp / 2f + xOffsetDp
+    // Space between the pill's centre and the nearer screen edge, minus the margins.
+    val roomToLeft = centre - CONTENT_PILL_SCREEN_MARGIN_DP
+    val roomToRight = screenWidthDp - centre - CONTENT_PILL_SCREEN_MARGIN_DP
+    // The pill is centred on its own centre, so it needs half its width on each side.
+    val usable = 2f * minOf(roomToLeft, roomToRight) - margin
+    return usable.coerceAtLeast(baseWidthDp)
+}
+
+/**
+ * How much room the pill has to grow on screen, at its current position.
+ * The settings screen shows this so the user can see what the stretch percentage actually buys.
+ */
+fun SmartIslandSettings.contentRoomDpForScreen(screenWidthDp: Float): Float =
+    contentRoomDp(screenWidthDp, xOffset, width)
+
 fun SmartIslandSettings.contentPillWidthDp(screenWidthDp: Float): Float {
     if (contentPillSameAsIdle) return width
     val percent = if (contentPillWidthPercent.isNaN()) SmartIslandSettings.DEFAULT_CONTENT_PILL_PERCENT
     else contentPillWidthPercent.coerceIn(SmartIslandSettings.MIN_CONTENT_PILL_PERCENT, SmartIslandSettings.MAX_CONTENT_PILL_PERCENT)
     val wanted = width * percent / 100f
-    // Unknown screen width (tests, first frame): no clamp.
-    val room = if (screenWidthDp > 0f) (screenWidthDp - 2f * CONTENT_PILL_SCREEN_MARGIN_DP).coerceAtLeast(width) else Float.MAX_VALUE
+    val room = contentRoomDp(screenWidthDp, xOffset, width)
     return wanted.coerceAtMost(room).coerceAtLeast(width)
 }
 
@@ -132,7 +158,7 @@ fun SmartIslandSettings.landscapeContentWidthDp(screenWidthDp: Float): Float {
     if (contentPillSameAsIdleLandscape) return landscapeWidth
     val percent = if (contentPillWidthPercentLandscape.isNaN()) SmartIslandSettings.DEFAULT_CONTENT_PILL_PERCENT
     else contentPillWidthPercentLandscape.coerceIn(SmartIslandSettings.MIN_CONTENT_PILL_PERCENT, SmartIslandSettings.MAX_CONTENT_PILL_PERCENT)
-    val room = if (screenWidthDp > 0f) (screenWidthDp - 2f * CONTENT_PILL_SCREEN_MARGIN_DP).coerceAtLeast(landscapeWidth) else Float.MAX_VALUE
+    val room = contentRoomDp(screenWidthDp, landscapeXOffset, landscapeWidth)
     return (landscapeWidth * percent / 100f).coerceAtMost(room).coerceAtLeast(landscapeWidth)
 }
 

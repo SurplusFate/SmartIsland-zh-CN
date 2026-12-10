@@ -63,6 +63,8 @@ internal fun ExpandedCardHost(
     configuration: Configuration,
     onHeightMeasured: (Dp) -> Unit,
     onSplitCardWidthMeasured: (Float) -> Unit,
+    // The shown card's natural content width (portrait), reported back so the island can size itself to it.
+    onNaturalWidthMeasured: (Float) -> Unit = {},
     ui: IslandInteractionState,
     animSpeed: com.agupta07505.smartisland.util.AnimationSpeed
 ) {
@@ -307,7 +309,8 @@ internal fun ExpandedCardHost(
                     screenWidthDp = configuration.screenWidthDp.toFloat(),
                     screenHeightDp = configuration.screenHeightDp.toFloat()
                 ).dp,
-                onSplitCardWidthMeasured = { onSplitCardWidthMeasured(it.value) }
+                onSplitCardWidthMeasured = { onSplitCardWidthMeasured(it.value) },
+                onNaturalWidthMeasured = { onNaturalWidthMeasured(it.value) }
             )
             }
         }

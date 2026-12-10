@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.sp
 import com.agupta07505.smartisland.R
 import com.agupta07505.smartisland.data.SmartIslandSettings
 import com.agupta07505.smartisland.data.SmartIslandSettingsRepository
+import com.agupta07505.smartisland.data.contentRoomDpForScreen
 import com.agupta07505.smartisland.ui.SliderSettingItem
 import com.agupta07505.smartisland.ui.bounceClick
 import com.agupta07505.smartisland.ui.components.CollapsibleCard
@@ -64,6 +65,7 @@ import com.agupta07505.smartisland.ui.glass.Card
 import com.agupta07505.smartisland.ui.glass.Switch
 import kotlin.math.abs
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 @Composable
 fun PositionsSection(
@@ -88,12 +90,15 @@ fun PositionsSection(
     var localShadowElevation by remember(settings.shadowElevation) { mutableFloatStateOf(settings.shadowElevation) }
 
     val screenWidthDp = configuration.screenWidthDp.toFloat()
-    // 预设几何按屏幕宽度算，窄屏宽屏观感一致（见 PresetGeometry）。
-    val centerPreset = PresetGeometry.center(screenWidthDp)
-    val widePreset = PresetGeometry.wide(screenWidthDp)
-    val leftCornerPreset = PresetGeometry.corner(screenWidthDp, -1)
-    val rightCornerPreset = PresetGeometry.corner(screenWidthDp, 1)
+    // 预设是「相对默认宽度」的调整：用户在下面把默认宽度改了，预设跟着走（见 PresetGeometry）。
+    val centerPreset = PresetGeometry.center(settings.width)
+    val widePreset = PresetGeometry.wide(settings.width)
+    val leftCornerPreset = PresetGeometry.corner(settings.width, screenWidthDp, -1)
+    val rightCornerPreset = PresetGeometry.corner(settings.width, screenWidthDp, 1)
     val notchPreset = PresetGeometry.notch(screenWidthDp)
+    // 滑块上限跟着屏幕走：药丸不可能比屏幕还宽（上游固定 180 dp，窄屏上根本放不下）。
+    val maxWidthForScreen = PresetGeometry.maxWidthForScreen(screenWidthDp)
+    val maxOffsetForScreen = PresetGeometry.maxOffsetForScreen(screenWidthDp, maxWidthForScreen)
     val calculatedLeftX = leftCornerPreset.xOffset
     val calculatedRightX = rightCornerPreset.xOffset
 
@@ -440,7 +445,7 @@ fun PositionsSection(
                 SliderSettingItem(
                     label = stringResource(R.string.slider_island_width),
                     value = localWidth,
-                    range = SmartIslandSettings.MIN_WIDTH..SmartIslandSettings.MAX_WIDTH,
+                    range = SmartIslandSettings.MIN_WIDTH..maxWidthForScreen,
                     onValueChange = { localWidth = it },
                     onValueChangeFinished = { scope.launch { repository.setWidth(localWidth) } }
                 )
@@ -485,8 +490,24 @@ fun PositionsSection(
                         range = SmartIslandSettings.MIN_CONTENT_PILL_PERCENT..SmartIslandSettings.MAX_CONTENT_PILL_PERCENT,
                         suffix = "%",
                         step = 5f,
+                        // 显示实际能撑到多宽：百分比再高，也超不出药丸所在位置的空间。
+                        valueText = { percent ->
+                            val wanted = settings.width * percent / 100f
+                            val room = settings.contentRoomDpForScreen(screenWidthDp)
+                            val actual = wanted.coerceAtMost(room)
+                            "${
+                                if (actual >= wanted) "${wanted.roundToInt()} dp"
+                                else "${actual.roundToInt()} / ${wanted.roundToInt()} dp"
+                            }"
+                        },
                         onValueChange = { localContentPercent = it },
                         onValueChangeFinished = { scope.launch { repository.setContentPillWidthPercent(false, localContentPercent) } }
+                    )
+                    Text(
+                        text = stringResource(R.string.content_pill_room_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(bottom = 4.dp)
                     )
                 }
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
@@ -494,7 +515,7 @@ fun PositionsSection(
                 SliderSettingItem(
                     label = stringResource(R.string.slider_horizontal_offset),
                     value = localXOffset,
-                    range = SmartIslandSettings.MIN_X_OFFSET..SmartIslandSettings.MAX_X_OFFSET,
+                    range = SmartIslandSettings.MIN_X_OFFSET..maxOffsetForScreen,
                     onValueChange = { localXOffset = it },
                     onValueChangeFinished = { scope.launch { repository.setXOffset(localXOffset) } }
                 )

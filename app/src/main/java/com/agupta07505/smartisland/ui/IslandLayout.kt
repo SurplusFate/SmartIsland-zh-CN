@@ -248,6 +248,8 @@ internal fun rememberIslandLayout(
      */
     surfaceTwoIslands: Boolean = pickerSideBySide,
     splitCardWidthDp: Float,
+    // Measured natural width of the shown card's content (portrait); 0 = not measured yet.
+    naturalContentWidthDp: Float = 0f,
     expandedHeight: Dp,
     isAutoHidden: Boolean,
     /**
@@ -276,7 +278,8 @@ internal fun rememberIslandLayout(
         screenWidthDp = configuration.screenWidthDp.toFloat(),
         screenHeightDp = configuration.screenHeightDp.toFloat(),
         pickerSideBySide = pickerSideBySide,
-        splitCardWidthDp = if (splitCardWidthDp > 0f) splitCardWidthDp else null
+        splitCardWidthDp = if (splitCardWidthDp > 0f) splitCardWidthDp else null,
+        naturalContentWidthDp = if (naturalContentWidthDp > 0f) naturalContentWidthDp else null
     ).dp
     val singleExpandedWidth = calculateExpandedWidth(
         isLandscape = isLandscape,

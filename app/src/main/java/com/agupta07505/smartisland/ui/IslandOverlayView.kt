@@ -224,7 +224,12 @@ fun IslandOverlayView(
     // measured (the window then starts at the widest the card may get and settles once measured).
     var splitCardWidthDp by remember { mutableFloatStateOf(0f) }
     LaunchedEffect(pickerSideBySide) { if (!pickerSideBySide) splitCardWidthDp = 0f }
+    // Natural width of the shown card's content in portrait, reported by the content; 0 until measured.
+    // The portrait island sizes itself to it so a long message is not squeezed into a narrow column.
+    var naturalContentWidthDp by remember { mutableFloatStateOf(0f) }
     val activeNotification = notifications.getOrNull(safeIndex)
+    // A new card starts with no measured width; it is measured again for the new content.
+    LaunchedEffect(activeNotification?.key) { naturalContentWidthDp = 0f }
     // The width each card had in the split layout the last time.
     val splitWidthCache = remember { HashMap<String, Float>() }
     val splitWidthSeed = activeNotification?.key?.let { splitWidthCache[it] } ?: 0f
@@ -257,6 +262,7 @@ fun IslandOverlayView(
         pickerSideBySide = pickerSideBySide,
         surfaceTwoIslands = twoIslandsDrawn,
         splitCardWidthDp = splitWidthEffective,
+        naturalContentWidthDp = naturalContentWidthDp,
         expandedHeight = expandedHeight,
         isAutoHidden = ui.isAutoHidden,
         idleClosing = idleClosing,
@@ -508,6 +514,11 @@ fun IslandOverlayView(
                 pickerOnLeft = pickerOnLeft,
                 configuration = configuration,
                 onHeightMeasured = { expandedHeight = it },
+                onNaturalWidthMeasured = { measured ->
+                    if (measured > 0f && kotlin.math.abs(measured - naturalContentWidthDp) > NATURAL_WIDTH_SAME_DP) {
+                        naturalContentWidthDp = measured
+                    }
+                },
                 onSplitCardWidthMeasured = { measured ->
                     activeNotification?.key?.let { key ->
                         if (splitWidthCache.size > SPLIT_WIDTH_CACHE_MAX) splitWidthCache.clear()
@@ -651,3 +662,6 @@ private const val SIDE_BY_SIDE_HOLD_MARGIN_MS = 0L
 
 private const val SPLIT_WIDTH_CACHE_MAX = 32
 private const val SPLIT_WIDTH_SAME_DP = 0.5f
+
+/** The measured natural width only counts as a change when it moved by more than this (dp). */
+private const val NATURAL_WIDTH_SAME_DP = 0.5f
