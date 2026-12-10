@@ -113,6 +113,9 @@ class FaceUnlockWatcher(
 
         internal fun command(filtered: Boolean): String =
             "logcat -v brief -b main,system -T 1" +
-                if (filtered) " -e '[Ff][Aa][Cc][Ee]|biometricSourceType|onAuthenticated.true|on_device_unlocked|PRIMARY_BOUNCER|unlockPackage|requireUnlock = true|onSystemEvent: 1|onDismissed: 3|unlock keyguard by fp|${MiuiAppLockLog.FILTER}'" else ""
+                // The filter has to name every vendor's log wording, or logcat drops the lines before
+                // they ever reach the matcher. ASUS/ANC logs its verdicts as ANC_UNLOCK_* and FUR_*,
+                // neither of which contains "face".
+                if (filtered) " -e '[Ff][Aa][Cc][Ee]|biometricSourceType|onAuthenticated.true|on_device_unlocked|PRIMARY_BOUNCER|unlockPackage|requireUnlock = true|onSystemEvent: 1|onDismissed: 3|unlock keyguard by fp|ANC_UNLOCK|ANC_FACE|FUR_SUCCESS|FUR_FAIL|FUR_AUTHENTICATE|anc_faceid|AsusFaceUnlock|faceid|FaceID|${MiuiAppLockLog.FILTER}'" else ""
     }
 }

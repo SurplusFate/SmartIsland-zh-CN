@@ -27,8 +27,15 @@ enum class UnlockType(val labelRes: Int) {
 }
 
 object FaceUnlockLog {
-    // "face" as a word, not Surface, Interface or Facebook
-    private val FACE = Regex("Face(?![a-z])|FACE|(?<![A-Za-z])face(?![a-z])")
+    // "face" as a word, not Surface, Interface or Facebook.
+    // ASUS/ANC (AsusFaceUnlockService) logs its verdicts as ANC_UNLOCK_OK / FUR_SUCCESS without
+    // the word "face" in them, so those prefixes count as a face line too.
+    private val FACE = Regex(
+        "Face(?![a-z])|FACE|(?<![A-Za-z])face(?![a-z])" +
+            "|\\bANC_(UNLOCK|FACEID|FACE)\\w*" +
+            "|\\bFUR_(SUCCESS|FAIL|AUTHENTICATE|FACE|BLUR|LACK_OF_LIGHT|LOW_QUALITY|KEEP)\\w*" +
+            "|\\bAsusFaceUnlock\\w*|\\banc_faceid_jni\\b"
+    )
 
     private val IGNORED = listOf(
         "ResetLockout",
@@ -51,7 +58,11 @@ object FaceUnlockLog {
         "Failed\\(biometricSourceType=FACE",
         "onLockout(Permanent|Timed)",
         "FACE_ERROR_LOCKOUT",
-        "(auth(entication)?|unlock|match|recogni\\w*)\\W{0,3}(failed|failure|error|rejected|timed? ?out)"
+        "(auth(entication)?|unlock|match|recogni\\w*)\\W{0,3}(failed|failure|error|rejected|timed? ?out)",
+        // ASUS/ANC: the failed verdict, e.g. "ANC_UNLOCK_FAILURE" / "FUR_FAIL".
+        "\\bANC_UNLOCK_FAILURE\\b",
+        "\\bFUR_FAIL\\b",
+        "\\bFUR_AUTHENTICATE_FAIL\\b"
     ).map { Regex(it, RegexOption.IGNORE_CASE) }
 
     private val END = Regex("\\[Finishing\\].*Face\\w*AuthenticationClient.*success:\\s*false", RegexOption.IGNORE_CASE)
@@ -76,7 +87,10 @@ object FaceUnlockLog {
         "authenticated\\s*[=:]\\s*true",
         "onFaceAuthenticated",
         "FACE_AUTH_SUCCESS",
-        "(auth(entication)?|unlock|match|recogni\\w*)\\W{0,3}(succe\\w+|passed|accepted)\\b"
+        "(auth(entication)?|unlock|match|recogni\\w*)\\W{0,3}(succe\\w+|passed|accepted)\\b",
+        // ASUS/ANC: the unlock verdict, e.g. "ANC_UNLOCK_OK" / "FUR_SUCCESS".
+        "\\bANC_UNLOCK_OK\\b",
+        "\\bFUR_SUCCESS\\b"
     ).map { Regex(it, RegexOption.IGNORE_CASE) }
 
     private val STRONG_SUCCESS = listOf(
