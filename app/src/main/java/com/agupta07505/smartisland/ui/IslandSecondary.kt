@@ -374,7 +374,7 @@ internal fun SecondaryBubbleContent(
             ) {
                 Icon(
                     Icons.Rounded.FlashlightOn,
-                    contentDescription = stringResource(R.string.u_109),
+                    contentDescription = stringResource(R.string.island_item_flashlight),
                     tint = Color(0xFFFACC15),
                     modifier = Modifier.size(12.dp)
                 )

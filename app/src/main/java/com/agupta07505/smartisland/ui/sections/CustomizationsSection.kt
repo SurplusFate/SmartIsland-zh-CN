@@ -82,32 +82,32 @@ import kotlin.math.abs
 import kotlinx.coroutines.launch
 
 private val PRESET_COLORS: List<Pair<Long, Int>> = listOf(
-    0xFF10B981L to R.string.u_092,
-    0xFF38BDF8L to R.string.u_402,
-    0xFF6366F1L to R.string.u_138,
-    0xFFFF6B9AL to R.string.u_204,
-    0xFFEF4444L to R.string.u_073,
-    0xFFF59E0BL to R.string.u_027,
-    0xFF8B5CF6L to R.string.u_215
+    0xFF10B981L to R.string.color_emerald,
+    0xFF38BDF8L to R.string.color_sky,
+    0xFF6366F1L to R.string.theme_colour_indigo,
+    0xFFFF6B9AL to R.string.color_pink,
+    0xFFEF4444L to R.string.color_coral,
+    0xFFF59E0BL to R.string.theme_colour_amber,
+    0xFF8B5CF6L to R.string.color_purple
 )
 
 internal val GRADIENT_PRESET_COLORS: List<Pair<Long, Int>> = listOf(
-    0xFF2563EBL to R.string.u_047,
-    0xFF7C3AEDL to R.string.u_215,
-    0xFFDB2777L to R.string.u_204,
-    0xFFEA580CL to R.string.u_190,
-    0xFF10B981L to R.string.u_092,
-    0xFF38BDF8L to R.string.u_402
+    0xFF2563EBL to R.string.theme_colour_blue,
+    0xFF7C3AEDL to R.string.color_purple,
+    0xFFDB2777L to R.string.color_pink,
+    0xFFEA580CL to R.string.color_orange,
+    0xFF10B981L to R.string.color_emerald,
+    0xFF38BDF8L to R.string.color_sky
 )
 
 internal val PILL_PRESET_COLORS: List<Pair<Long, Int>> = listOf(
-    0xFF000000L to R.string.u_046,
-    0xFF1C1C1EL to R.string.u_256,
-    0xFF0A192FL to R.string.u_171,
-    0xFF1E1B4BL to R.string.u_307,
-    0xFF18181BL to R.string.u_317,
-    0xFF10B981L to R.string.u_092,
-    0xFF38BDF8L to R.string.u_402
+    0xFF000000L to R.string.color_black,
+    0xFF1C1C1EL to R.string.color_slate,
+    0xFF0A192FL to R.string.color_navy,
+    0xFF1E1B4BL to R.string.color_violet,
+    0xFF18181BL to R.string.color_zinc,
+    0xFF10B981L to R.string.color_emerald,
+    0xFF38BDF8L to R.string.color_sky
 )
 
 private data class FeatureColorConfig(
@@ -576,7 +576,7 @@ internal fun ColorPresetRow(
                 if (isSelected) {
                     Icon(
                         imageVector = Icons.Rounded.Check,
-                        contentDescription = stringResource(R.string.u_243),
+                        contentDescription = stringResource(R.string.custom_selected),
                         tint = Color.White,
                         modifier = Modifier.size(12.dp)
                     )
@@ -609,7 +609,7 @@ internal fun ColorPresetRow(
             if (isCustom) {
                 Icon(
                     imageVector = Icons.Rounded.Check,
-                    contentDescription = stringResource(R.string.u_074),
+                    contentDescription = stringResource(R.string.color_custom),
                     tint = if (Color(selectedColor).red * 0.299 + Color(selectedColor).green * 0.587 + Color(selectedColor).blue * 0.114 > 0.5) Color.Black else Color.White,
                     modifier = Modifier.size(12.dp)
                 )

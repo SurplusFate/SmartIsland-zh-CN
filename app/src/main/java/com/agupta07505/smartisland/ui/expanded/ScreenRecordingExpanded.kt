@@ -26,8 +26,8 @@ fun ScreenRecordingExpanded(
         bottomPadding = bottomPadding,
         onCollapse = onCollapse,
         accent = Color(settings.screenRecordingColor),
-        defaultTitle = stringResource(R.string.u_236),
-        statusLabel = stringResource(R.string.u_236),
+        defaultTitle = stringResource(R.string.exp_screen_recording),
+        statusLabel = stringResource(R.string.exp_screen_recording),
         leadingIcon = null
     )
 }

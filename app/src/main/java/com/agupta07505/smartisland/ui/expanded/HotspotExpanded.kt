@@ -66,7 +66,7 @@ fun HotspotExpanded(
             .replace(Regex("""(?i)active\s*[•·.-]?\s*\d+\s*device.*"""), "")
             .replace(Regex("""(?i)\d+\s*device\s*connected"""), "")
             .trim()
-            .ifBlank { context.getString(R.string.u_247) }
+            .ifBlank { context.getString(R.string.exp_hotspot_sharing_mobile_data) }
     }
 
     // Only the buttons the hotspot notification itself has in the shade (e.g. "Turn off hotspot").
@@ -99,7 +99,7 @@ fun HotspotExpanded(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.WifiTethering,
-                    contentDescription = stringResource(R.string.u_127),
+                    contentDescription = stringResource(R.string.island_item_hotspot),
                     tint = Color.White,
                     modifier = Modifier.size(24.dp)
                 )
@@ -107,7 +107,7 @@ fun HotspotExpanded(
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = stringResource(R.string.u_165),
+                    text = stringResource(R.string.exp_hotspot_mobile),
                     color = LocalIslandPalette.current.text,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -146,7 +146,7 @@ fun HotspotExpanded(
                             modifier = Modifier.size(12.dp)
                         )
                         Text(
-                            text = stringResource(R.string.u_023),
+                            text = stringResource(R.string.island_status_active),
                             color = accentColor,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold
@@ -180,12 +180,12 @@ fun HotspotExpanded(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Devices,
-                        contentDescription = stringResource(R.string.u_083),
+                        contentDescription = stringResource(R.string.exp_hotspot_devices),
                         tint = accentColor,
                         modifier = Modifier.size(18.dp)
                     )
                     Text(
-                        text = stringResource(R.string.u_070),
+                        text = stringResource(R.string.exp_hotspot_connected_devices),
                         color = LocalIslandPalette.current.text,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium

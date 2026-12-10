@@ -88,7 +88,7 @@ fun BackupRestoreSection(
     var showResetDialog by rememberSaveable { mutableStateOf(false) }
 
     val exportLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.CreateDocument(stringResource(R.string.u_319))
+        contract = ActivityResultContracts.CreateDocument(stringResource(R.string.backup_mime_json))
     ) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
         scope.launch(Dispatchers.IO) {
@@ -293,7 +293,7 @@ fun BackupRestoreSection(
 
                 OutlinedButton(
                     onClick = {
-                        val timestamp = java.text.SimpleDateFormat(context.getString(R.string.u_408), java.util.Locale.US).format(java.util.Date())
+                        val timestamp = java.text.SimpleDateFormat(context.getString(R.string.date_pattern_filename), java.util.Locale.US).format(java.util.Date())
                         val filename = "smartisland_backup_$timestamp.json"
                         exportLauncher.launch(filename)
                     },
@@ -453,7 +453,7 @@ fun BackupRestoreSection(
     if (showRestoreDialog && pendingRestoreSettings != null) {
         val metadata = pendingRestoreMetadata
         val dateStr = metadata?.let {
-            SimpleDateFormat(stringResource(R.string.u_407), Locale.getDefault()).format(Date(it.timestamp))
+            SimpleDateFormat(stringResource(R.string.backup_date_pattern_readable), Locale.getDefault()).format(Date(it.timestamp))
         } ?: "Unknown"
 
         AlertDialog(

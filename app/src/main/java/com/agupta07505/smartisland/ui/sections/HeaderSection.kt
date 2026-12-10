@@ -68,7 +68,7 @@ fun HeaderSection() {
             if (appIcon != null) {
                 Image(
                     bitmap = appIcon,
-                    contentDescription = stringResource(R.string.u_031),
+                    contentDescription = stringResource(R.string.header_app_logo),
                     modifier = Modifier
                         .size(64.dp)
                         .clip(RoundedCornerShape(16.dp))

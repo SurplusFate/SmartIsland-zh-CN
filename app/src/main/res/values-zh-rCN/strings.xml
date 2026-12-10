@@ -1,1958 +1,3790 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">智能岛</string>
+
     <string name="app_subtitle">动态悬浮层</string>
+
     <string name="app_description">Smart Island再造Android通知.</string>
+
     <string name="accessibility_service_label">智能岛服务</string>
+
     <string name="accessibility_service_description">让智能岛悬浮层显示在状态栏之上，这样点按摄像头挖孔周围的药丸时不会受触摸干扰。</string>
+
     <string name="grant_accessibility">允许在状态栏上重排</string>
+
     <string name="made_by">由Animesh Gupta制作 </string>
+
     <string name="tab_studio">首页</string>
+
     <string name="tab_position">布局</string>
+
     <string name="tab_settings">设置</string>
+
     <string name="tab_features">特征</string>
+
     <string name="tab_system">关于系统( A)</string>
+
     <string name="master_switch_title">智能岛</string>
+
     <string name="master_switch_active_desc">已启用</string>
+
     <string name="master_switch_ready_desc">已关闭 — 点按启动</string>
+
     <string name="master_switch_missing_desc">需要权限</string>
+
     <string name="status_active">运行中</string>
+
     <string name="status_ready">就绪</string>
+
     <string name="status_setup_needed">需要设置</string>
+
     <string name="status_action_required">需要处理</string>
+
     <string name="btn_grant_required_permissions">授予权限</string>
+
     <string name="enable_smart_island">启用智能岛</string>
+
     <string name="overlay_ready">重叠服务准备好了</string>
+
     <string name="grant_overlay">允许重叠启动权限</string>
+
     <string name="simulation_lab_title">试试看</string>
+
     <string name="simulation_lab_desc">预览任意模式</string>
+
     <string name="mode_music_player">音乐</string>
+
     <string name="mode_incoming_call">调用</string>
+
     <string name="mode_notification">警报</string>
+
     <string name="mode_battery_charge">电池</string>
+
     <string name="mode_live_activity">现场直播</string>
+
     <string name="mode_turn_navigation">导航</string>
+
     <string name="mode_file_transfer">转让</string>
+
     <string name="mode_hotspot_share">热点</string>
+
     <string name="mode_bluetooth">蓝牙</string>
+
     <string name="mode_flashlight">闪光</string>
+
     <string name="mode_screen_recording">记录</string>
+
     <string name="mode_timer">计时器</string>
+
     <string name="mode_stopwatch">停止监视</string>
+
     <string name="btn_clear_all_test_notifications">清除</string>
+
     <string name="toast_cleared_test_notifications">已清除活动演示提示</string>
+
     <string name="quick_test_controls">快速测试控制</string>
+
     <string name="btn_notify">通知</string>
+
     <string name="btn_call">调用</string>
+
     <string name="btn_music">音乐</string>
+
     <string name="btn_battery">电池</string>
+
     <string name="btn_clear_test">清除测试通知</string>
+
     <string name="system_diagnostics_title">卫生</string>
+
     <string name="system_diagnostics_desc">权限和健康</string>
+
     <string name="diag_accessibility">无障碍</string>
+
     <string name="diag_notifications">通知</string>
+
     <string name="diag_battery_saver">电池保护器</string>
+
     <string name="settings_overview_title">设置</string>
+
     <string name="settings_overview_desc">配置岛屿行为、颜色、手势和系统访问</string>
+
     <string name="category_behaviors_launcher">功能</string>
+
     <string name="category_appearance_controls">外观</string>
+
     <string name="category_system_core">系统</string>
+
     <string name="category_about_community">关于</string>
+
     <string name="configure_features">配置特性</string>
+
     <string name="sec_permissions">权限</string>
+
     <string name="sec_permissions_desc">重叠、通知访问、系统警告状态</string>
+
     <string name="sec_positions">职位</string>
+
     <string name="sec_positions_desc">调整岛屿宽度、高度、角半径和抵消</string>
+
     <string name="sec_support">支持反馈( R)</string>
+
     <string name="sec_support_desc">请求特性, GitHub 上的星, 检讨错误报告( B)</string>
+
     <string name="sec_about">关于</string>
+
     <string name="sec_about_desc">App 版本、 隐私政策、 术语和联系开发者</string>
+
     <string name="card_notifications_privacy_title">通知 &amp; 隐私</string>
+
     <string name="card_notifications_privacy_desc">锁定屏幕、自动扩展、动作和应用程序过滤器</string>
+
     <string name="card_notifications_privacy_status_lock">锁屏</string>
+
     <string name="card_notifications_privacy_status_standard">标准</string>
+
     <string name="card_app_shortcuts_title">应用快捷方式</string>
+
     <string name="card_app_shortcuts_desc">长按收起状态的岛，快速启动已固定的应用</string>
+
     <string name="card_app_shortcuts_status">已固定 %1$d/8</string>
+
     <string name="card_app_shortcuts_status_disabled">已禁用</string>
+
     <string name="card_notification_history_title">通知历史</string>
+
     <string name="card_notification_history_desc">保存的通知，支持分组 &amp; 自动清理</string>
+
     <string name="card_notification_history_status_active">已开启</string>
+
     <string name="card_notification_history_status_disabled">已禁用</string>
+
     <string name="card_color_studio_title">颜色 &amp; 不透明度</string>
+
     <string name="card_color_studio_desc">背景不透明度、专辑背景 &amp; 配色主题</string>
+
     <string name="card_color_studio_status">不透明度 %1$d%%</string>
+
     <string name="card_gestures_guide_title">手势</string>
+
     <string name="card_gestures_guide_desc">手势说明、上手引导 &amp; 滑动操作</string>
+
     <string name="card_gestures_guide_status">指南</string>
+
     <string name="card_permissions_setup_title">权限</string>
+
     <string name="card_permissions_setup_desc">无障碍、通知使用权 &amp; 电池</string>
+
     <string name="card_permissions_setup_status_all">全部获准</string>
+
     <string name="card_about_app_title">关于</string>
+
     <string name="card_about_app_desc">v%1$s • 开源</string>
+
     <string name="card_about_app_status">开源</string>
+
     <string name="card_support_requests_title">支持 &amp; 社区</string>
+
     <string name="card_support_requests_desc">GitHub、问题反馈 &amp; Telegram 社区</string>
+
     <string name="detail_title_notifications_privacy">通知 &amp; 隐私</string>
+
     <string name="detail_title_app_shortcuts">应用快捷方式启动器</string>
+
     <string name="detail_title_notification_history">通知历史记录</string>
+
     <string name="detail_title_color_studio">外观、不透明度 &amp; 颜色</string>
+
     <string name="detail_title_gestures_guide">手势 &amp; 指南</string>
+
     <string name="card_updates_downloads_title">更新 &amp; 下载</string>
+
     <string name="card_updates_downloads_desc">更新检查 &amp; 更新日志</string>
+
     <string name="detail_title_updates_downloads">应用更新 &amp; 下载</string>
+
     <string name="total_downloads_title">下载总数</string>
+
     <string name="total_downloads_subtitle">官方 GitHub APK 下载</string>
+
     <string name="current_version_title">当前版本</string>
+
     <string name="btn_check_for_updates">检查更新</string>
+
     <string name="btn_checking_for_updates">正在检查更新…</string>
+
     <string name="changelogs_title">更新日志</string>
+
     <string name="changelogs_desc">发行说明与更新记录</string>
+
     <string name="status_up_to_date">智能岛已是最新版本</string>
+
     <string name="status_update_available">新版本 %1$s</string>
+
     <string name="btn_download_apk">下载 APK</string>
+
     <string name="detail_title_permissions_center">权限 &amp; 设置中心</string>
+
     <string name="detail_title_about_app">关于智能岛</string>
+
     <string name="detail_title_support_community">支持 &amp; 反馈</string>
+
     <string name="shizuku_card_title">Shizuku 一键自动设置</string>
+
     <string name="shizuku_card_desc">通过 Shizuku 授予权限，无需逐个打开系统设置页面。可自行选择授予范围。</string>
+
     <string name="shizuku_btn_run">运行自动设置</string>
+
     <string name="shizuku_btn_running">正在运行…</string>
+
     <string name="shizuku_not_running">Shizuku 未运行或未授予权限</string>
+
     <string name="shizuku_success">已通过 Shizuku 授予权限</string>
+
     <string name="shizuku_failed">Shizuku 设置失败：%1$s</string>
+
     <string name="perm_accessibility_title">无障碍悬浮层</string>
+
     <string name="perm_accessibility_desc">允许智能岛动态悬浮在状态栏和刘海区域上方</string>
+
     <string name="perm_notification_title">通知使用权</string>
+
     <string name="perm_notification_desc">读取收到的消息、来电、媒体信息和实时跟踪提醒</string>
+
     <string name="perm_bluetooth_title">附近的设备</string>
+
     <string name="perm_bluetooth_desc">允许智能岛检测蓝牙设备连接并显示设备连接事件</string>
+
     <string name="perm_battery_title">忽略电池优化</string>
+
     <string name="perm_battery_desc">防止 Android 和激进的后台清理机制终止后台服务</string>
+
     <string name="perm_status_granted">已授予</string>
+
     <string name="perm_status_action_required">需要操作</string>
+
     <string name="btn_open">打开</string>
+
     <string name="btn_grant">授予</string>
+
     <string name="presets_title">快速布局预设</string>
+
     <string name="presets_desc">即时一键定位，校准到您的设备屏幕宽度（%1$d dp）</string>
+
     <string name="preset_center_hole">居中挖孔</string>
+
     <string name="preset_center_hole_desc">居中击孔相机</string>
+
     <string name="preset_wide_island">宽岛</string>
+
     <string name="preset_wide_island_desc">宽敞的扩展布局</string>
+
     <string name="preset_left_corner">左上角</string>
+
     <string name="preset_left_corner_desc">左对齐的弹孔</string>
+
     <string name="preset_right_corner">右上角</string>
+
     <string name="preset_right_corner_desc">右对齐的相机孔</string>
+
     <string name="preset_compact_pill">紧凑药丸</string>
+
     <string name="preset_compact_pill_desc">小状态栏的最小谨慎足迹</string>
+
     <string name="precision_tuning_title">精确尺寸 &amp; 微调</string>
+
     <string name="precision_tuning_desc">微调尺寸毫米并用精确控制抵消</string>
+
     <string name="slider_island_width">岛屿宽度</string>
+
     <string name="slider_island_height">岛屿高度</string>
+
     <string name="slider_horizontal_offset">水平 (X) 偏移</string>
+
     <string name="slider_vertical_offset">垂直 (Y) 偏移</string>
+
     <string name="slider_corner_radius">圆角半径</string>
+
     <string name="slider_island_opacity">岛屿不透明与透明</string>
+
     <string name="toggle_drop_shadow_title">岛的投影</string>
+
     <string name="toggle_drop_shadow_desc">添加柔和的环境投影，营造悬浮的层次感</string>
+
     <string name="slider_shadow_elevation">阴影高度</string>
+
     <string name="shadow_subtle">轻微</string>
+
     <string name="shadow_medium">中</string>
+
     <string name="shadow_standard">标准</string>
+
     <string name="shadow_deep">深</string>
+
     <string name="btn_reset_position">重置到工厂位置</string>
+
     <string name="toast_applied_center_preset">已应用居中挖孔预设</string>
+
     <string name="toast_applied_wide_preset">已应用宽岛预设</string>
+
     <string name="toast_applied_left_preset">已应用左上角预设（%1$d dp）</string>
+
     <string name="toast_applied_right_preset">已应用右上角预设（+%1$d dp）</string>
+
     <string name="toast_applied_compact_preset">应用压缩药丸预设</string>
+
     <string name="toast_reset_position">位置重置为工厂默认值</string>
+
     <string name="opacity_card_title">岛屿不透明度 &amp; 透明度</string>
+
     <string name="opacity_card_desc">调整背景的通透程度，做出清透的玻璃质感</string>
+
     <string name="opacity_solid">100%% 不透明</string>
+
     <string name="opacity_dark">85%% 深色</string>
+
     <string name="opacity_glass">70%% 玻璃</string>
+
     <string name="opacity_clear">50%% 透明</string>
+
     <string name="slider_precision_opacity">精确不透明度</string>
+
     <string name="media_player_title">音乐和媒体播放器</string>
+
     <string name="media_player_desc">配置环境背景艺术和视觉动画</string>
+
     <string name="toggle_artwork_backdrop_title">外观相册艺术工作后空投</string>
+
     <string name="toggle_artwork_backdrop_desc">软软模糊的专辑艺术,作为扩展音乐岛的背景光芒</string>
+
     <string name="toggle_notification_backdrop_title">环境通知后空投</string>
+
     <string name="toggle_notification_backdrop_desc">在扩大的通知中提供丰富的媒体艺术或环境发光背景</string>
+
     <string name="color_studio_title">特效调色工作室</string>
+
     <string name="color_studio_desc">定制所有11个动态岛屿模式的动态指标颜色</string>
+
     <string name="color_battery_charging">电池充电</string>
+
     <string name="color_battery_charging_desc">充电百分比、 闪电栓和进步环</string>
+
     <string name="color_notification_dot">通知提醒圆点</string>
+
     <string name="color_notification_dot_desc">折叠模式未读指示徽章</string>
+
     <string name="color_music_visualizer">音乐频谱可视化</string>
+
     <string name="color_music_visualizer_desc">跳过直播音频均衡符栏并搜索栏</string>
+
     <string name="color_phone_calls">电话 &amp; 来电</string>
+
     <string name="color_phone_calls_desc">调用计时器、波动画和电话格利弗</string>
+
     <string name="color_live_activities">实时活动 &amp; 计时器</string>
+
     <string name="color_live_activities_desc">食物运送、骑车跟踪和倒计时环</string>
+
     <string name="color_file_downloads">文件下载 &amp; 传输</string>
+
     <string name="color_file_downloads_desc">进度环和下载速度指标</string>
+
     <string name="color_maps_navigation">地图 &amp; 转向导航</string>
+
     <string name="color_maps_navigation_desc">方向转箭头和距离指示器</string>
+
     <string name="color_hotspot_tethering">移动热点 &amp; 网络共享</string>
+
     <string name="color_hotspot_tethering_desc">连接设备徽章和广播波</string>
+
     <string name="color_bluetooth_device">蓝牙设备</string>
+
     <string name="color_bluetooth_device_desc">头盔图标和电池状态指标</string>
+
     <string name="color_flashlight_torch">手电筒</string>
+
     <string name="color_flashlight_torch_desc">火炬指示器发光和切换状态</string>
+
     <string name="color_screen_recording">录屏</string>
+
     <string name="color_screen_recording_desc">主动记录脉冲点和计时器</string>
+
     <string name="color_timer_countdown">计时器 &amp; 倒计时</string>
+
     <string name="color_timer_countdown_desc">倒计时环、小时玻璃和计时器数字</string>
+
     <string name="color_stopwatch_laps">秒表 &amp; 计次</string>
+
     <string name="color_stopwatch_laps_desc">旋转停止监视图标和过时计时器</string>
+
     <string name="color_pill_background">药丸背景颜色</string>
+
     <string name="color_pill_background_desc">智能岛容器的底色</string>
+
     <string name="color_hex_input">十六进制颜色代码</string>
+
     <string name="color_hex_hint">输入 6 位十六进制值（如 000000 或 1C1C1E）</string>
+
     <string name="color_hex_error">十六进制颜色格式无效</string>
+
     <string name="btn_reset_colors">将全部颜色重置为工作室默认值</string>
+
     <string name="dialog_color_picker_title">选择自定义颜色</string>
-    <string name="color_red">红色</string>
+
     <string name="color_green">绿色</string>
+
     <string name="color_blue">蓝色</string>
+
     <string name="btn_save_color">保存颜色</string>
+
     <string name="btn_cancel">取消</string>
+
     <string name="gestures_guide_title">智能岛手势指南</string>
+
     <string name="gestures_guide_desc">5 个直观的姿态来控制通知、呼叫和多重任务</string>
+
     <string name="gesture_1_tap_tab">1. 磁带</string>
+
     <string name="gesture_2_swipe_up_tab">2. 刷卡</string>
+
     <string name="gesture_3_hold_swipe_up_tab">3. 坚持+上升</string>
+
     <string name="gesture_4_swipe_down_tab">4. 向下刷卡</string>
+
     <string name="gesture_5_swipe_horizontal_tab">5. 左/右刷号</string>
+
     <string name="gesture_1_tap_title">1. 磁带</string>
+
     <string name="gesture_1_tap_sub">展开/ 折叠</string>
+
     <string name="gesture_1_tap_desc">将浮动药丸打成交互式部件卡。 点击扩展的卡片直接打开原应用程序 .</string>
+
     <string name="gesture_2_swipe_up_title">2. 刷卡</string>
+
     <string name="gesture_2_swipe_up_sub">单身</string>
+
     <string name="gesture_2_swipe_up_desc">快速向上闪烁在扩大的岛卡上,以解除目前可见的通报警报,回到崩溃的药丸.</string>
+
     <string name="gesture_3_hold_swipe_up_title">3. 坚持+上升</string>
+
     <string name="gesture_3_hold_swipe_up_sub">清除全部牌</string>
+
     <string name="gesture_3_hold_swipe_up_desc">按住岛上300米,直到脉冲不稳 然后向上刷去,立即清除所有主动通知卡.</string>
+
     <string name="gesture_4_swipe_down_title">4. 向下刷卡</string>
+
     <string name="gesture_4_swipe_down_sub">浮动窗口</string>
+
     <string name="gesture_4_swipe_down_desc">从岛卡上向下拖动启动Android Freeform Floating Window 多任务模式的主动应用程序.</string>
+
     <string name="gesture_5_swipe_horizontal_title">5. 横向刷(左/右)</string>
+
     <string name="gesture_5_swipe_horizontal_sub">在多个通知之间切换</string>
+
     <string name="gesture_5_swipe_horizontal_desc">当多个通知在Smart Island中排队时,在扩展的卡片上横向刷左或右,以在活动提醒之间插页.</string>
+
     <string name="enable_swipe_gestures_title">启用滑动手势</string>
+
     <string name="enable_swipe_gestures_desc">启用岛屿上的滑动操作。关闭可完全禁用所有滑动手势，避免误触。</string>
+
     <string name="swipe_customization_title">自定义刷新动作</string>
+
     <string name="swipe_customization_desc">选择每个刷号手势的动作触发,或者禁用单个手势以避免意外触发.</string>
+
     <string name="swipe_gesture_up_title">向上滑动（展开时）</string>
+
     <string name="swipe_gesture_up_desc">在展开的卡片上快速上滑</string>
+
     <string name="swipe_gesture_hold_up_title">按住 &amp; 上滑（展开时）</string>
+
     <string name="swipe_gesture_hold_up_desc">按住 300 毫秒，振动后向上滑动</string>
+
     <string name="swipe_gesture_down_title">向下滑动（展开时）</string>
+
     <string name="swipe_gesture_down_desc">在展开的卡片上向下拖动</string>
+
     <string name="swipe_gesture_down_collapsed_title">击倒( 拼接药片)</string>
+
     <string name="swipe_gesture_down_collapsed_desc">向下拖着倒塌的岛药丸</string>
+
     <string name="swipe_gesture_horizontal_collapsed_title">向左/ 向右移动( 拼接药片)</string>
+
     <string name="swipe_gesture_horizontal_collapsed_desc">在倒塌的药丸上横向向左或向右刷</string>
+
     <string name="swipe_action_dismiss_current_title">清除当前通知</string>
+
     <string name="swipe_action_dismiss_current_desc">从岛上清除当前通知</string>
+
     <string name="swipe_action_dismiss_all_title">清除所有通知</string>
+
     <string name="swipe_action_dismiss_all_desc">一次清除所有待处理通知</string>
+
     <string name="swipe_action_collapse_title">收起岛</string>
+
     <string name="swipe_action_collapse_desc">把展开的岛收起成药丸</string>
+
     <string name="swipe_action_expand_title">展开岛</string>
+
     <string name="swipe_action_expand_desc">展开收起的药丸，显示通知详情</string>
+
     <string name="swipe_action_open_app_title">打开应用</string>
+
     <string name="swipe_action_open_app_desc">打开当前通知对应的应用</string>
+
     <string name="swipe_action_floating_window_title">自由窗口悬浮</string>
+
     <string name="swipe_action_floating_window_desc">以自由窗口悬浮打开当前应用</string>
+
     <string name="swipe_action_notification_shade_title">打开通知栏</string>
+
     <string name="swipe_action_notification_shade_desc">展开系统通知栏</string>
+
     <string name="swipe_action_next_previous_title">切换活动通知</string>
+
     <string name="swipe_action_next_previous_desc">循环到堆栈中下一个或上一个通知</string>
+
     <string name="swipe_action_none_title">已禁用</string>
+
     <string name="swipe_action_none_desc">不做任何操作（禁用此手势）</string>
+
     <string name="swipe_action_next_notification_title">下一个通知</string>
+
     <string name="swipe_action_next_notification_desc">向前切换到下一个排队通知</string>
+
     <string name="swipe_action_prev_notification_title">上一个通知</string>
+
     <string name="swipe_action_prev_notification_desc">向后切换到上一个通知</string>
+
     <string name="swipe_action_next_track_title">下一首媒体曲目</string>
+
     <string name="swipe_action_next_track_desc">跳到当前媒体播放器的下一首</string>
+
     <string name="swipe_action_prev_track_title">上一首媒体曲目</string>
+
     <string name="swipe_action_prev_track_desc">回到当前媒体播放器的上一首</string>
+
     <string name="swipe_action_play_pause_title">播放 / 暂停媒体</string>
+
     <string name="swipe_action_play_pause_desc">播放或暂停当前播放的音乐或媒体</string>
+
     <string name="swipe_action_dialog_title">选择 %1$s 的操作</string>
+
     <string name="enable_pill_swipe_gestures_title">启用药丸滑动手势</string>
+
     <string name="enable_pill_swipe_gestures_desc">启用收起状态药丸上的滑动操作。关闭可完全禁用药丸手势，避免误触。</string>
+
     <string name="pill_swipe_customization_title">收起药丸的滑动操作</string>
+
     <string name="pill_swipe_customization_desc">定制横扫小岛药丸的动作,或禁用特定方向.</string>
+
     <string name="pill_swipe_left_title">在药丸上向左滑动</string>
+
     <string name="pill_swipe_left_desc">在收起的药丸上向左快速滑动或拖动</string>
+
     <string name="pill_swipe_right_title">在药丸上向右滑动</string>
+
     <string name="pill_swipe_right_desc">在收起的药丸上向右快速滑动或拖动</string>
+
     <string name="pill_swipe_up_title">在药丸上向上滑动</string>
+
     <string name="pill_swipe_up_desc">在收起的药丸上向上快速滑动</string>
+
     <string name="pill_swipe_down_title">在药丸上向下滑动</string>
+
     <string name="pill_swipe_down_desc">在收起的药丸上向下快速滑动或拖动</string>
+
     <string name="expanded_swipe_customization_title">展开卡片滑动操作</string>
+
     <string name="expanded_swipe_customization_desc">刷新扩大的岛卡时自定义动作</string>
+
     <string name="oem_rules_title">设备配置 &amp; OEM 规则</string>
+
     <string name="oem_rules_desc">为小米、三星、vivo、realme、一加 &amp; 更多机型定制的规则</string>
+
     <string name="select_device_oem">选择设备厂商 / ROM</string>
+
     <string name="auto_detect_device">自动检测：%1$s</string>
+
     <string name="active_rules_title">生效规则：%1$s</string>
+
     <string name="active_rules_desc">• 已校准录屏 &amp; 录音类应用
 • 已接入通话拨号盘与通话状态
 • 地图导航已防误报
 • 已识别热点与网络共享状态
 • 已映射后台自启动意图</string>
+
     <string name="lock_screen_title">锁屏 &amp; 隐私保护</string>
+
     <string name="lock_screen_desc">控制锁屏时的岛屿行为，并保护敏感的通知内容</string>
+
     <string name="toggle_show_lock_screen_title">锁屏时显示岛</string>
+
     <string name="toggle_show_lock_screen_desc">设备锁屏时让智能岛保持悬浮</string>
+
     <string name="privacy_level_title">锁屏内容隐私级别</string>
+
     <string name="privacy_app_icon_only">仅应用图标（私密）</string>
+
     <string name="privacy_full_content">完整内容预览</string>
+
     <string name="toggle_network_access_title">网络访问 &amp; 版本检查</string>
+
     <string name="toggle_network_access_desc">允许以只读、免身份验证的方式访问 GitHub，查询版本更新和统计。关闭后强制进入 100%% 严格离线模式。</string>
+
     <string name="display_rules_title">显示 &amp; 交互规则</string>
+
     <string name="display_rules_desc">自定义自动展开、快捷操作按钮和通知栏镜像</string>
+
     <string name="toggle_auto_expand_title">新通知自动展开</string>
+
     <string name="toggle_auto_expand_desc">有新提醒时自动弹出岛的卡片，或保持收在药丸里。应用默认只对响铃（非静音）通知生效；可在应用列表中按应用修改，也可在首页标签页按事件修改。</string>
+
     <string name="toggle_quick_actions_title">通知快捷操作</string>
+
     <string name="toggle_quick_actions_desc">在展开的卡片中显示回复、标记已读、清除等操作按钮</string>
+
     <string name="toggle_mirror_only_title">仅镜像（不显示在系统通知栏）</string>
+
     <string name="toggle_mirror_only_desc">通知只在智能岛中显示，不在系统通知栏显示</string>
+
     <string name="toggle_auto_hide_idle_title">闲置时自动隐藏药丸</string>
+
     <string name="toggle_auto_hide_idle_desc">没有进行中的提醒、音乐或动态事件时，完全隐藏药丸</string>
+
     <string name="toggle_auto_hide_pill_title">无操作后自动隐藏药丸</string>
+
     <string name="toggle_auto_hide_pill_desc">到设定时间后自动隐藏药丸和圆点，即使有通知也一样。点按该区域可再次显示。</string>
+
     <string name="auto_hide_timeout_label">无操作后自动隐藏</string>
+
     <string name="toggle_show_in_landscape_title">横屏模式下显示</string>
+
     <string name="toggle_show_in_landscape_desc">设备旋转到横屏时仍显示智能岛</string>
+
     <string name="toggle_bluetooth_battery_title">蓝牙电量 &amp; 耳机动画</string>
+
     <string name="toggle_bluetooth_battery_desc">在岛上显示已连接设备的电量百分比，并与耳机图标平滑交替</string>
+
     <string name="toggle_battery_mode_title">电池充电事件( C)</string>
+
     <string name="toggle_battery_mode_desc">在岛上显示充电状态、电池百分比、低电池警报和蓄电池模式</string>
+
     <string name="live_nav_services_title">现场活动和导航</string>
+
     <string name="live_nav_services_desc">实时交付进度、骑车跟踪和地图方向箭头</string>
+
     <string name="toggle_live_activities_title">现场发送和跟踪</string>
+
     <string name="toggle_live_activities_desc">实时直播徽章有Uber,Swiggy,Zomato,Brinkit,Rapido,Ola等.</string>
+
     <string name="toggle_navigation_title">转向图导航</string>
+
     <string name="toggle_navigation_desc">Google 地图 &amp; Waze 的实时方向箭头和距离</string>
+
     <string name="notification_cooldown_title">通知冷却 &amp; 防刷屏</string>
+
     <string name="notification_cooldown_desc">暂时冷却频繁推送多条提醒的应用，静默一段时间后再显示最新通知</string>
+
     <string name="toggle_enable_cooldown_title">启用防刷屏冷却</string>
+
     <string name="toggle_enable_cooldown_desc">暂缓同一应用的连续提醒，冷却结束后再推送最新一条</string>
+
     <string name="cooldown_duration_title">冷却时长：%1$d 分钟</string>
+
     <string name="cooldown_duration_slider">安静时段时长</string>
+
     <string name="cooldown_threshold_title">防刷屏触发：30 秒内 %1$d 次提醒</string>
+
     <string name="cooldown_threshold_slider">触发提醒次数</string>
+
     <string name="cooldown_excluded_apps_title">排除的应用（永不冷却）</string>
+
     <string name="cooldown_excluded_apps_desc">所选应用始终立即提醒，不受频率限制</string>
+
     <string name="cooldown_excluded_count">已排除 %1$d 个应用（始终提醒）</string>
+
     <string name="btn_exclude_all">全部排除</string>
+
     <string name="btn_clear_exclusions">全部清除</string>
+
     <string name="chip_excluded">始终提醒</string>
+
     <string name="chip_cooldown_active">冷却中</string>
+
     <string name="app_alerts_manager_title">应用提醒 &amp; 声音管理</string>
+
     <string name="app_alerts_manager_desc">按应用分别管理通知显示与声音播放</string>
+
     <string name="search_installed_apps">搜索已安装的应用…</string>
+
     <string name="btn_select_all">全选</string>
+
     <string name="btn_deselect_all">取消全选</string>
+
     <string name="apps_enabled_count">已启用 %1$d / %2$d</string>
+
     <string name="no_installed_apps_found">未找到已安装的应用</string>
+
     <string name="no_apps_matching_query">没有匹配“%1$s”的应用</string>
+
     <string name="btn_manage_apps">选择要管理的应用</string>
+
     <string name="all_apps_enabled_note">所有已安装的应用当前都在智能岛中启用并带声音提示。</string>
+
     <string name="customized_apps_title">自定义应用（%1$d）</string>
+
     <string name="app_options_title">%1$s 设置</string>
+
     <string name="option_island_notifications">智能岛通知</string>
+
     <string name="option_island_notifications_desc">在岛屿药丸和展开视图中显示该应用的通知</string>
+
     <string name="option_island_sound">岛屿通知声音</string>
+
     <string name="option_island_sound_desc">该应用在智能岛提醒时播放音效</string>
+
     <string name="option_cooldown_bypass">跳过防刷屏冷却</string>
+
     <string name="option_cooldown_bypass_desc">始终立即提醒，即使消息接连不断</string>
+
     <string name="tag_excluded_from_island">不在岛上显示</string>
+
     <string name="tag_sound_muted">已静音</string>
+
     <string name="tag_cooldown_bypassed">已跳过冷却</string>
+
     <string name="filter_tab_all">全部（%1$d）</string>
+
     <string name="filter_tab_customized">自定义（%1$d）</string>
+
     <string name="filter_tab_excluded">已排除（%1$d）</string>
+
     <string name="filter_tab_muted">静音（%1$d）</string>
+
     <string name="btn_reset_default">恢复默认</string>
+
     <string name="history_title">通知历史记录</string>
+
     <string name="history_desc">查看和搜索已保存的通知：按日期/时间分组 &amp; 自动清理计时</string>
+
     <string name="toggle_enable_history_title">启用通知历史记录</string>
+
     <string name="toggle_enable_history_desc">把收到的通知安全存入本机 SQLite 数据库，便于搜索和回顾</string>
+
     <string name="retention_title">自动清理保留时长</string>
+
     <string name="search_history_placeholder">按标题、内容或应用名称搜索历史通知…</string>
+
     <string name="btn_clear_history">清除全部历史</string>
+
     <string name="btn_delete_app_history">按应用删除</string>
+
     <string name="empty_history_title">暂无通知记录</string>
+
     <string name="empty_history_desc">开启历史记录后，过去的通知将在此归档保存</string>
+
     <string name="confirm_clear_history_title">清除通知历史？</string>
+
     <string name="confirm_clear_history_msg">这将从设备数据库中永久删除所有已保存的通知记录。</string>
+
     <string name="confirm_delete_app_history_title">删除 %1$s 的历史记录？</string>
+
     <string name="confirm_delete_app_history_msg">这将永久删除全部 %1$d 条来自 %2$s 的通知记录。</string>
+
     <string name="retention_24h">24 小时（1 天）</string>
+
     <string name="retention_72h">3 天（推荐）</string>
+
     <string name="retention_7d">7 天（1 周）</string>
+
     <string name="retention_30d">30 天（1 个月）</string>
+
     <string name="retention_forever">永久保留</string>
+
     <string name="filter_all_apps">所有应用</string>
+
     <string name="filter_all_apps_desc">一起查看所有应用的通知</string>
+
     <string name="filter_by_app">按应用筛选</string>
+
     <string name="shortcuts_title">打开应用快捷方式</string>
+
     <string name="shortcuts_desc">长按收起的岛屿可打开快捷启动应用网格（最多 8 个应用）。如果药丸中间与摄像头挖孔重叠（刘海模式下总是如此），请长按字形；否则长按药丸任意位置，长按摄像头挖孔则隐藏或显示药丸。横屏时长按收起的药丸。</string>
+
     <string name="toggle_enable_shortcuts_title">启用应用快捷方式启动器</string>
+
     <string name="toggle_enable_shortcuts_desc">长按收起的岛，快速打开已固定的应用或最近应用</string>
+
     <string name="toggle_recent_apps_title">开启最近使用的应用</string>
+
     <string name="toggle_recent_apps_desc_granted">在快速启动窗口中添加「最近」页。左右滑动可在固定应用和最近使用的应用之间切换。关闭后没有「最近」页，也不能左右滑动。</string>
+
     <string name="toggle_recent_apps_desc_needed">最近应用需要「使用情况访问权限」</string>
+
     <string name="pinned_apps_title">已固定的应用</string>
+
     <string name="support_title">支持 &amp; 社区</string>
+
     <string name="star_on_github">在 GitHub 上加星</string>
+
     <string name="star_on_github_desc">支持开源开发</string>
+
     <string name="join_telegram">加入 Telegram 社区</string>
+
     <string name="join_telegram_desc">与开发者 &amp; 测试版用户交流</string>
+
     <string name="request_feature">功能建议</string>
+
     <string name="request_feature_desc">提出新的岛屿小组件或动画想法</string>
+
     <string name="report_bug">反馈问题</string>
+
     <string name="report_bug_desc">在 GitHub 上提交包含设备信息的问题</string>
+
     <string name="license_title">许可证（GNU GPL v3）</string>
+
     <string name="license_desc">自由 &amp; 开源软件</string>
+
     <string name="about_title">关于智能岛</string>
+
     <string name="github_update_center_title">GitHub 更新中心</string>
+
     <string name="current_version_label">当前版本 : v%1$s</string>
+
     <string name="btn_check_updates">检查</string>
+
     <string name="btn_checking_updates">正在检查..</string>
+
     <string name="update_available_title">有可用更新：%1$s</string>
+
     <string name="update_up_to_date_title">智能岛已更新</string>
+
     <string name="offline_mode_title">离线模式活动</string>
+
     <string name="offline_mode_desc">网络检查在设置中被禁用 。 启用网络访问以检查更新 .</string>
+
     <string name="repo_insights_title">仓库概览</string>
+
     <string name="contributors_title">主要贡献者</string>
+
     <string name="recent_commits_title">最近提交</string>
+
     <string name="welcome_title">欢迎使用智能岛工作室</string>
+
     <string name="welcome_desc">为 Android 打造的私密、可自定义悬浮层体验。无广告、零追踪，完全开源。</string>
+
     <string name="btn_get_started">开始使用</string>
+
     <string name="expanded_battery_saver">电池保护器 ON</string>
+
     <string name="expanded_battery_low">低电池</string>
+
     <string name="expanded_battery_charging">充电</string>
+
     <string name="expanded_power_saver_active">电源保护程序已激活</string>
+
     <string name="expanded_connect_charger">连接充电器</string>
+
     <string name="expanded_until_full">距离充满还有 %1$s</string>
+
     <string name="expanded_hotspot_title">移动热点</string>
+
     <string name="expanded_hotspot_active">活动绳索</string>
+
     <string name="expanded_hotspot_device">1 连接设备</string>
+
     <string name="expanded_hotspot_devices">%1$d 台已连接设备</string>
+
     <string name="expanded_hotspot_turn_off">关闭热点</string>
+
     <string name="expanded_flashlight_title">手电筒</string>
+
     <string name="expanded_torch_on">点火</string>
+
     <string name="expanded_torch_off">火炬关闭</string>
+
     <string name="expanded_tap_turn_off">要关闭的磁带</string>
+
     <string name="expanded_recording_title">屏幕记录</string>
+
     <string name="expanded_recording_active">记录活动</string>
+
     <string name="expanded_tap_stop">击打停止</string>
+
     <string name="expanded_stopwatch_title">停止监视</string>
+
     <string name="expanded_timer_title">计时器</string>
+
     <string name="expanded_bluetooth_connected">已连接</string>
+
     <string name="expanded_bluetooth_device">蓝牙设备</string>
+
     <string name="expanded_action_reply">答复</string>
+
     <string name="expanded_action_mark_read">标记为已读</string>
+
     <string name="expanded_action_dismiss">开除</string>
+
     <string name="quick_launch_open_settings">打开智能岛设置</string>
+
     <string name="quick_launch_apps_unavailable">所选应用不可用。请在智能岛中更新应用快捷方式。</string>
+
     <string name="privacy_policy_title">隐私政策</string>
+
     <string name="privacy_policy_desc">100% 本地处理 &amp; 零追踪</string>
+
     <string name="terms_of_use_title">使用条款</string>
+
     <string name="version_title">版本</string>
+
     <string name="developer_contact_title">开发者 &amp; 联系方式</string>
+
     <string name="detail_title_backup_restore">备份 &amp; 恢复</string>
+
     <string name="card_backup_restore_title">备份 &amp; 恢复设置</string>
+
     <string name="card_backup_restore_desc">导出并导入您的布局调整、 自定义颜色主题和规则到 JSON</string>
+
     <string name="card_backup_restore_status">准备</string>
+
     <string name="backup_overview_title">设置备份 &amp; 恢复</string>
+
     <string name="backup_overview_desc">把自定义的刘海位置、尺寸、配色主题、应用快捷方式和通知规则保存到备份文件，或恢复之前保存的配置。</string>
+
     <string name="backup_status_summary">配置摘要</string>
+
     <string name="backup_status_details">宽度：%1$ddp • 不透明度：%2$d%% • 阴影高度：%3$ddp • %4$d 个快捷方式</string>
+
     <string name="backup_export_card_title">导出设置备份</string>
+
     <string name="backup_export_card_desc">通过 Android 存储访问框架，把当前的岛尺寸、自定义主题和规则保存为可移植的 .json 文件。</string>
+
     <string name="btn_export_backup">导出备份（JSON）</string>
+
     <string name="backup_restore_card_title">从备份恢复</string>
+
     <string name="backup_restore_card_desc">选择之前导出的智能岛 JSON 备份文件，恢复全部调整和配置。</string>
+
     <string name="btn_restore_backup">选择备份文件</string>
+
     <string name="backup_reset_card_title">重置为出厂默认值</string>
+
     <string name="backup_reset_card_desc">把岛的所有尺寸、位置、偏移、配色主题和规则恢复为出厂默认值。</string>
+
     <string name="btn_reset_all_settings">重置所有设置</string>
+
     <string name="dialog_restore_confirm_title">恢复设置？</string>
+
     <string name="dialog_restore_confirm_desc">这将用此备份文件的配置（检测到 %1$s 项设置）替换当前的岛屿布局、颜色和设置。
 
 导出时间：%2$s
 应用版本：%3$s
 
 是否继续？</string>
+
     <string name="dialog_reset_confirm_title">重置所有设置？</string>
+
     <string name="dialog_reset_confirm_desc">确定要将所有岛屿设置与调整恢复为出厂默认值吗？此操作无法撤销。</string>
+
     <string name="toast_backup_exported_success">设置备份已保存</string>
+
     <string name="toast_backup_export_failed">保存备份失败：%1$s</string>
+
     <string name="toast_backup_restored_success">设置已恢复</string>
+
     <string name="toast_backup_restore_failed">恢复备份失败：%1$s</string>
+
     <string name="toast_backup_invalid_file">所选文件不是有效的智能岛备份。</string>
+
     <string name="toast_reset_all_success">所有设置已恢复默认值</string>
+
     <string name="btn_backup_restore_shortcut">备份恢复( R)</string>
+
     <string name="category_developer_options">开发者和诊断</string>
+
     <string name="card_developer_options_title">开发者选项 &amp; 日志</string>
+
     <string name="card_developer_options_desc">记录应用内诊断日志、查看系统快照并导出到存储</string>
+
     <string name="detail_title_developer_options">开发者选项</string>
+
     <string name="dev_options_master_title">开发者模式</string>
+
     <string name="dev_options_master_desc">启用高级诊断记录和系统遥测工具</string>
+
     <string name="dev_record_logs_title">记录应用日志</string>
+
     <string name="dev_record_logs_desc">记录通知、悬浮层生命周期和异常，便于排查问题</string>
+
     <string name="status_recording_active">正在记录</string>
+
     <string name="status_recording_idle">未记录</string>
+
     <string name="dev_log_entries_count">%1$d 条</string>
+
     <string name="dev_export_section_title">日志管理 &amp; 导出</string>
+
     <string name="btn_export_logs_storage">导出日志到存储（.txt）</string>
+
     <string name="btn_share_logs">分享日志</string>
+
     <string name="btn_copy_logs">复制日志</string>
+
     <string name="btn_clear_logs">清除已记录日志</string>
+
     <string name="share_logs_title">分享智能岛诊断报告</string>
+
     <string name="toast_logs_exported_success">诊断日志已导出到存储</string>
+
     <string name="toast_logs_export_failed">导出日志失败：%1$s</string>
+
     <string name="toast_logs_copied">诊断日志已复制到剪贴板</string>
+
     <string name="toast_logs_cleared">已清空记录的日志缓存。</string>
+
     <string name="toast_dev_mode_already_active">开发者模式已经启用 .</string>
+
     <string name="toast_dev_mode_steps_remaining">只需再点击 %1$d 次即可开启开发者模式。</string>
+
     <string name="toast_dev_mode_enabled">开发者模式解锁! 开发者选项现已可用 .</string>
+
     <string name="dialog_clear_logs_title">清除日志缓冲区？</string>
+
     <string name="dialog_clear_logs_desc">这将永久丢弃内存中记录的所有日志和缓存的追踪记录。</string>
+
     <string name="dev_system_snapshot_title">实时诊断快照</string>
+
     <string name="dev_system_snapshot_desc">当前硬件、权限和岛屿参数</string>
+
     <string name="dev_mode_unlocked_banner_title">开发者模式活动</string>
+
     <string name="dev_mode_unlocked_banner_desc">诊断记录和系统遥测可以在开发者选项中找到.</string>
+
     <string name="notch_mode_card_title">iPhone 刘海模式</string>
+
     <string name="notch_mode_card_desc">把智能岛变成地道的 iPhone 风格刘海，紧贴屏幕顶边，底角圆润，两侧没有伴生圆点。</string>
+
     <string name="notch_mode_toggle_title">启用 iPhone Notch 模式</string>
+
     <string name="notch_mode_toggle_desc">将岛屿停靠到顶端,并移除右侧第二圈</string>
+
     <string name="btn_apply_notch_preset">应用推荐的 iPhone Notch 大小</string>
+
     <string name="toast_notch_mode_enabled">已启用 iPhone 刘海模式</string>
+
     <string name="toast_notch_mode_disabled">已恢复浮动灵动岛</string>
+
     <string name="toast_notch_preset_applied">已应用推荐的 iPhone 刘海尺寸（%1$ddp × %2$ddp）</string>
+
     <string name="preset_iphone_notch">iPhone 标记</string>
+
     <string name="preset_iphone_notch_desc">175x35dp,顶端对接</string>
+
     <string name="y_offset_locked_notch_mode">刘海模式下固定在顶部边缘（0 dp）</string>
+
     <string name="circle_position_card_title">伴随圆位置</string>
+
     <string name="circle_position_card_desc">选择副多任务圆显示在主药丸的左侧还是右侧。</string>
+
     <string name="circle_position_right">右侧</string>
+
     <string name="circle_position_right_desc">标准动态岛屿布局</string>
+
     <string name="circle_position_left">左侧</string>
+
     <string name="circle_position_left_desc">建议用右配角相机打孔</string>
+
     <string name="toast_circle_position_updated">放置在 %1$s 上的伴星圆</string>
+
     <string name="tab_demo">演示</string>
+
     <string name="island_font_title">岛屿字体</string>
+
     <string name="island_font_desc">岛内文字的字体。</string>
+
     <string name="island_font_yours">我的字体</string>
+
     <string name="island_font_add">添加字体（.ttf 或 .otf）</string>
+
     <string name="island_font_add_hint">字体已复制到应用内，移动原文件后仍可使用。字体不包含在设置备份中。</string>
+
     <string name="island_font_remove">移除字体</string>
+
     <string name="font_mix_title">混合字体</string>
+
     <string name="font_mix_desc">最多同时使用三种字体，例如某款系统字体的细体、常规体和中等体。</string>
+
     <string name="font_mix_light">细体</string>
+
     <string name="font_mix_light_note">次要文字和小号细节文字</string>
+
     <string name="font_mix_regular">常规体</string>
+
     <string name="font_mix_regular_note">卡片的主要文字行</string>
+
     <string name="font_mix_medium">中等体</string>
+
     <string name="font_mix_medium_note">标题、名称和数字</string>
+
     <string name="font_mix_same">岛屿字体</string>
+
     <string name="font_mix_same_note">与上方选择的字体相同</string>
+
     <string name="font_mix_done">完成</string>
+
     <string name="font_mix_hint">每段文字按字重选用字体。仍为「岛屿字体」的位置不做改动。可在上方「添加字体」中加入自己的字体。</string>
+
     <string name="island_font_added">字体已添加</string>
+
     <string name="island_font_too_large">该文件超出了字体大小上限（最大 20 MB）。</string>
+
     <string name="island_font_not_a_font">该文件不是 .ttf 或 .otf 字体。</string>
+
     <string name="island_font_import_failed">无法添加该字体。</string>
+
     <string name="shizuku_btn_sensitive">显示隐藏的通知文本</string>
+
     <string name="shizuku_sensitive_done">已完成。正在重启应用，以便读取隐藏的通知文本</string>
+
     <string name="sensitive_status_allowed">隐藏通知文本：允许</string>
+
     <string name="sensitive_status_not_allowed">隐藏通知文本：不允许（岛上可能会显示“已隐藏敏感通知内容”）</string>
+
     <string name="shizuku_check_button">检查 Shizuku 可用方式</string>
+
     <string name="shizuku_check_running">正在检查…</string>
+
     <string name="shizuku_check_desc">逐一尝试实用工具页可用的 Shizuku 快捷方式（Wi-Fi、移动数据、录屏、缓存、热点），并记住这台手机上哪些可用。其余方式会退回系统设置页面。</string>
+
     <string name="shizuku_check_done">Shizuku 检查完成</string>
+
     <string name="shizuku_check_dialog_title">要试一下 Shizuku 方式检查吗？</string>
+
     <string name="shizuku_check_dialog_body">用于检测这台手机上哪些 Shizuku 快捷方式可用。Wi-Fi 和移动数据不会被切换。热点测试会开启热点几秒后再关闭。你也可以跳过这项测试，热点将始终打开系统设置页面。</string>
+
     <string name="shizuku_check_dialog_all">全部检查</string>
+
     <string name="shizuku_check_dialog_skip_hotspot">跳过热点测试</string>
+
     <string name="shizuku_check_line_works">%1$s：可用</string>
+
     <string name="shizuku_check_line_missing">%1$s：此手机不支持</string>
+
     <string name="shizuku_check_line_not_tested">%1$s：未测试</string>
+
     <string name="shizuku_method_shell">Shell 访问</string>
+
     <string name="shizuku_method_wifi_data">Wi-Fi 与移动数据</string>
+
     <string name="shizuku_method_screen_recorder">录屏</string>
+
     <string name="shizuku_method_trim_cache">缓存清理</string>
+
     <string name="shizuku_method_hotspot">热点</string>
+
     <string name="utility_timer_minutes_short">%1$dm</string>
+
     <string name="camera_cutout_title">摄像头挖孔</string>
+
     <string name="camera_cutout_summary">未检测到摄像头挖孔时，可手动设置</string>
+
     <string name="camera_cutout_manual_title">手动设置摄像头挖孔</string>
+
     <string name="camera_cutout_manual_desc">使用自定义区域代替自动检测到的区域。点按展开的岛时，会在这里收起（竖屏）。该区域不会宽于药丸的中间带。</string>
+
     <string name="camera_cutout_x">挖孔中心（X 距屏幕中心）</string>
+
     <string name="camera_cutout_y">挖孔顶部（Y 距屏幕顶部）</string>
+
     <string name="camera_cutout_width">挖孔宽度</string>
+
     <string name="camera_cutout_height">挖孔高度</string>
+
     <string name="expanded_style_card_title">展开卡片样式</string>
+
     <string name="toggle_expanded_blur_title">背景模糊</string>
+
     <string name="toggle_expanded_blur_desc">卡片模糊会虚化展开卡片内的封面图和背景。需要 Android 12+</string>
+
     <string name="slider_expanded_blur_radius">模糊强度</string>
+
     <string name="blur_mode_off">关闭</string>
+
     <string name="blur_mode_card">卡片模糊</string>
+
     <string name="media_output_this_phone">本机</string>
+
     <string name="media_output_cast">投屏</string>
+
     <string name="media_output_wired">有线</string>
+
     <string name="media_output_wired_headphones">有线耳机</string>
+
     <string name="media_look_title">媒体卡片</string>
+
     <string name="media_look_desc">仅用于音乐卡片的模糊和不透明度。未修改前沿用上面的数值</string>
+
     <string name="slider_media_opacity">媒体不透明度</string>
+
     <string name="toggle_media_blur_title">媒体封面模糊</string>
+
     <string name="slider_media_blur_radius">媒体模糊强度</string>
+
     <string name="toggle_expanded_gradient_title">卡片渐变</string>
+
     <string name="toggle_expanded_gradient_desc">展开的岛卡片由药丸颜色渐变到第二种颜色</string>
+
     <string name="color_expanded_gradient">渐变颜色</string>
+
     <string name="slider_expanded_gradient_strength">渐变强度</string>
+
     <string name="expanded_theme_title">展开岛屿主题</string>
+
     <string name="expanded_theme_desc">卡片用深色还是浅色。跟随系统则依手机的深色/浅色设置。</string>
+
     <string name="expanded_theme_dark">深色</string>
+
     <string name="expanded_theme_light">浅色</string>
+
     <string name="expanded_theme_system">跟随系统</string>
+
     <string name="swipe_gesture_left_title">向左滑动（展开时）</string>
+
     <string name="swipe_gesture_left_desc">在展开的卡片上向左拖动</string>
+
     <string name="swipe_gesture_right_title">向右滑动（展开时）</string>
+
     <string name="swipe_gesture_right_desc">在展开的卡片上向右拖动</string>
+
     <string name="swipe_action_next_event_title">下一个事件</string>
+
     <string name="swipe_action_next_event_desc">切换到下一个已存事件：实时活动卡片、排队通知，以及仍在通知栏的响铃通知（静音通知会跳过）</string>
+
     <string name="swipe_action_prev_event_title">上一个事件</string>
+
     <string name="swipe_action_prev_event_desc">切换到上一个已存事件：实时活动卡片、排队通知，以及仍在通知栏的响铃通知（静音通知会跳过）</string>
+
     <string name="swipe_action_next_sibling_title">下一个同应用卡片</string>
+
     <string name="swipe_action_next_sibling_desc">切换到同一应用的下一个卡片（循环）。应用只有一张卡片时无效</string>
+
     <string name="swipe_action_prev_sibling_title">上一个同应用卡片</string>
+
     <string name="swipe_action_prev_sibling_desc">切换到同一应用的上一个卡片（循环）。应用只有一张卡片时无效</string>
+
     <string name="long_press_card_title">长按</string>
+
     <string name="long_press_card_desc">长按收起状态的药丸。旋转手机会覆盖该设置：横屏隐藏药丸，竖屏重新显示</string>
+
     <string name="long_press_gesture_title">长按药丸</string>
+
     <string name="long_press_gesture_desc">按住收起状态的药丸</string>
+
     <string name="swipe_action_toggle_pill_title">隐藏 / 显示收起的药丸</string>
+
     <string name="swipe_action_toggle_pill_desc">隐藏收起的药丸，直到有来电（此时显示闲置药丸）。长按闲置药丸可再次显示</string>
+
     <string name="toggle_transfer_speed_title">按网速检测传输</string>
+
     <string name="toggle_transfer_speed_desc">应用没有显示下载或上传通知时的兜底方案（例如其通知被屏蔽）。屏幕亮着时，按整体网速显示一张估算卡片。它无法判断是哪个应用在传输。</string>
+
     <string name="toggle_hide_all_lock_screen_title">锁屏时隐藏所有事件</string>
+
     <string name="toggle_hide_all_lock_screen_desc">锁屏时药丸里不显示任何事件（来电除外）；闲置挖孔仍然显示</string>
+
     <string name="lock_screen_preset_title">锁屏预设</string>
+
     <string name="lock_screen_preset_show_all">全部显示</string>
+
     <string name="lock_screen_preset_messages">仅消息</string>
+
     <string name="lock_screen_preset_calls">仅来电</string>
+
     <string name="lock_screen_preset_nothing">全都不显示</string>
+
     <string name="lock_screen_preset_desc">一键设置下方各开关。来电始终显示，但选择「全都不显示」时除外，那样会完全隐藏锁屏上的岛。若自行混选，则此处不选中任何项。</string>
+
     <string name="option_hide_on_lock_screen">在锁屏上隐藏</string>
+
     <string name="option_hide_on_lock_screen_desc">锁屏时该应用的卡片不会出现在药丸中，其通知也不会被关闭</string>
+
     <string name="lock_screen_per_event_title">锁屏时按事件分别隐藏</string>
+
     <string name="lock_screen_per_event_desc">已开启的事件在锁屏时不进入药丸，解锁后恢复显示</string>
+
     <string name="toggle_notifications_enabled_title">显示应用通知</string>
+
     <string name="toggle_notifications_enabled_desc">关闭时：完全不显示通知卡片；通知留在系统通知栏，岛不会处理它们</string>
+
     <string name="notifications_master_title">通知</string>
+
     <string name="notifications_master_off_note">应用通知已关闭，开启前下方的通知设置不会生效。</string>
+
     <string name="toggle_auto_expand_lock_screen_title">锁屏时自动展开</string>
+
     <string name="toggle_auto_expand_lock_screen_desc">关闭时：锁屏后只有来电会自动打开岛，其他事件留在药丸里</string>
+
     <string name="cooldown_system_events_title">系统事件</string>
+
     <string name="cooldown_system_events_desc">选择短时间内反复出现时可被冷却压下的系统事件（比如反复插拔充电器、Wi-Fi 反复重连）。卡片仍会显示，只是不弹出。使用与上面相同的触发次数和安静时段。</string>
+
     <string name="cooldown_system_events_count">%1$d 个系统事件处于冷却中</string>
+
     <string name="btn_select_all_events">全选</string>
+
     <string name="btn_clear_events">清除</string>
+
     <string name="chip_always_alert">始终提醒</string>
+
     <string name="shortcut_action_app_info">应用信息</string>
+
     <string name="shortcut_action_floating_window">悬浮窗</string>
+
     <string name="shortcut_action_split_screen">分屏</string>
+
     <string name="pinned_folder_label">文件夹</string>
+
     <string name="utilities_title">实用工具</string>
+
     <string name="utilities_empty_desc">快捷控制会显示在这里。</string>
+
     <string name="recent_apps_grant_access">打开使用情况访问权限设置</string>
+
     <string name="recent_apps_empty">暂无最近应用</string>
+
     <string name="pinned_folder_full_unpinned">8 个位置已满，已取消固定 %1$s</string>
+
     <string name="shortcut_floating_window_off">悬浮窗已在智能岛设置中关闭。</string>
+
     <string name="shortcut_split_unavailable">当前无法使用分屏。</string>
+
     <string name="pin_apps_add">添加</string>
+
     <string name="sibling_picker_title">%1$s · %2$d 张卡片</string>
+
     <string name="sibling_picker_close">关闭列表</string>
+
     <string name="card_about_title">关于</string>
+
     <string name="card_about_subtitle">版本、原始项目与许可证</string>
+
     <string name="detail_title_about">关于</string>
+
     <string name="about_version">%1$s版本</string>
+
     <string name="about_based_on_title">根据SmartIsland 7.0</string>
+
     <string name="about_based_on_body">本应用基于SmartIsland 7.0.0,由Animesh Gupta编写. 最初的项目是开源的;这个版本改变了它的动画,布局,设置和特征.</string>
+
     <string name="about_open_original">打开原始工程</string>
+
     <string name="about_no_browser">没有找到打开链接的应用程序 .</string>
+
     <string name="about_license_title">许可证</string>
+
     <string name="about_license_body">根据GNU通用公共许可证 v3.0. 原版权通知"版权2026 Animesh Gupta"按许可要求保留.</string>
+
     <string name="about_fonts_title">字体</string>
+
     <string name="about_fonts_body">Lora、Inter Display 和 Poppins 随应用附带，遵循 SIL Open Font License 1.1。你自行添加的字体只保存在本机，适用各自的许可协议。</string>
+
     <string name="card_timing_title">时长</string>
+
     <string name="card_timing_subtitle">卡片停留时长与岛的闲置时机</string>
+
     <string name="detail_title_timing">时长</string>
+
     <string name="timing_intro">微调各类内容在岛上的停留时长。改动立即生效，默认值与原先的固定值一致。</string>
+
     <string name="timing_idle_label">闲置超时</string>
+
     <string name="timing_never">从不</string>
+
     <string name="timing_idle_hint">卡片在岛恢复为闲置挖孔前的停留时长：普通通知，以及自行出现的实时活动（音乐、导航、计时器等）。在闲置挖孔上点按打开的实时活动会一直停留到你关闭。来电不会超时。滑到最右为「从不」：卡片一直停留到被清除。</string>
+
     <string name="timing_battery_label">电池警告时长</string>
+
     <string name="timing_battery_hint">电量低、省电模式和充满电的卡片停留多久。</string>
+
     <string name="timing_popup_label">弹出时长</string>
+
     <string name="timing_popup_hint">新的短事件占用主挖孔多久后，原有卡片才恢复。它绝不会从实时活动手中抢走挖孔。</string>
+
     <string name="timing_merge_label">副挖孔合并延迟</string>
+
     <string name="timing_merge_hint">小圆形挖孔在无人操作时等待多久，才合并到主挖孔。</string>
+
     <string name="timing_transfer_label">卡住的下载过期时间</string>
+
     <string name="timing_transfer_hint">下载或上传卡片若应用超过此时长未更新，就会从岛上移除。用于修复应用取消通知却没告知岛时残留的卡片。设为 0 则保留到应用自行移除。</string>
+
     <string name="timing_reset">恢复默认时长</string>
+
     <string name="anim_speed_title_portrait">动画速度（竖屏）</string>
+
     <string name="anim_speed_title_landscape">动画速度（横屏）</string>
+
     <string name="anim_speed_desc">岛展开、收起与移动的快慢。「标准」即原始手感。</string>
+
     <string name="anim_speed_relaxed">舒缓</string>
+
     <string name="anim_speed_normal">标准</string>
+
     <string name="anim_speed_snappy">轻快</string>
+
     <string name="merge_style_title_portrait">挖孔合并方式（竖屏）</string>
+
     <string name="merge_style_title_landscape">挖孔合并方式（横屏）</string>
+
     <string name="merge_style_desc">小圆挖孔与主挖孔的合并方式。「滑动」是原本的效果；「气泡」会把两个挖孔推到一起，再融合成一个液态形状。</string>
+
     <string name="landscape_edge_inset_title">距屏幕边缘的距离</string>
+
     <string name="landscape_edge_inset_label">边缘间距</string>
+
     <string name="landscape_edge_inset_desc">横屏时圆圈和横条在左侧或右侧（以及手机未上报挖孔时的摄像头位置）距屏幕侧边的距离。调大数值会向中间靠拢。选择「居中」时无效。</string>
+
     <string name="category_interaction">交互</string>
+
     <string name="merge_style_slide">滑动</string>
+
     <string name="merge_style_bubble">气泡</string>
+
     <string name="floating_window_title">悬浮窗</string>
+
     <string name="floating_window_desc">展开卡片底部的白色药丸：下拉即可在悬浮窗中打开应用。关闭后会移除该药丸、下拉动画和「悬浮窗」滑动操作。</string>
+
     <string name="floating_window_mode_title">打开方式</string>
+
     <string name="floating_window_mode_system">系统</string>
+
     <string name="floating_window_mode_lmo">LMO 自由窗口</string>
+
     <string name="floating_window_mode_system_desc">Android 自带的自由窗口。需要此 ROM 支持自由窗口（开发者选项）。</string>
+
     <string name="floating_window_mode_lmo_desc">使用 LibreMobileOS 系 ROM 上的 LMO 自由窗口应用（com.libremobileos.freeform），在其窗口中打开应用的主界面。</string>
+
     <string name="haptics_title">振动反馈</string>
+
     <string name="haptics_desc">岛屿打开、关闭或执行滑动操作时轻微振动。按住药丸另有更强的振动。</string>
+
     <string name="haptics_off">关闭</string>
+
     <string name="haptics_light">轻</string>
+
     <string name="haptics_normal">正常</string>
+
     <string name="haptics_strong">强</string>
+
     <string name="gesture_sensitivity_title">手势灵敏度</string>
+
     <string name="gesture_sensitivity_desc">滑动多容易触发。高：滑动距离更短即可；低：需要更长更直的滑动，斜向拖动不会误触发。正常为原有手感。</string>
+
     <string name="gesture_sensitivity_low">低</string>
+
     <string name="gesture_sensitivity_normal">正常</string>
+
     <string name="gesture_sensitivity_high">高</string>
+
     <string name="toggle_show_during_dnd_title">勿扰模式下显示岛</string>
+
     <string name="toggle_show_during_dnd_desc">勿扰模式隐藏通知时，岛上仍显示卡片。提示音保持静音。</string>
+
     <string name="option_expanded_card">展开的卡片</string>
+
     <string name="option_expanded_card_desc">点按该应用的卡片即可打开大卡片。</string>
+
     <string name="tag_card_never_expands">卡片从不展开</string>
+
     <string name="option_auto_expand">自动展开</string>
+
     <string name="option_auto_expand_desc">只有该应用的响铃（非静默）通知才会自动展开卡片。</string>
+
     <string name="option_auto_expand_always_desc">该应用的每条新通知都会自动展开卡片，静默通知也一样。</string>
+
     <string name="tag_no_auto_expand">不自动展开</string>
+
     <string name="auto_expand_choice_default">仅响铃时</string>
+
     <string name="auto_expand_choice_always">始终</string>
+
     <string name="auto_expand_choice_never">从不</string>
+
     <string name="event_auto_expand_on">自动展开：开</string>
+
     <string name="event_auto_expand_off">自动展开：关</string>
+
     <string name="settings_search_hint">搜索设置</string>
+
     <string name="settings_search_clear">清除搜索</string>
+
     <string name="settings_search_empty">没有匹配 %1$s 的设置</string>
+
     <string name="utilities_empty_action">设置实用工具</string>
+
     <string name="utilities_open_settings">打开应用快捷方式设置</string>
+
     <string name="utility_mobile_data">移动数据</string>
+
     <string name="utility_wifi">Wi-Fi</string>
+
     <string name="utility_hotspot">热点</string>
+
     <string name="utility_flashlight">手电筒</string>
+
     <string name="utility_calculator">计算器</string>
+
     <string name="utility_clear_cache">清除缓存</string>
+
     <string name="utility_screen_recorder">录屏</string>
+
     <string name="utility_screenshot">截图</string>
+
     <string name="utility_timer">计时器</string>
+
     <string name="utility_stopwatch">秒表</string>
+
     <string name="utility_lock_screen">锁屏</string>
+
     <string name="utility_app_widget">应用小组件</string>
+
     <string name="utility_voice_recorder">录音机</string>
+
     <string name="utility_camera">相机</string>
+
     <string name="utility_bluetooth">蓝牙</string>
+
     <string name="utility_airplane_mode">飞行模式</string>
+
     <string name="utility_auto_rotate">自动旋转</string>
+
     <string name="utility_dark_mode">深色模式</string>
+
     <string name="utility_battery_saver">省电模式</string>
+
     <string name="utility_auto_brightness">自动亮度</string>
+
     <string name="utility_ringer">铃声模式</string>
+
     <string name="utility_ringer_needs_dnd">静音需要勿扰模式权限。请运行 Shizuku 设置，或在系统设置中允许。</string>
+
     <string name="utilities_editor_tab_one">第 1 页</string>
+
     <string name="utilities_editor_tab_two">第 2 页</string>
+
     <string name="utilities_editor_tab_hint">第一页全部填满后，第二页才会在岛上显示。</string>
+
     <string name="utility_settings_permission">允许智能岛为此修改系统设置</string>
+
     <string name="utility_app_missing">应用已不可用</string>
+
     <string name="utility_no_flash">此设备没有手电筒</string>
+
     <string name="utility_no_calculator">未找到计算器应用</string>
+
     <string name="utility_cache_cleared">已停止后台应用并清除缓存</string>
+
     <string name="utility_needs_android_9">需要 Android 9 或更高版本</string>
+
     <string name="utility_action_failed">无法执行该操作</string>
+
     <string name="utility_recorder_use_tile">点按录屏快捷开关</string>
+
     <string name="utility_widget_unavailable">小组件不可用</string>
+
     <string name="utility_pick_calculator">选择计算器</string>
+
     <string name="utility_pick_cancel">取消</string>
+
     <string name="utility_brightness">亮度</string>
+
     <string name="utility_volume">音量</string>
+
     <string name="utility_brightness_permission">允许智能岛修改系统设置以调整亮度</string>
+
     <string name="utilities_editor_title">实用工具页</string>
+
     <string name="utilities_editor_desc">在快速启动窗口中上滑即可打开。网格为 2 行 4 个图标：点按空位可添加工具或应用小组件，按住项目可拖到其他位置，或拖到另一项上互换。</string>
+
     <string name="utilities_editor_add_title">添加到实用工具</string>
+
     <string name="utilities_editor_add_widget">应用小组件…</string>
+
     <string name="utilities_editor_widget_pick">选择小组件</string>
+
     <string name="utilities_editor_widget_none">没有可用的小组件</string>
+
     <string name="utilities_editor_cancel">取消</string>
+
     <string name="utilities_editor_selected_hint">已选中。点按空位可移过去，再点一次取消选择。</string>
+
     <string name="utilities_editor_remove">移除</string>
+
     <string name="utilities_editor_rows">行数</string>
+
     <string name="utilities_editor_columns">列数</string>
+
     <string name="utilities_editor_calculator_app">计算器应用</string>
+
     <string name="utilities_editor_calculator_unset">尚未选择。首次点按时可选择一个。</string>
+
     <string name="utilities_editor_calculator_reset">重新询问</string>
+
     <string name="utilities_editor_calculator_floating">在悬浮窗中打开</string>
+
     <string name="utilities_editor_calculator_floating_off">请先在手势设置中开启悬浮窗。</string>
+
     <string name="idle_widgets_title">闲置小组件</string>
+
     <string name="idle_widgets_desc">岛上没有事件时，在收起的挖孔中显示一小块实时读数。多个小组件轮流显示。</string>
+
     <string name="idle_widgets_enable">显示闲置小组件</string>
+
     <string name="idle_widget_clock_title">整点翻动</string>
+
     <string name="idle_widget_clock_desc">不显示时钟（状态栏已有）。每到整点，挖孔上的小时和分钟都会翻动一次，无论显示的是什么，12 或 24 小时制跟随系统。</string>
+
     <string name="cal_cfg_title">日历：下一个日程</string>
+
     <string name="cal_cfg_no_permission">允许访问日历后才能显示下一个日程。全天、已取消和已拒绝的日程会被跳过。</string>
+
     <string name="cal_cfg_intro">日期小组件会在日期下方显示下一个日程（例如「站会 · 10:30，25 分钟后」）。日程只在本机读取。</string>
+
     <string name="cal_cfg_allowed">已允许访问日历。</string>
+
     <string name="cal_cfg_allow">允许访问日历</string>
+
     <string name="idle_battery_only_charging_title">电池：仅充电时显示</string>
+
     <string name="idle_battery_only_charging_desc">关闭：不充电时电池也会轮换显示，电池字形在左、百分比在右。开启：仅插电时显示。</string>
+
     <string name="battery_island_till">至 %1$s</string>
+
     <string name="idle_widget_liveclock_title">时钟</string>
+
     <string name="idle_widget_liveclock_desc">挖孔左侧是小时，右侧是分钟，12 或 24 小时制跟随系统；每到新的一分钟，分钟向上翻动。岛上用大号字体显示时间，下方是完整日期。</string>
+
     <string name="idle_widget_date_title">日期</string>
+
     <string name="idle_widget_date_desc">星期和日期。</string>
+
     <string name="idle_widget_weather_title">天气</string>
+
     <string name="idle_widget_weather_desc">您所在地区的温度和天气状况。刷新频率、地点来源和显示时机可在「设置 &gt; 闲置小组件 &gt; 天气」中调整。</string>
+
     <string name="idle_widget_battery_title">电池</string>
+
     <string name="idle_widget_battery_desc">电池电量，充电时显示绿色，电量低时显示红色。</string>
+
     <string name="idle_widget_alarm_title">下次闹钟</string>
+
     <string name="idle_widget_alarm_desc">显示下次闹钟响铃的时间。未设闹钟时跳过。</string>
+
     <string name="idle_widget_speed_title">网速</string>
+
     <string name="idle_widget_speed_desc">整台设备的实时下载或上传速度。</string>
+
     <string name="idle_widget_daymoments_title">日间时刻</string>
+
     <string name="idle_widget_daymoments_desc">当地时间 6:00（日出）、12:00（午后）、17:30（日落）和 23:00（午夜），挖孔左侧会翻出一个字形。日出和午后向上翻，日落和午夜向下翻。</string>
+
     <string name="idle_widget_notifications_title">通知数量</string>
+
     <string name="idle_widget_notifications_desc">所有通讯和邮件应用里的未读消息与邮件，以数字显示在挖孔左侧。点按可查看每个应用各有多少条。没有未读时跳过。</string>
+
     <string name="idle_widget_modes_title">勿扰模式 / 模式</string>
+
     <string name="idle_widget_modes_desc">当前模式（勿扰模式、就寝、驾驶……）以其图标显示在挖孔左侧。点按可查看模式名称。没有开启任何模式时跳过。需授予勿扰模式访问权限才能区分各模式（Android 15 或更高版本）。</string>
+
     <string name="idle_modes_access_desc">模式小组件按原样显示勿扰模式。要区分就寝、驾驶等模式并显示名称（Android 15 及以上），请在勿扰模式访问权限中允许智能岛。它只读取当前开启的模式，不做任何更改。</string>
+
     <string name="idle_modes_access_button">授予勿扰模式访问权限</string>
+
     <string name="idle_widgets_cycle_title">切换一次</string>
+
     <string name="idle_widgets_seconds">%1$d 秒</string>
+
     <string name="idle_widgets_island_close_title">小组件岛自动关闭</string>
+
     <string name="idle_widgets_island_never">永不</string>
+
     <string name="idle_widgets_island_close_desc">在收起的挖孔上点按小组件的图标或数值，即可展开。超过这段时间没有操作会自动关闭，点按别处也会立即关闭。它的暂停按钮会让药丸停在当前小组件上。</string>
+
     <string name="idle_widgets_battery_metric_title">充电岛显示内容</string>
+
     <string name="idle_widgets_battery_metric_watt">功率</string>
+
     <string name="idle_widgets_battery_metric_volt">电压</string>
+
     <string name="idle_widgets_battery_metric_desc">电池岛只在充电时展开。它会显示电量百分比、充满所需时间、电池温度和这个数值。功率取决于手机是否上报充电电流。</string>
+
     <string name="idle_widgets_glyph_scale_title">字形大小</string>
+
     <string name="idle_widgets_glyph_font_title">字形字体</string>
+
     <string name="idle_widgets_glyph_font_desc">收起状态的药丸上，闲置小组件文字的字体。字形为白色。</string>
+
     <string name="idle_widgets_glyph_font_same">与岛屿相同</string>
+
     <string name="idle_widgets_glyph_font_same_note">跟随岛屿字体</string>
+
     <string name="idle_widgets_unit_title">温度单位</string>
+
     <string name="idle_widgets_unit_auto">自动</string>
+
     <string name="idle_widgets_unit_c">°C</string>
+
     <string name="idle_widgets_unit_f">°F</string>
+
     <string name="idle_widgets_weather_needs_network">天气需要「网络检查」，当前已关闭。请在「通知和隐私」中开启。</string>
+
     <string name="idle_widgets_weather_no_location">没有位置权限时，天气会根据网络连接推断大致位置（开启 VPN 时不准）。</string>
+
     <string name="idle_widgets_weather_location_ok">天气使用您的大致位置（约 10 公里）。只有这个粗略的地点会发送给设置中选择的天气服务商（默认 Open-Meteo，除非您自行设置）。</string>
+
     <string name="idle_widgets_weather_manual_note">天气使用您在「设置 &gt; 闲置小组件 &gt; 天气」中选择的城市。不会读取位置。</string>
+
     <string name="idle_widgets_weather_last_known_note">天气只使用应用上次保存的地点。不会读取新位置，也不会联网查询地点。</string>
+
     <string name="idle_widgets_allow_location">允许大致位置</string>
+
     <string name="idle_widgets_landscape_note">横屏时闲置圆圈较小，因此只显示数值。若不易看清，可在横屏位置设置中调大圆圈。</string>
+
     <string name="card_idle_widgets_subtitle">按屏幕方向分别开关、选择小组件与计时器走动</string>
+
     <string name="idle_widgets_open_settings">打开闲置小组件设置</string>
+
     <string name="idle_off_after_tap_title">点按关闭后关闭</string>
+
     <string name="idle_off_after_tap_desc">若点按挖孔关闭岛屿，之后药丸进入闲置时不显示小组件。再次点按打开岛屿后才恢复。</string>
+
     <string name="idle_off_after_long_press_title">长按隐藏后关闭</string>
+
     <string name="idle_off_after_long_press_desc">长按隐藏药丸后，完全不会显示闲置小组件。再次显示药丸即可恢复。</string>
+
     <string name="idle_orientation_note_portrait">这些开关用于竖屏。横屏有自己的开关，在「横屏」标签页中。</string>
+
     <string name="idle_orientation_note_landscape">这些开关用于横屏。竖屏有自己的开关，在「竖屏」标签页中。</string>
+
     <string name="idle_select_title">小组件</string>
+
     <string name="idle_select_desc">可任选多个，按列表顺序轮流显示。</string>
+
     <string name="idle_select_button">选择小组件</string>
+
     <string name="idle_select_dialog_title">选择小组件</string>
+
     <string name="idle_select_all">全选</string>
+
     <string name="idle_select_reset">重置</string>
+
     <string name="idle_select_done">完成</string>
+
     <string name="idle_select_drag">调整 %1$s 的顺序</string>
+
     <string name="idle_select_pin">始终优先显示 %1$s</string>
+
     <string name="idle_select_unpin">取消优先显示 %1$s</string>
+
     <string name="idle_select_pinned">始终优先显示</string>
+
     <string name="idle_select_order_note">拖动把手可调整顺序。固定的小组件始终排在最前。</string>
+
     <string name="idle_sched_title">时段</string>
+
     <string name="idle_sched_intro">选择工作时间、夜间或充电时轮换哪些小组件。未勾选的小组件仅在该时段生效期间被排除。优先级：充电 &gt; 夜间 &gt; 工作时间。</string>
+
     <string name="idle_sched_charging_title">充电时</string>
+
     <string name="idle_sched_charging_desc">手机充电时使用单独的小组件列表。</string>
+
     <string name="idle_sched_night_title">夜间</string>
+
     <string name="idle_sched_night_desc">在这些时间之间使用单独的小组件列表。</string>
+
     <string name="idle_sched_work_title">工作时间</string>
+
     <string name="idle_sched_work_desc">在这些时间之间使用单独的小组件列表。</string>
+
     <string name="idle_sched_from">%1$s 起</string>
+
     <string name="idle_sched_to">至 %1$s</string>
+
     <string name="idle_sched_weekdays">仅周一至周五</string>
+
     <string name="idle_sched_rotate">参与轮换的小组件</string>
+
     <string name="idle_sched_none_note">未勾选任何小组件，此时段生效期间不会显示。</string>
+
     <string name="idle_select_last_note">至少保留一个小组件。要全部关闭请用主开关。</string>
+
     <string name="idle_timers_title">计时器</string>
+
     <string name="idle_tick_timer_title">字形跳动间隔</string>
+
     <string name="idle_tick_timer_desc">挖孔上的字形多久左右跳动一次；网速变快时，字形多久跳到箭头方向。</string>
+
     <string name="idle_switch_timer_title">小组件切换间隔</string>
+
     <string name="idle_switch_timer_desc">小组件停留多久后，字形分三步退场并换成下一个小组件。</string>
+
     <string name="idle_beat_only_change_title">仅在数值变化时跳动</string>
+
     <string name="idle_beat_only_change_desc">仅当小组件上的内容有变化（如温度、分钟或日期更新）时，字形才左右跳动。关闭：每次节拍都跳动。</string>
+
     <string name="idle_timers_shared_note">两个计时器由竖屏和横屏共用。</string>
+
     <string name="idle_seconds_decimal">%1$.1f 秒</string>
+
     <string name="shizuku_option_necessary_title">必要权限</string>
+
     <string name="shizuku_option_necessary_desc">岛屿运行所需的全部权限：受限设置、无障碍、通知使用权、隐藏通知文本、修改系统设置、通知、蓝牙、电池与后台运行。</string>
+
     <string name="shizuku_option_necessary_btn">授予必要权限</string>
+
     <string name="shizuku_option_all_title">所有权限</string>
+
     <string name="shizuku_option_all_desc">必要权限加上可选权限：勿扰模式（静音铃声）、使用情况访问权限（最近应用）和位置（天气、Wi-Fi 名称）。</string>
+
     <string name="shizuku_option_all_btn">全部授予</string>
+
     <string name="content_pill_same_title">与内容等宽</string>
+
     <string name="content_pill_same_desc">显示通知、事件或音乐时，收起状态的挖孔保持原尺寸。关闭后，它会伸展到下方设定的尺寸，卡片收起时再缩回。</string>
+
     <string name="slider_content_pill_width">有内容时收起的挖孔宽度</string>
+
     <string name="toggle_live_events_foreground_title">前台应用中的实时活动</string>
+
     <string name="toggle_live_events_foreground_desc">即使对应应用就在前台，仍在岛上显示音乐、导航、计时器、录音和下载</string>
+
     <string name="utilities_editor_full">工具位已满，请先移除一个。</string>
+
     <string name="idle_alarm_hide_far_title">闹钟较远时隐藏</string>
+
     <string name="idle_alarm_hide_far_desc">距离下次闹钟超过 12 小时时，不在药丸上显示。</string>
+
     <string name="idle_widget_wind_title">风速</string>
+
     <string name="idle_widget_wind_desc">您所在地区的当前风速，岛上同时显示风向。与天气使用同一份查询结果。</string>
+
     <string name="idle_units_title">单位</string>
+
     <string name="idle_units_wind_title">风速单位</string>
+
     <string name="idle_units_wind_kmh">公里/小时</string>
+
     <string name="idle_units_wind_ms">米/秒</string>
+
     <string name="idle_units_wind_mph">英里/小时</string>
+
     <string name="idle_units_wind_kn">节</string>
+
     <string name="weather_cfg_title">天气</string>
+
     <string name="weather_cfg_intro">天气数据来自哪里、多久更新一次、由哪个服务响应。适用于天气和风力小组件。</string>
+
     <string name="weather_cfg_source_title">位置来源</string>
+
     <string name="weather_cfg_source_auto">自动</string>
+
     <string name="weather_cfg_source_manual">手动城市</string>
+
     <string name="weather_cfg_source_last">上次已知</string>
+
     <string name="weather_cfg_source_auto_desc">使用设备的大致位置（约 10 km）。没有位置权限时会退回到网络连接所在地，开启 VPN 时不准确。</string>
+
     <string name="weather_cfg_source_last_desc">仅使用应用上次能读取位置时保存的地点。不会主动读取位置或查询网络所在地，更省电省流量。</string>
+
     <string name="weather_cfg_last_needs_permission">请允许一次大致位置，以便记录地点。</string>
+
     <string name="weather_cfg_last_none">尚未保存地点。请在允许位置访问的情况下打开此页面，或先切换到自动一次。</string>
+
     <string name="weather_cfg_city_none">还没有选择城市</string>
+
     <string name="weather_cfg_city_chosen">城市：%1$s</string>
+
     <string name="weather_cfg_city_search_hint">搜索城市</string>
+
     <string name="weather_cfg_city_search">搜索</string>
+
     <string name="weather_cfg_city_searching">正在搜索…</string>
+
     <string name="weather_cfg_city_no_results">未找到城市。请检查拼写，或确认已开启网络检查。</string>
+
     <string name="weather_cfg_city_privacy">无需位置权限。搜索文字会发送到 Open-Meteo 的地理编码服务，仅保留所选城市的大致位置。</string>
+
     <string name="weather_cfg_refresh_title">刷新间隔</string>
+
     <string name="weather_cfg_refresh_15m">15 分钟</string>
+
     <string name="weather_cfg_refresh_30m">30 分钟</string>
+
     <string name="weather_cfg_refresh_1h">1 小时</string>
+
     <string name="weather_cfg_refresh_3h">3 小时</string>
+
     <string name="weather_cfg_refresh_manual">手动</string>
+
     <string name="weather_cfg_refresh_desc">间隔越长越省电省流量。网络检查关闭或熄屏时不会获取数据。</string>
+
     <string name="weather_cfg_refresh_manual_desc">天气只获取一次，之后仅在你点按「立即刷新」时更新。</string>
+
     <string name="weather_cfg_refresh_now">立即刷新</string>
+
     <string name="weather_cfg_refresh_working">正在更新…</string>
+
     <string name="weather_cfg_refresh_done">已更新</string>
+
     <string name="weather_cfg_refresh_failed">无法更新。请检查地点、提供方和网络连接。</string>
+
     <string name="weather_cfg_provider_title">数据提供方</string>
+
     <string name="weather_cfg_provider_open_meteo">Open-Meteo</string>
+
     <string name="weather_cfg_provider_custom">自定义</string>
+
     <string name="weather_cfg_provider_open_meteo_desc">Open-Meteo 免费，无需账号或 API 密钥。仅发送大致位置。</string>
+
     <string name="weather_cfg_custom_url">服务地址（https）</string>
+
     <string name="weather_cfg_custom_url_invalid">请输入 https 地址，例如 https://example.com/v1/forecast。</string>
+
     <string name="weather_cfg_custom_key">API 密钥（可选）</string>
+
     <string name="weather_cfg_custom_save">保存</string>
+
     <string name="weather_cfg_custom_desc">服务需按 Open-Meteo 预报 API 的格式响应（自建 Open-Meteo 或其客户 API）。它会收到大致位置和密钥，密钥通过 apikey 参数发送。密钥仅保存在本机，不包含在备份中。</string>
+
     <string name="weather_cfg_pill_title">药丸显示</string>
+
     <string name="weather_cfg_pill_temp_icon">温度 + 图标</string>
+
     <string name="weather_cfg_pill_temp_only">仅温度</string>
+
     <string name="weather_cfg_pill_feels">体感温度</string>
+
     <string name="weather_cfg_pill_text">天气状况</string>
+
     <string name="weather_cfg_pill_desc">药丸上显示的天气内容。体感温度显示为 ~19°；天气名称用简称（晴、雨、雷雨）。</string>
+
     <string name="weather_cfg_readouts_title">岛上显示项</string>
+
     <string name="weather_cfg_readout_high_low">最高 / 最低</string>
+
     <string name="weather_cfg_readout_rain">降雨概率</string>
+
     <string name="weather_cfg_readout_humidity">湿度</string>
+
     <string name="weather_cfg_readout_uv">紫外线指数</string>
+
     <string name="weather_cfg_readout_sun">日出 / 日落</string>
+
     <string name="weather_cfg_readout_aqi">空气质量</string>
+
     <string name="weather_cfg_readout_hourly">未来 4 小时</string>
+
     <string name="weather_cfg_readouts_desc">天气岛展开时显示的额外行，无数据的行为不显示。只请求你选中的行；空气质量会额外请求 Open-Meteo 的空气质量服务。</string>
+
     <string name="weather_cfg_readout_aqi_custom">空气质量仅来自 Open-Meteo，选择自定义提供方时不会显示。</string>
+
     <string name="weather_cfg_icon_animated">动态天气图标</string>
+
     <string name="weather_cfg_icon_saver">省电模式开启时暂停</string>
+
     <string name="weather_cfg_icon_desc">图标会动（太阳旋转、雨滴落下）。系统开启移除动画时始终静止。关闭后两个图标直接切换，不再渐变。</string>
+
     <string name="weather_cfg_open">天气设置</string>
+
     <string name="net_cfg_open">网速设置</string>
+
     <string name="cal_cfg_open">日历设置</string>
+
     <string name="net_cfg_title">网速</string>
+
     <string name="net_cfg_intro">小组件只显示更繁忙的方向：一个箭头加一个数字，例如 ↓ 4.2M。当上传更大时切换为 ↑。</string>
+
     <string name="net_cfg_threshold_title">流量高于此值时显示</string>
+
     <string name="net_cfg_off">关闭</string>
+
     <string name="net_cfg_50k">50 KB/s</string>
+
     <string name="net_cfg_200k">200 KB/s</string>
+
     <string name="net_cfg_1m">1 MB/s</string>
+
     <string name="net_cfg_note_on">在较繁忙的方向达到该速度之前，小组件不参与轮换；明显低于该速度后再次退出。</string>
+
     <string name="net_cfg_conn_title">显示于</string>
+
     <string name="net_cfg_conn_any">任何连接</string>
+
     <string name="net_cfg_conn_wifi">仅 Wi-Fi</string>
+
     <string name="net_cfg_conn_mobile">仅移动数据</string>
+
     <string name="net_cfg_conn_note">「仅 Wi-Fi」会在移动数据下隐藏小组件；「仅移动数据」只在移动数据下显示。岛上始终显示当前连接、它今天的总流量（在此小组件开启期间统计），以及开启 Android 流量节省程序时的一行「流量节省程序已开启」。</string>
+
     <string name="net_conn_wifi">Wi-Fi</string>
+
     <string name="net_conn_mobile">移动数据</string>
+
     <string name="net_conn_other">网络</string>
+
     <string name="net_conn_none">无连接</string>
+
     <string name="net_island_data_saver">流量节省程序已开启</string>
+
     <string name="net_island_today">今日 %1$s</string>
+
     <string name="net_cfg_note_off">关闭：小组件始终参与轮换，即使连接闲置。</string>
+
     <string name="weather_cfg_rule_title">显示天气</string>
+
     <string name="weather_cfg_rule_always">始终</string>
+
     <string name="weather_cfg_rule_notable">仅在显著时</string>
+
     <string name="weather_cfg_trigger_title">显著条件</string>
+
     <string name="weather_cfg_trigger_rain">雨或雪</string>
+
     <string name="weather_cfg_trigger_hot">高温</string>
+
     <string name="weather_cfg_trigger_cold">低温</string>
+
     <string name="weather_cfg_trigger_severe">严重预警</string>
+
     <string name="weather_cfg_hot_at">≥ %1$s 为高温</string>
+
     <string name="weather_cfg_cold_at">≤ %1$s 为低温</string>
+
     <string name="weather_cfg_trigger_desc">按最新一次读数判断，新鲜度与刷新间隔一致。Open-Meteo 没有预警源：严重预警指读数中出现雷暴、大雨或大雪、冻雨。</string>
+
     <string name="weather_cfg_night_title">夜间隐藏</string>
+
     <string name="weather_cfg_night_from">夜间从 %1$s 开始</string>
+
     <string name="weather_cfg_night_to">夜间到 %1$s 结束</string>
+
     <string name="weather_cfg_rules_desc">规则让天气不显示时，药丸会跳过它，变化提示也保持安静，天气仍在后台查询以便随时恢复。勾选的严重预警在夜间也会显示。风力小组件不受影响。</string>
+
     <string name="weather_cfg_step_minus">−</string>
+
     <string name="weather_cfg_step_plus">+</string>
+
     <string name="idle_units_note">自动跟随您的地区。温度用于天气小组件和电池温度；风速用于风速小组件。</string>
+
     <string name="idle_off_when_stored_title">存有通知时关闭</string>
+
     <string name="idle_off_when_stored_desc">岛屿上留有通知时不显示闲置小组件，包括因闲置超时收起的通知。通知全部清除后恢复。</string>
+
     <string name="led_tick_title">翻动样式</string>
+
     <string name="led_tick_switch_title">LED 跳动式翻动</string>
+
     <string name="led_tick_switch_desc">字形在 LED 网格上以短跳的方式变化，而不是一次平滑滑动。</string>
+
     <string name="led_tick_pattern_title">每次变化的翻动次数</string>
+
     <string name="led_tick_pattern_desc">1 到 9 的数字依次使用并循环。「1, 2, 3」表示翻一下、再翻两下、再翻三下，然后重新开始。</string>
+
     <string name="led_tick_pace_title">节奏</string>
+
     <string name="led_tick_pace_desc">两次翻动之间的时间。数值越小越快。</string>
+
     <string name="led_tick_ms">%1$d 毫秒</string>
+
     <string name="led_tick_stagger_title">字形先动，数值后动</string>
+
     <string name="led_tick_stagger_desc">数值比字形晚半个节拍翻动，像左右脚交替。新的一分钟或新温度只翻数值；切换小组件时两者都翻。</string>
+
     <string name="led_tick_color_title">LED 颜色</string>
+
     <string name="led_tick_color_red">红色</string>
+
     <string name="led_tick_color_amber">琥珀色</string>
+
     <string name="led_tick_color_green">绿色</string>
+
     <string name="led_tick_color_white">白色</string>
+
     <string name="led_tick_font_title">LED 字体</string>
+
     <string name="led_tick_font_desc">字母以点阵绘制。您选择的任何字体（包括自行添加的字体）都会转换为点阵。</string>
+
     <string name="led_tick_font_builtin">LED 点阵</string>
+
     <string name="led_tick_font_builtin_note">内置 5 × 7 点阵字体</string>
+
     <string name="led_tick_note">适用于时钟、日期、天气、风速、电池、下次闹钟和网速等位置。通知数量和模式字形仍使用平滑翻动。</string>
-<string name="ab_001">智能岛</string>
-    <string name="ab_002">Star 数</string>
-    <string name="ab_003">Fork 数</string>
-    <string name="ab_004">Issue 数</string>
-    <string name="ab_005">许可证</string>
-    <string name="ab_006">GPL-3.0</string>
-    <string name="ab_007">隐私守护</string>
-    <string name="ab_008">100% 本地运行，零遥测</string>
-    <string name="ab_009">智能岛不会收集、存储或传输任何用户数据、标识符或通知详情。所有操作和设置都严格留在你的设备上。网络请求均为未经认证的只读请求，仅用于获取 GitHub 仓库更新。</string>
-    <string name="ab_010">关于</string>
-    <string name="ab_011">无法打开隐私政策</string>
-    <string name="ab_012">无法打开链接</string>
-    <string name="ab_013">关于</string>
-    <string name="ab_014">无法打开使用条款</string>
-    <string name="ab_015">无法打开链接</string>
-    <string name="ab_016">关于</string>
-    <string name="ab_017">无法打开开源项目链接</string>
-    <string name="ab_018">无法打开链接</string>
-    <string name="ab_019">GitHub</string>
-    <string name="ab_020">关于</string>
-    <string name="ab_021">无法打开 GitHub 个人主页</string>
-    <string name="ab_022">无法打开链接</string>
-    <string name="ab_023">LinkedIn</string>
-    <string name="ab_024">关于</string>
-    <string name="ab_025">无法打开 LinkedIn 个人主页</string>
-    <string name="ab_026">无法打开链接</string>
-    <string name="ab_027">Instagram</string>
-    <string name="ab_028">关于</string>
-    <string name="ab_029">无法打开 Instagram 个人主页</string>
-    <string name="ab_030">无法打开链接</string>
-    <string name="ab_031">电子邮件</string>
-    <string name="ab_032">mailto:agupta07505@gmail.com</string>
-    <string name="ab_033">智能岛应用反馈</string>
-    <string name="ab_034">关于</string>
-    <string name="ab_035">发送邮件失败</string>
-    <string name="ab_036">无法打开邮件应用</string>
-    <string name="ab_037">关于</string>
-    <string name="ab_038">获取应用版本失败</string>
-    <string name="de_001">系统</string>
-    <string name="de_002">已接通电源</string>
-    <string name="de_003">已断开电源</string>
-    <string name="de_004">已充满电</string>
-    <string name="de_005">电量不足</string>
-    <string name="de_006">省电模式</string>
-    <string name="de_007">家庭 Wi-Fi</string>
-    <string name="de_008">已连接</string>
-    <string name="de_009">VPN 已连接</string>
-    <string name="de_010">德国法兰克福</string>
-    <string name="de_011">家庭 Wi-Fi</string>
-    <string name="de_012">已断开连接</string>
-    <string name="de_013">VPN 已断开</string>
-    <string name="de_014">流量未受保护</string>
-    <string name="de_015">USB 设备</string>
-    <string name="de_016">已连接</string>
-    <string name="de_017">USB 设备</string>
-    <string name="de_018">已断开连接</string>
-    <string name="de_019">耳机</string>
-    <string name="de_020">有线耳机</string>
-    <string name="de_021">已连接</string>
-    <string name="de_022">耳机</string>
-    <string name="de_023">有线耳机</string>
-    <string name="de_024">已断开连接</string>
-    <string name="de_025">蓝牙</string>
-    <string name="de_026">无线耳机</string>
-    <string name="de_027">已连接 • 82%</string>
-    <string name="de_028">热点</string>
-    <string name="de_029">热点已开启</string>
-    <string name="de_030">已连接 2 个设备</string>
-    <string name="de_031">关闭</string>
-    <string name="de_032">电话</string>
-    <string name="de_033">Alex Morgan</string>
-    <string name="de_034">来电</string>
-    <string name="de_035">拒绝</string>
-    <string name="de_036">接听</string>
-    <string name="de_037">音乐</string>
-    <string name="de_038">Midnight City</string>
-    <string name="de_039">上一首</string>
-    <string name="de_040">暂停</string>
-    <string name="de_041">下一首</string>
-    <string name="de_042">信息</string>
-    <string name="de_043">Sam</string>
-    <string name="de_044">今晚还按原计划吗？</string>
-    <string name="de_045">今晚还按原计划吗？我订了 8 点的桌位，不合适的话告诉我。</string>
-    <string name="de_046">地图</string>
-    <string name="de_047">左转进入主街</string>
-    <string name="de_048">250 米 • 12 分钟 • 4.2 公里</string>
-    <string name="de_049">外卖</string>
-    <string name="de_050">订单即将送达</string>
-    <string name="de_051">骑手还有 5 分钟到达</string>
-    <string name="de_052">Chrome</string>
-    <string name="de_053">holiday-video.mp4</string>
-    <string name="de_054">4.2 MB/s • 剩余 3 分钟</string>
-    <string name="de_055">照片</string>
-    <string name="de_056">正在上传 24 张照片</string>
-    <string name="de_057">1.8 MB/s • 剩余 6 分钟</string>
-    <string name="de_058">WhatsApp</string>
-    <string name="de_059">正在备份聊天记录</string>
-    <string name="de_060">文件</string>
-    <string name="de_061">正在复制 12 个项目</string>
-    <string name="de_062">文件</string>
-    <string name="de_063">正在删除 30 个文件</string>
-    <string name="de_064">请稍候</string>
-    <string name="de_065">Play 商店</string>
-    <string name="de_066">正在安装地图</string>
-    <string name="de_067">手电筒</string>
-    <string name="de_068">手电筒已开启</string>
-    <string name="de_069">点按关闭</string>
-    <string name="de_070">关闭</string>
-    <string name="de_071">录屏</string>
-    <string name="de_072">录屏中</string>
-    <string name="de_073">正在录制 • 00:12</string>
-    <string name="de_074">暂停</string>
-    <string name="de_075">停止</string>
-    <string name="de_076">录音机</string>
-    <string name="de_077">录音</string>
-    <string name="de_078">录制中 • 00:08</string>
-    <string name="de_079">暂停</string>
-    <string name="de_080">停止</string>
-    <string name="de_081">时钟</string>
-    <string name="de_082">计时器</string>
-    <string name="de_083">暂停</string>
-    <string name="de_084">停止</string>
-    <string name="de_085">时钟</string>
-    <string name="de_086">秒表</string>
-    <string name="de_087">运行中</string>
-    <string name="de_088">计次</string>
-    <string name="de_089">暂停</string>
-    <string name="de_090">重置</string>
-    <string name="ds_001">示例卡片</string>
-    <string name="ds_002">智能岛还没准备好，请重新打开应用。</string>
-    <string name="ds_003">智能岛已关闭。请在「主页」标签页中将其打开，然后点按某个按钮查看对应卡片。</string>
-    <string name="ds_004">点按「显示」可在岛上放一张示例卡片。短暂的事件会自行消失；</string>
-    <string name="ds_005">其余的会一直留着，直到你清除它们。在「主页」标签页中关闭的事件会保持隐藏。</string>
-    <string name="ds_006">以展开状态打开卡片</string>
-    <string name="ds_007">没有正在显示的演示卡片</string>
-    <string name="ds_008"> 其他 </string>
-    <string name="ds_009">人脸识别 展开／混合（未检测到人脸）</string>
-    <string name="ds_010">已在「主页」标签页中关闭</string>
-    <string name="ds_011">人脸识别 展开（人脸已通过）</string>
-    <string name="ds_012">已在「主页」标签页中关闭</string>
-    <string name="ds_013">人脸识别 混合（人脸已通过）</string>
-    <string name="ds_014">已在「主页」标签页中关闭</string>
-    <string name="ds_015">人脸识别 挖孔模式（未检测到人脸）</string>
-    <string name="ds_016">已在「主页」标签页中关闭</string>
-    <string name="ds_017">人脸识别 挖孔模式（人脸已通过）</string>
-    <string name="ds_018">已在「主页」标签页中关闭</string>
-    <string name="ds_019">显示</string>
-    <string name="fu_001">text/plain</string>
-    <string name="fu_002">抓取已保存</string>
-    <string name="fu_003">保存失败</string>
-    <string name="fu_004">人脸识别解锁</string>
-    <string name="fu_005">扫描结束后播放提示音的内容。「仅人脸解锁」会通过 Shizuku 读取系统日志，需要手机的</string>
-    <string name="fu_006">人脸解锁成功记录以及这次解锁本身。没有 Shizuku 时只有「任意解锁」可用。</string>
-    <string name="fu_007">日志中最近一次解锁：暂无（需要 Shizuku 并开启人脸识别事件）。</string>
-    <string name="fu_008">仅人脸解锁</string>
-    <string name="fu_009">任意解锁</string>
-    <string name="fu_010">抓取人脸解锁日志</string>
-    <string name="fu_011">1. 点按「开始」。2. 锁定手机，唤醒后用人脸解锁（并用指纹或 PIN 解锁一次）。</string>
-    <string name="fu_012">若要改为记录应用内解锁，请打开一个已锁定的应用并用人脸解锁。</string>
-    <string name="fu_013">3. 回到这里点按「停止」，然后保存文件并发过来。</string>
-    <string name="fu_014">Shizuku 未在运行，或未授权给智能岛。</string>
-    <string name="fu_015">正在录制。现在用人脸解锁，然后回到这里。</string>
-    <string name="fu_016">开始</string>
-    <string name="fu_017">logcat -d -v threadtime -b main,system -t 30000</string>
-    <string name="fu_018">智能岛人脸解锁抓取</string>
-    <string name="fu_019">停止</string>
-    <string name="fu_020">保存抓取内容</string>
-    <string name="fu_021">展开</string>
-    <string name="fu_022">混合</string>
-    <string name="fu_023">挖孔</string>
-    <string name="gg_001">关闭（在上方关闭）</string>
-    <string name="gg_002">如果中间区域没有被摄像头挖孔占据，在药丸上任意位置长按都能打开这些应用。横屏时药丸始终可以打开。</string>
-    <string name="gg_003">收起状态的岛（药丸）</string>
-    <string name="gg_004">三个触摸区域：左侧的字形、摄像头位置上方没有字形的中间区域，以及右侧的字形或数值。滑动会跟随手指移动，松手前退回原位即可取消。</string>
-    <string name="gg_005">点按字形（左或右）</string>
-    <string name="gg_006">展开对应的事件。药丸自动隐藏时，会让药丸重新出现。</string>
-    <string name="gg_007">点按中间区域</string>
-    <string name="gg_008">竖屏、岛上有卡片时：一次性收起所有卡片（相当于跳过第一步的关闭）。</string>
-    <string name="gg_009">药丸上只有闲置小组件或什么都没有时：找回因闲置超时被收起的卡片（如果有）。</string>
-    <string name="gg_010">横屏：药丸不在摄像头上方，所以整条药丸都会展开。</string>
-    <string name="gg_011">向左滑动</string>
-    <string name="gg_012">向右滑动</string>
-    <string name="gg_013">向上滑动</string>
-    <string name="gg_014">向下滑动</string>
-    <string name="gg_015">展开岛屿（固定操作，不可更改）。</string>
-    <string name="gg_016">长按</string>
-    <string name="gg_017">摄像头挖孔</string>
-    <string name="gg_018">当药丸的中间区域没有覆盖到实际摄像头挖孔时，挖孔位于药丸之外，并有自己独立的触摸目标（至少手指大小）。如果中间区域盖住了挖孔，则适用上面中间区域的规则。刘海模式也算作覆盖：此时药丸就是刘海。</string>
-    <string name="gg_019">点按摄像头挖孔</string>
-    <string name="gg_020">无反应。该区域只响应长按，所以误点挖孔不会展开或关闭任何东西。</string>
-    <string name="gg_021">长按摄像头挖孔</string>
-    <string name="gg_022">点按或按住中间区域（挖孔被覆盖时）</string>
-    <string name="gg_023">第二、第三个药丸</string>
-    <string name="gg_024">主药丸旁边显示其他事件的较小药丸。展开后，第二个药丸位于摄像头位置。</string>
-    <string name="gg_025">点按第二个药丸</string>
-    <string name="gg_026">把该事件移到主药丸上；如果岛屿处于收起状态，则展开。</string>
-    <string name="gg_027">点按已展开的第二个药丸（卡片还有其他同应用卡片）</string>
-    <string name="gg_028">显示三行内容，并打开该应用其他卡片的列表。再点一次可关闭列表。</string>
-    <string name="gg_029">点按第三个药丸</string>
-    <string name="gg_030">切换到该事件；如果岛屿处于收起状态，则展开。</string>
-    <string name="gg_031">横屏：已展开卡片旁边的药丸</string>
-    <string name="gg_032">点按可切换到另一张暂存的卡片。它和主药丸一样支持药丸的滑动手势和长按。</string>
-    <string name="gg_033">闲置圆圈</string>
-    <string name="gg_034">没有卡片时留下的小圆圈，多见于横屏。竖屏没有单独的圆圈：由药丸的中间区域承担它的作用。</string>
-    <string name="gg_035">点按</string>
-    <string name="gg_036">找回因闲置超时被收起的卡片。横屏时，岛上有卡片的情况下，圆圈会作为一个小控件保留：点一下即可收起所有卡片，圆圈先胀大再复原。</string>
-    <string name="gg_037">长按</string>
-    <string name="gg_038">闲置小组件（时钟、天气等）</string>
-    <string name="gg_039">没有卡片时显示在药丸上。</string>
-    <string name="gg_040">点按字形或数值</string>
-    <string name="gg_041">把药丸放大成小组件岛屿。再点按一次收起。</string>
-    <string name="gg_042">点按中间区域</string>
-    <string name="gg_043">有已收起的卡片时把它们调回来，没有则无反应。</string>
-    <string name="gg_044">点按小组件岛屿以外的区域</string>
-    <string name="gg_045">将其关闭。点按岛屿本身不会关闭。</string>
-    <string name="gg_046">滑动小组件药丸</string>
-    <string name="gg_047">即使药丸的滑动手势已关闭也有效。小圆点仍保持自己的行为。</string>
-    <string name="gg_048">隐藏的药丸</string>
-    <string name="gg_049">长按把它隐藏后，或自动隐藏把它收起时。它的位置仍可点按。</string>
-    <string name="gg_050">点按它的位置</string>
-    <string name="gg_051">自动隐藏时：让药丸回来。闲置且卡片已收起时：把卡片调回来。岛上有卡片时：展开。</string>
-    <string name="gg_052">展开的卡片</string>
-    <string name="gg_053">触摸已打开卡片上的任意位置。</string>
-    <string name="gg_054">点按卡片</string>
-    <string name="gg_055">打开这张卡片来源的应用。</string>
-    <string name="gg_056">点按上边缘中间</string>
-    <string name="gg_057">点按卡片以外的区域</string>
-    <string name="gg_058">按顺序关闭：先关已打开的图片，再关打开的同应用卡片列表，最后岛屿收拢回药丸。</string>
-    <string name="gg_059">向上滑动</string>
-    <string name="gg_060">在含多个步骤的卡片内，会先退回上一步。</string>
-    <string name="gg_061">按住后向上滑动</string>
-    <string name="gg_062">按住约 300 ms，感到振动后滑动。</string>
-    <string name="gg_063">向下滑动</string>
-    <string name="gg_064">卡片有可展开的文字、图片或表情时将其打开；没有则无反应（固定）。</string>
-    <string name="gg_065">向左滑动</string>
-    <string name="gg_066">向右滑动</string>
-    <string name="gg_067">拉动把手</string>
-    <string name="gg_068">卡片下边缘的把手，用更长、更稳的拉动可以打开悬浮窗（需开启悬浮窗）。</string>
-    <string name="gg_069">卡片步骤：长文字、图片、表情</string>
-    <string name="gg_070">逐级展开：文字、预览（最近一条文字和最近一张图片）、阅读器（全部文字和缩略图），然后是图片。表情没有步骤。这些步骤中常规滑动操作无效。</string>
-    <string name="gg_071">点按箭头</string>
-    <string name="gg_072">打开下一步。缩略图旁的箭头会以原尺寸打开那张图片。</string>
-    <string name="gg_073">向下滑动</string>
-    <string name="gg_074">深入一级。岛屿会跟随手指，超过一半时完成这一步。</string>
-    <string name="gg_075">向上滑动</string>
-    <string name="gg_076">退回一级，且不会关闭卡片。岛屿保持原位。</string>
-    <string name="gg_077">向左或向右滑动</string>
-    <string name="gg_078">什么也不做，也不会被误认为点按。</string>
-    <string name="gg_079">点按选择器里的图片</string>
-    <string name="gg_080">打开这张图片。图片有两张或更多时，选择器里的点按归选择器自己处理，卡片上的点按在这里不会打开应用。</string>
-    <string name="gg_081">滚动阅读器里的文字</string>
-    <string name="gg_082">文字自己接收的拖动只归它自己，不会再触发别的动作。用手指按停正在快速滑动的阅读器，永远不算点按。</string>
-    <string name="gg_083">同应用卡片列表（来自同一应用的卡片）</string>
-    <string name="gg_084">卡片有同应用卡片时，由第二个药丸打开。</string>
-    <string name="gg_085">点按某一行</string>
-    <string name="gg_086">显示那张卡片。</string>
-    <string name="gg_087">在行上拖动</string>
-    <string name="gg_088">滚动列表。从标题处开始的拖动算作岛屿滑动。</string>
-    <string name="gg_089">再次点按第二个药丸，或点按外侧</string>
-    <string name="gg_090">关闭列表。</string>
-    <string name="gg_091">快捷启动窗口</string>
-    <string name="gg_092">由上面的长按打开（需开启应用快捷方式）。岛上没有卡片时，窗口里的任何拖动都归窗口。</string>
-    <string name="gg_093">向上或向下滑动</string>
-    <string name="gg_094">在你的应用和实用工具页之间切换，并循环。</string>
-    <string name="gg_095">向左或向右滑动</string>
-    <string name="gg_096">在应用和最近使用之间切换（需开启最近使用）。</string>
-    <string name="gg_097">点按某个应用</string>
-    <string name="gg_098">全屏打开。</string>
-    <string name="gg_099">长按某个应用</string>
-    <string name="gg_100">应用信息、悬浮窗或分屏。继续拖动可以移动它，或把它放到另一个应用上组成文件夹。</string>
-    <string name="gg_101">点按外侧</string>
-    <string name="gg_102">关闭窗口。</string>
-    <string name="gg_103">实用工具页</string>
-    <string name="gg_104">点按某个磁贴</string>
-    <string name="gg_105">运行它：手电筒、Wi-Fi、计时器、秒表等等。计时器会先让你选时长。</string>
-    <string name="gg_106">在可滚动小组件的边缘滑动</string>
-    <string name="gg_107">上下滚动的小组件会独占滑动，所以要回到应用页，请用小组件左右边缘的那条细窄区域滑动。</string>
-    <string name="gg_108">全部手势</string>
-    <string name="gg_109">当前每次触摸的作用。想改动作，在上面的卡片里改。</string>
-    <string name="gg_110">认识你的岛</string>
-    <string name="gg_111">智能岛环绕在你的摄像头挖孔周围，显示正在发生的事：通话、音乐、计时器、充电、下载和通知。</string>
-    <string name="gg_112">它一开始很小，就是那颗药丸。其他一切都能从它这里一点展开。</string>
-    <string name="gg_113">它需要几项权限才能工作。应用里的「权限」页面会带你逐项设置。</string>
-    <string name="gg_114">还没有卡片？放点音乐或启动一个计时器，药丸就会显示出来。</string>
-    <string name="gg_115">点按打开</string>
-    <string name="gg_116">在药丸上点按一次某个字形，就能把它展开成带按钮的完整卡片。</string>
-    <string name="gg_117">点按药丸中间摄像头位置的空处，就能收起卡片。展开状态下，点按顶部同一位置会关闭岛屿。</string>
-    <string name="gg_118">点按卡片，即可打开它所属的应用。</string>
-    <string name="gg_119">点按卡片外的任意位置，即可再次关闭。</string>
-    <string name="gg_120">点按主药丸旁的小药丸，即可把对应的活动提到前面。</string>
-    <string name="gg_121">药丸隐藏时，点按一下就能让它回来。直接点按光秃秃的摄像头挖孔本身没有反应。</string>
-    <string name="gg_122">滑动手势</string>
-    <string name="gg_123">向下滑动：展开岛屿。</string>
-    <string name="gg_124">岛屿会跟着你的手指走。中途改变主意，往回拉即可取消。</string>
-    <string name="gg_125">长按</string>
-    <string name="gg_126">长按药丸可打开快捷启动应用。常用应用可在「应用快捷方式」里固定。</string>
-    <string name="gg_127">长按药丸可隐藏或显示它。</string>
-    <string name="gg_128">当摄像头挖孔位于药丸之外时，长按挖孔本身或中间区域，执行的是常规长按操作，默认就是隐藏或显示。</string>
-    <string name="gg_129">在闲置状态的小圆点上长按，可隐藏或显示药丸。</string>
-    <string name="gg_130">更想用药丸来隐藏 / 显示？关掉「应用快捷方式」，或更改长按操作。</string>
-    <string name="gg_131">在展开的卡片上</string>
-    <string name="gg_132">卡片含长文本、图片和表情贴纸时，向下滑动可一层层展开。向上滑动则退回上一层。</string>
-    <string name="gg_133">拖动卡片底边的手柄，即可在悬浮窗中打开该应用。</string>
-    <string name="gg_134">卡片上的按钮来自应用本身，「回复」「暂停」「停止」的作用和在通知栏里一样。</string>
-    <string name="gg_135">快捷启动与实用工具</string>
-    <string name="gg_136">在快捷启动窗口中向上或向下滑动，可在你的应用和实用工具页之间切换。</string>
-    <string name="gg_137">开启最近任务后，向左或向右滑动即可打开。</string>
-    <string name="gg_138">实用工具是点一下就能用的磁贴：手电筒、Wi-Fi、计时器、秒表、截屏等。也可以添加小组件。</string>
-    <string name="gg_139">可上下滚动的小组件，两侧各有一条窄边，在窄边上滑动即可回到应用。</string>
-    <string name="gg_140">网格可在「应用快捷方式」里编辑。</string>
-    <string name="gg_141">随心定制</string>
-    <string name="gg_142">每个滑动操作都能在「手势」界面里更改，也可以关掉。</string>
-    <string name="gg_143">太灵敏或太迟钝？把「手势灵敏度」设为低、标准或高。</string>
-    <string name="gg_144">振动强度、动画速度和配色也都在「设置」里。</string>
-    <string name="gg_145">随时可以从「手势」界面顶部再次打开本引导。</string>
-    <string name="gg_146">跳过</string>
-    <string name="gg_147">返回</string>
-    <string name="gg_148">完成</string>
-    <string name="gg_149">下一首</string>
-    <string name="gg_150">第一次用智能岛？</string>
-    <string name="gg_151">花一分钟了解这些手势。</string>
-    <string name="gg_152">开始</string>
-    <string name="hs_001">电池续航</string>
-    <string name="hs_002">屏幕过渡</string>
-    <string name="hs_003">标题区域</string>
-    <string name="hs_004">获取应用图标失败</string>
-    <string name="hs_005">智能岛图标</string>
-    <string name="hs_006">无障碍</string>
-    <string name="hs_007">通知</string>
-    <string name="hs_008">系统</string>
-    <string name="hs_009">浅色</string>
-    <string name="hs_010">深色</string>
-    <string name="hs_011">无障碍、通知使用权、电池</string>
-    <string name="hs_012">导出或导入全部设置</string>
-    <string name="hs_013">查看 GitHub 发行版并下载更新</string>
-    <string name="hs_014">反馈问题、功能建议与社区</string>
-    <string name="hs_015">诊断、日志记录与开发者选项</string>
-    <string name="hs_016">录制</string>
-    <string name="hs_017">配色、不透明度、渐变与卡片样式</string>
-    <string name="hs_018">字体排印与字体混合</string>
-    <string name="hs_019">显示哪些应用和事件、锁屏隐私</string>
-    <string name="hs_020">查看岛屿显示过的通知</string>
-    <string name="hs_021">从岛屿启动常用应用</string>
-    <string name="hs_022">滑动、点按、长按、灵敏度与振动</string>
-    <string name="hs_023">电池续航</string>
-    <string name="hs_024">返回</string>
-    <string name="hs_025">诊断日志</string>
-    <string name="hs_026">Face ID 设置</string>
-    <string name="hs_027">欢迎对话框</string>
-    <string name="hs_028">获取应用图标失败</string>
-    <string name="hs_029">智能岛图标</string>
-    <string name="hs_030">欢迎对话框</string>
-    <string name="hs_031">打开 GitHub 链接失败</string>
-    <string name="hs_032">欢迎对话框</string>
-    <string name="hs_033">打开 Telegram 链接失败</string>
-    <string name="hs_034">快速了解各项手势</string>
-    <string name="hs_035">浅色模式</string>
-    <string name="hs_036">深色模式</string>
-    <string name="ls_001">闲置挖孔</string>
-    <string name="ls_002">岛屿上没有内容时显示的小圆圈</string>
-    <string name="ls_003">位置</string>
-    <string name="ls_004">摄像头</string>
-    <string name="ls_005">左侧</string>
-    <string name="ls_006">中间</string>
-    <string name="ls_007">右侧</string>
-    <string name="ls_008">摄像头位于摄像头挖孔处；如果没有挖孔信息，则置于摄像头所在一侧的顶角。</string>
-    <string name="ls_009">尺寸与外观</string>
-    <string name="ls_010">尺寸</string>
-    <string name="ls_011">不透明度</string>
-    <string name="ls_012">微调</string>
-    <string name="ls_013">水平偏移</string>
-    <string name="ls_014">垂直微调（相对摄像头）</string>
-    <string name="ls_015">垂直偏移</string>
-    <string name="ls_016">居中于屏幕侧边</string>
-    <string name="ls_017">挖孔显示内容</string>
-    <string name="ls_018">岛屿上有通知或事件时显示的横条</string>
-    <string name="ls_019">位置</string>
-    <string name="ls_020">左侧</string>
-    <string name="ls_021">顶部居中</string>
-    <string name="ls_022">右侧</string>
-    <string name="ls_023">在角落时，打开的卡片会上移到靠近屏幕边缘的位置；在中间时，卡片落在药丸栏下方。</string>
-    <string name="ls_024">尺寸</string>
-    <string name="ls_025">宽度</string>
-    <string name="ls_026">高度</string>
-    <string name="ls_027">带卡片时的尺寸</string>
-    <string name="ls_028">只显示闲置小组件的药丸宽度如上。带上卡片后可以拉得更宽，收起卡片时会缩回原宽度。</string>
-    <string name="ls_029">与闲置时的挖孔一样大</string>
-    <string name="ls_030">有内容时的挖孔宽度</string>
-    <string name="ls_031">微调</string>
-    <string name="ls_032">水平偏移</string>
-    <string name="ls_033">垂直偏移</string>
-    <string name="ls_034">居中于屏幕侧边</string>
-    <string name="ls_035">外观</string>
-    <string name="ls_036">不透明度</string>
-    <string name="ls_037">豁免应用</string>
-    <string name="ls_038">在横屏时完全关闭智能岛的应用</string>
-    <string name="nh_001">图标缓存</string>
-    <string name="nh_002">日志记录已开启 • 仅存于本机</string>
-    <string name="nh_003">已禁用</string>
-    <string name="nh_004">保留时长</string>
-    <string name="nh_005">24 小时</string>
-    <string name="nh_006">3 天</string>
-    <string name="nh_007">7 天</string>
-    <string name="nh_008">30 天</string>
-    <string name="nh_009">永久</string>
-    <string name="nh_010">3 天</string>
-    <string name="nh_011">已选择</string>
-    <string name="nh_012">清除搜索</string>
-    <string name="nh_013">清除应用筛选</string>
-    <string name="nh_014">通知</string>
-    <string name="nh_015">删除该条目</string>
-    <string name="nh_016">收起</string>
-    <string name="nh_017">展开</string>
-    <string name="nh_018">应用未安装</string>
-    <string name="nh_019">打开应用</string>
-    <string name="nh_020">智能岛通知</string>
-    <string name="nh_021">通知文本已复制</string>
-    <string name="nh_022">复制</string>
-    <string name="nh_023">关闭</string>
-    <string name="nh_024">选择一个应用查看它的通知，或选择「全部应用」一起查看所有日志。</string>
-    <string name="nh_025">已选择</string>
-    <string name="nh_026">已选择</string>
-    <string name="nh_027">按应用删除</string>
-    <string name="nh_028">关闭</string>
-    <string name="nh_029">选择一个应用，筛选或删除该应用记录的全部通知日志。</string>
-    <string name="nh_030">EEEE, MMMM d, yyyy • h:mm:ss a</string>
-    <string name="nh_031">通知详情</string>
-    <string name="nh_032">应用</string>
-    <string name="nh_033">标题</string>
-    <string name="nh_034">文本内容</string>
-    <string name="nh_035">副文本</string>
-    <string name="nh_036">接收时间</string>
-    <string name="nh_037">分类</string>
-    <string name="nh_038">通道 ID</string>
-    <string name="nh_039">岛屿模式</string>
-    <string name="nh_040">操作按钮</string>
-    <string name="nh_041">删除日志</string>
-    <string name="nh_042">关闭</string>
-    <string name="nh_043">EEEE, MMMM d, yyyy</string>
-    <string name="nh_044">今天</string>
-    <string name="nh_045">昨天</string>
-    <string name="pm_001">未安装</string>
-    <string name="pm_002">Shizuku 未运行</string>
-    <string name="pm_003">需要权限</string>
-    <string name="pm_004">可自动授予</string>
-    <string name="pm_005">已通过 Shizuku 修复无障碍服务！</string>
-    <string name="pm_006">正在修复无障碍服务……</string>
-    <string name="pm_007">修复无障碍服务（Shizuku）</string>
-    <string name="pm_008">屏蔽系统悬浮层提示</string>
-    <string name="pm_009">已配置</string>
-    <string name="pm_010">无法在此设备上打开应用通知设置。</string>
-    <string name="pm_011">打开</string>
-    <string name="pm_012">隐藏提示</string>
-    <string name="pm_013">打开 Android 系统通知渠道，隐藏常驻的「智能岛正在显示在其他应用之上」横幅。</string>
-    <string name="pm_014">OEM 自启动与防杀保护</string>
-    <string name="pm_015">已配置</string>
-    <string name="pm_016">已通过 Shizuku 授予 OEM 自启动权限！</string>
-    <string name="pm_017">Shizuku</string>
-    <string name="pm_018">防止被杀</string>
-    <string name="pm_019">在小米 / HyperOS、三星 One UI、OPPO ColorOS 和 vivo OriginOS 上，请开启自启动，避免厂商自带的清理工具结束智能岛。</string>
-    <string name="ud_001">无法连接 GitHub</string>
-    <string name="ud_002">更新与下载</string>
-    <string name="ud_003">无法打开 APK 链接</string>
-    <string name="ud_004">无法打开下载链接</string>
-    <string name="ud_005">更新与下载</string>
-    <string name="ud_006">无法打开贡献链接</string>
-    <string name="ud_007">更新与下载</string>
-    <string name="ud_008">无法打开贡献者主页</string>
-    <string name="ud_009">更新与下载</string>
-    <string name="ud_010">无法打开提交记录链接</string>
-    <string name="ud_011">旋转过渡</string>
-    <string name="ud_012">已安装</string>
-    <string name="ud_013">更新状态</string>
-    <string name="ud_014">可以检查了</string>
-    <string name="ud_015">离线模式（不检查网络）</string>
-    <string name="ud_016">检查</string>
-    <string name="ud_017">更新日志</string>
-    <string name="ud_018">收起</string>
-    <string name="ud_019">展开</string>
-    <string name="ud_020">点按「检查更新」获取最新的发行说明和更新日志。</string>
-    <string name="ud_021">贡献者</string>
-    <string name="ud_022">参与贡献</string>
-    <string name="ud_023">提交记录</string>
-    <string name="ud_024">main 分支上的最新动态</string>
-    <string name="ud_025">更新与下载</string>
-    <string name="ud_026">获取应用版本失败</string>
-<string name="u_013">（两种合并样式）、同级选择器、调用、弹出、退出、退出中断和闲置圆圈点按。</string>
-    <string name="u_014">+1 分钟</string>
-    <string name="u_015">还有 +N 项</string>
-    <string name="u_017">剩余 24 分钟 \u2022 8.5 公里</string>
-    <string name="u_018">4.2 MB/s · 剩余 3 分钟</string>
-    <string name="u_020">简洁现代的无衬线字体</string>
-    <string name="u_021">温暖易读的衬线字体</string>
-    <string name="u_022">强调色</string>
-    <string name="u_023">活动</string>
-    <string name="u_024">通话中</string>
-    <string name="u_025">活动 • 已静音</string>
-    <string name="u_027">琥珀色</string>
-    <string name="u_029">应用版本</string>
-    <string name="u_030">应用面容 ID</string>
-    <string name="u_031">应用图标</string>
-    <string name="u_032">应用动画样式</string>
-    <string name="u_034">在竖屏下完全关闭智能岛的应用</string>
-    <string name="u_035">已到达</string>
-    <string name="u_036">艺术家</string>
-    <string name="u_037">录音</string>
-    <string name="u_038">已授权</string>
-    <string name="u_039">蔚蓝（默认）</string>
-    <string name="u_040">电池</string>
-    <string name="u_041">电量</string>
-    <string name="u_042">省电模式已开启</string>
-    <string name="u_043">电池已充满</string>
-    <string name="u_044">BatteryExpanded</string>
-    <string name="u_045">仅在数值变化时振动</string>
-    <string name="u_046">黑色</string>
-    <string name="u_047">蓝色</string>
-    <string name="u_048">蓝灰色</string>
-    <string name="u_049">蓝牙设备</string>
-    <string name="u_050">蓝牙设备图片</string>
-    <string name="u_051">BluetoothCollapsedSwitch</string>
-    <string name="u_052">BluetoothExpandedSwitch</string>
-    <string name="u_053">棕色</string>
-    <string name="u_054">ButtonPress</string>
-    <string name="u_055">计算器应用</string>
-    <string name="u_056">无法打开此设备的使用情况访问权限设置。</string>
-    <string name="u_057">无法打开链接</string>
-    <string name="u_058">卡片到达：圆形退场，药丸滑入</string>
-    <string name="u_059">卡片在退出途中返回（原地反转）</string>
-    <string name="u_060">充电器已连接</string>
-    <string name="u_061">清除</string>
-    <string name="u_062">清除搜索</string>
-    <string name="u_063">闹钟暂停/恢复操作不可用</string>
-    <string name="u_064">关闭图片</string>
-    <string name="u_065">多云</string>
-    <string name="u_066">收起</string>
-    <string name="u_067">配置</string>
-    <string name="u_068">连接充电器</string>
-    <string name="u_069">已连接</string>
-    <string name="u_070">已连接的设备</string>
-    <string name="u_071">连接</string>
-    <string name="u_072">内容已隐藏</string>
-    <string name="u_073">珊瑚色</string>
-    <string name="u_074">自定义</string>
-    <string name="u_075">自定义色调</string>
-    <string name="u_076">青色</string>
-    <string name="u_077">减少</string>
-    <string name="u_078">深橙</string>
-    <string name="u_079">深紫</string>
-    <string name="u_080">已拒绝</string>
-    <string name="u_081">目的地</string>
-    <string name="u_082">设备</string>
-    <string name="u_083">设备</string>
-    <string name="u_084">完成</string>
-    <string name="u_085">下载管理器</string>
-    <string name="u_086">毛毛雨</string>
-    <string name="u_087">岛下方投影（不透明度和颜色在「颜色」中设置）</string>
-    <string name="u_088">EEEEdMMMM</string>
-    <string name="u_089">EEEEdMMMMy</string>
-    <string name="u_090">EEEd</string>
-    <string name="u_091">耳机</string>
-    <string name="u_092">翡翠绿</string>
-    <string name="u_093">已关闭空的展开智能岛：没有可显示的卡片</string>
-    <string name="u_094">根据网络速度估算</string>
-    <string name="u_095">事件</string>
-    <string name="u_096">已排除</string>
-    <string name="u_097">豁免应用</string>
-    <string name="u_098">豁免应用（横屏）</string>
-    <string name="u_099">豁免应用（竖屏）</string>
-    <string name="u_100">展开</string>
-    <string name="u_101">展开并显示三个应用：角落药丸显示另一张卡片</string>
-    <string name="u_102">展开后点按闲置圆点：先合并岛屿与副岛，随后药丸退出（只要仍处于打开过程）</string>
-    <string name="u_103">ExpandedActions</string>
-    <string name="u_104">导出日志</string>
-    <string name="u_105">导出或清除</string>
-    <string name="u_107">指纹动画</string>
-    <string name="u_108">固定宽度，像代码一样</string>
-    <string name="u_109">手电筒</string>
-    <string name="u_110">手电筒使用中</string>
-    <string name="u_111">手电筒已开启</string>
-    <string name="u_112">雾</string>
-    <string name="u_113">冻毛毛雨</string>
-    <string name="u_114">冻雨</string>
-    <string name="u_116">已充满电</string>
-    <string name="u_117">Google 地图</string>
-    <string name="u_118">授予</string>
-    <string name="u_119">授予使用情况访问权限</string>
-    <string name="u_120">已授予</string>
-    <string name="u_121">绿色</string>
-    <string name="u_122">HeaderSection</string>
-    <string name="u_123">大雨</string>
-    <string name="u_124">强阵雨</string>
-    <string name="u_125">大雪</string>
-    <string name="u_126">按住并向上滑动</string>
-    <string name="u_127">热点</string>
-    <string name="u_128">闲置圆形</string>
-    <string name="u_129">闲置：摄像头挖孔</string>
-    <string name="u_130">闲置：左侧角</string>
-    <string name="u_131">闲置：未检测到挖孔</string>
-    <string name="u_132">闲置：右侧角</string>
-    <string name="u_133">闲置：顶部居中</string>
-    <string name="u_134">IdleDot</string>
-    <string name="u_135">来电</string>
-    <string name="u_136">来电时展开卡片</string>
-    <string name="u_137">增加</string>
-    <string name="u_138">靛蓝</string>
-    <string name="u_139">初始</string>
-    <string name="u_140">Inter Display</string>
-    <string name="u_141">岛屿几何参数</string>
-    <string name="u_142">岛屿关闭</string>
-    <string name="u_143">IslandPager</string>
-    <string name="u_144">IslandViewModel</string>
-    <string name="u_145">横屏</string>
-    <string name="u_146">横屏实验室</string>
-    <string name="u_148">最后一张卡片：药丸滑出，圆形展开</string>
-    <string name="u_149">浅蓝</string>
-    <string name="u_150">浅绿</string>
-    <string name="u_151">小雨</string>
-    <string name="u_152">小阵雨</string>
-    <string name="u_153">小雪</string>
-    <string name="u_154">柠檬绿</string>
-    <string name="u_155">实时追踪</string>
-    <string name="u_156">实时活动更新</string>
-    <string name="u_157">锁屏动画样式</string>
-    <string name="u_158">日志已导出</string>
-    <string name="u_159">长按</string>
-    <string name="u_160">Lora</string>
-    <string name="u_161">电量不足</string>
-    <string name="u_162">管理已固定的应用</string>
-    <string name="u_163">Material You 配色</string>
-    <string name="u_164">MediaControls</string>
-    <string name="u_165">移动热点</string>
-    <string name="u_166">等宽</string>
-    <string name="u_167">少云</string>
-    <string name="u_168">大致晴朗</string>
-    <string name="u_169">MusicExpanded</string>
-    <string name="u_170">已静音</string>
-    <string name="u_171">藏青</string>
-    <string name="u_172">靠近边缘</string>
-    <string name="u_173">从不</string>
-    <string name="u_174">新活动</string>
-    <string name="u_175">下一曲</string>
-    <string name="u_176">尚未固定任何应用</string>
-    <string name="u_177">未选择应用。</string>
-    <string name="u_178">没有可用的时钟暂停/恢复操作</string>
-    <string name="u_179">普通横屏（摄像头在左）</string>
-    <string name="u_180">未连接</string>
-    <string name="u_181">未录屏</string>
-    <string name="u_182">开启 Material You 时不使用。</string>
-    <string name="u_183">未选择任何内容。</string>
-    <string name="u_184">通知</string>
-    <string name="u_185">OEM 规则</string>
-    <string name="u_186">关闭：指纹解锁会直接结束人脸扫描。</string>
-    <string name="u_187">常见摄像头挖孔的一键布局</string>
-    <string name="u_188">打开应用</string>
-    <string name="u_189">选项</string>
-    <string name="u_190">橙色</string>
-    <string name="u_191">阴</string>
-    <string name="u_192">悬浮层权限</string>
-    <string name="u_193">局部多云</string>
-    <string name="u_194">暂停</string>
-    <string name="u_195">暂停小组件切换</string>
-    <string name="u_196">已暂停</string>
-    <string name="u_197">已暂停 • </string>
-    <string name="u_198">选择一种 Material 配色，整个应用的色调都由它生成。</string>
-    <string name="u_199">选择器关闭，岛屿收起</string>
-    <string name="u_200">药丸加卡片</string>
-    <string name="u_201">药丸：左侧</string>
-    <string name="u_202">药丸：中间</string>
-    <string name="u_203">药丸：右侧</string>
-    <string name="u_204">粉色</string>
-    <string name="u_205">播放</string>
-    <string name="u_206">播放（转到横屏时开始）</string>
-    <string name="u_207">在真实岛屿上播放所有横屏动画：卡片到达、展开、第二和第三个应用 </string>
-    <string name="u_208">用指纹解锁手机或应用锁提示时，播放指纹扫描动画。 </string>
-    <string name="u_209">用你的人脸解锁应用锁提示时播放同样的扫描，条件是手机处于 </string>
-    <string name="u_210">已接电源</string>
-    <string name="u_211">Poppins</string>
-    <string name="u_212">竖屏</string>
-    <string name="u_213">省电模式已开启</string>
-    <string name="u_214">上一曲</string>
-    <string name="u_215">紫色</string>
-    <string name="u_216">快速预设</string>
-    <string name="u_217">快速演示（仅进入、展开、退出）</string>
-    <string name="u_218">雨,热,冷,严重</string>
-    <string name="u_219">有雨</string>
-    <string name="u_220">记录诊断日志</string>
-    <string name="u_221">正在录制</string>
-    <string name="u_223">移除</string>
-    <string name="u_224">重置</string>
-    <string name="u_225">继续</string>
-    <string name="u_226">恢复小组件切换</string>
-    <string name="u_227">反向横屏（摄像头在右）</string>
-    <string name="u_228">正在响铃...</string>
-    <string name="u_229">旋转</string>
-    <string name="u_230">旋转、摄像头和位置都是模拟的，因此不用 </string>
-    <string name="u_231">圆润的几何无衬线字体</string>
-    <string name="u_232">正在使用电池</string>
-    <string name="u_233">同应用兄弟项：选择器避开摄像头打开</string>
-    <string name="u_234">保存</string>
-    <string name="u_235">保存录音</string>
-    <string name="u_236">录屏</string>
-    <string name="u_237">搜索应用</string>
-    <string name="u_238">第二个应用再次：气泡合并</string>
-    <string name="u_239">第二个应用：副挖孔，滑动合并</string>
-    <string name="u_240">选择 / 添加固定应用</string>
-    <string name="u_241">选择固定应用</string>
-    <string name="u_242">选择应用</string>
-    <string name="u_243">已选择</string>
-    <string name="u_244">发送回复</string>
-    <string name="u_245">衬线</string>
-    <string name="u_246">阴影</string>
-    <string name="u_247">正在共享移动数据</string>
-    <string name="u_248">ShellState</string>
-    <string name="u_249">Shizuku 状态</string>
-    <string name="u_250">短事件在实时卡片后等待（不弹窗）</string>
-    <string name="u_251">收起</string>
-    <string name="u_252">展开</string>
-    <string name="u_253">阵雨</string>
-    <string name="u_254">大小与位置</string>
-    <string name="u_256">石板灰</string>
-    <string name="u_257">智能岛诊断日志</string>
-    <string name="u_258">雪粒</string>
-    <string name="u_259">阵雪</string>
-    <string name="u_260">下雪</string>
-    <string name="u_261">歌曲</string>
-    <string name="u_262">启动中</string>
-    <string name="u_263">静态岛屿</string>
-    <string name="u_264">保持在左侧车道</string>
-    <string name="u_265">StepHeight</string>
-    <string name="u_266">停止</string>
-    <string name="u_267">秒表</string>
-    <string name="u_268">秒表运行中</string>
-    <string name="u_269">晴</string>
-    <string name="u_270">SupportSection</string>
-    <string name="u_271">下滑</string>
-    <string name="u_272">左滑</string>
-    <string name="u_273">右滑</string>
-    <string name="u_274">上滑</string>
-    <string name="u_275">收起状态的药丸上已禁用滑动操作。点按仍可展开药丸。</string>
-    <string name="u_276">系统</string>
-    <string name="u_277">从壁纸取色，而不是使用下方的强调色。</string>
-    <string name="u_278">点按此处选择要固定到岛屿启动器的应用。</string>
-    <string name="u_279">青色</string>
-    <string name="u_280">岛屿尚未就绪，请重新打开应用。</string>
-    <string name="u_281">以下任一应用打开时，横屏下完全关闭智能岛。</string>
-    <string name="u_282">应用重启或被结束后，日志仍会继续记录。</string>
-    <string name="u_283">手机自带的衬线字体</string>
-    <string name="u_284">报告包含设备信息、权限状态、你的设置、已录制的 </string>
-    <string name="u_285">第三个应用：第三挖孔</string>
-    <string name="u_286">雷雨</string>
-    <string name="u_287">雷雨、冰雹</string>
-    <string name="u_288">时间到！</string>
-    <string name="u_289">计时器</string>
-    <string name="u_290">计时器运行中</string>
-    <string name="u_291">TimerExpanded</string>
-    <string name="u_292">手电筒已开启</string>
-    <string name="u_293">实时追踪</string>
-    <string name="u_294">半透明玻璃面板，柔和色彩背景配发光边缘。关闭后是扁平的 Material 风格。</string>
-    <string name="u_295">关闭</string>
-    <string name="u_296">转向</string>
-    <string name="u_297">左转进入 MG Road</string>
-    <string name="u_298">开启</string>
-    <string name="u_299">打开此开关，然后复现漏掉的 WhatsApp 或 VoIP 通话。 </string>
-    <string name="u_300">逐步导航指引</string>
-    <string name="u_301">UTF-8</string>
-    <string name="u_303">未接电源</string>
-    <string name="u_304">岛屿药丸上最多 8 个位置。在岛内把一个应用拖到另一个应用上，可创建最多容纳 4 个应用的文件夹。</string>
-    <string name="u_305">VPN：需要开启位置权限的网络检查</string>
-    <string name="u_306">鲜艳配色</string>
-    <string name="u_307">紫色</string>
-    <string name="u_308">等待中</string>
-    <string name="u_309">等待横屏。请旋转手机。</string>
-    <string name="u_310">这些应用打开时，岛屿要么处于关闭状态（隐藏、无弹窗、无手势），要么保持静止（收起的岛屿留在原位，但不响应任何操作）。</string>
-    <string name="u_311">Wi-Fi：授予位置权限以显示网络名称</string>
-    <string name="u_312">Wi-Fi：开启定位服务以显示网络名称</string>
-    <string name="u_313">宽度、高度、偏移量和圆角半径</string>
-    <string name="u_314">风</string>
-    <string name="u_315">你： </string>
-    <string name="u_316">手机自带字体</string>
-    <string name="u_317">锌灰</string>
-    <string name="u_318">已解锁。信息读取自系统日志，因此需要 Shizuku。它不依赖锁屏上的 Face ID 开关。</string>
-    <string name="u_319">application/json</string>
-    <string name="u_321">停止</string>
-    <string name="u_326">位图需容纳 cols * rows 个 LED</string>
-    <string name="u_328">关闭已中止：第 1 步中岛屿再次展开（新卡片或点按）；未收起任何内容</string>
-    <string name="u_336">已暂停</string>
-    <string name="u_337">事件和应用日志。其中可能包含相关应用的通知标题， </string>
-    <string name="u_343">hold-without-island</string>
-    <string name="u_344">idle-timeout-put-away</string>
-    <string name="u_360">最后一张卡片已消失</string>
-    <string name="u_362">已记录，分享前请先检查。</string>
-    <string name="u_365">没有弹出卡片</string>
-    <string name="u_366">没有自带字体</string>
-    <string name="u_367">没有扫描线</string>
-    <string name="u_369">药丸已隐藏（横屏或长按：仅保留通话）</string>
-    <string name="u_371">展开时点按了竖屏中心目标</string>
-    <string name="u_378">移除动画</string>
-    <string name="u_380">sans-serif</string>
-    <string name="u_386">single-without-radius</string>
-    <string name="u_387">single-without-surface</string>
-    <string name="u_392">temperature_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m,apparent_temperature,relative_humidity_2m</string>
-    <string name="u_395">text/plain</string>
-    <string name="u_398">triggerAction：正在触发 actionIntent</string>
-    <string name="u_399">triggerAction：正在触发 contentIntent（回复兜底）</string>
-    <string name="u_400">旋转手机。将手机转为横屏并保持此页打开。你的设置不会被更改。</string>
-    <string name="u_404">wifiArc1</string>
-    <string name="u_405">wifiArc2</string>
-    <string name="u_406">wifiArc3</string>
-    <string name="u_407">yyyy-MM-dd HH:mm</string>
-    <string name="u_408">yyyyMMdd_HHmmss</string>
-    <string name="sv_001">应用已不可用</string>
-    <string name="sv_002">此设备未安装 LMO Freeform。</string>
-    <string name="sv_003">无法打开 </string>
-    <string name="sv_004">悬浮窗需要 Android 7 及以上版本。</string>
-    <string name="sv_005">智能岛正在运行</string>
-    <string name="sv_006">点按打开智能岛</string>
-    <string name="sv_007">正在打开热点设置…</string>
-    <string name="sv_008">手电筒已打开</string>
-    <string name="u_401">红色</string>
-    <string name="u_402">天蓝</string>
+
+<string name="about_app_name">智能岛</string>
+
+    <string name="about_stars">Star 数</string>
+
+    <string name="about_forks">Fork 数</string>
+
+    <string name="about_issues">Issue 数</string>
+
+    <string name="about_license_label">许可证</string>
+
+    <string name="about_license_id">GPL-3.0</string>
+
+    <string name="about_privacy_shield">隐私守护</string>
+
+    <string name="about_privacy_claim">100% 本地运行，零遥测</string>
+
+    <string name="about_privacy_summary">智能岛不会收集、存储或传输任何用户数据、标识符或通知详情。所有操作和设置都严格留在你的设备上。网络请求均为未经认证的只读请求，仅用于获取 GitHub 仓库更新。</string>
+
+    <string name="about_link_cannot_open">无法打开链接</string>
+
+    
+
+    <string name="about_link_github">GitHub</string>
+
+    
+
+    <string name="about_link_linkedin">LinkedIn</string>
+
+    
+
+    <string name="about_link_instagram">Instagram</string>
+
+    
+
+    <string name="about_link_email">电子邮件</string>
+
+    <string name="about_email_address">mailto:agupta07505@gmail.com</string>
+
+    <string name="about_feedback_subject">智能岛应用反馈</string>
+
+    <string name="about_email_cannot_open">无法打开邮件应用</string>
+
+    <string name="demo_app_system">系统</string>
+
+    <string name="demo_battery_state_plugged_in">已接通电源</string>
+
+    <string name="demo_battery_state_unplugged">已断开电源</string>
+
+    <string name="demo_battery_state_fully_charged">已充满电</string>
+
+    <string name="demo_battery_state_low">电量不足</string>
+
+    <string name="demo_battery_state_saver">省电模式</string>
+
+    <string name="demo_wifi_network_name">家庭 Wi-Fi</string>
+
+    <string name="demo_usb_status_connected">已连接</string>
+
+    <string name="demo_vpn_status_connected">VPN 已连接</string>
+
+    <string name="demo_vpn_location">德国法兰克福</string>
+
+    
+
+    <string name="demo_usb_status_disconnected">已断开连接</string>
+
+    <string name="demo_vpn_status_disconnected">VPN 已断开</string>
+
+    <string name="demo_vpn_note_traffic_unprotected">流量未受保护</string>
+
+    <string name="demo_usb_device">USB 设备</string>
+
+    
+
+    
+
+    
+
+    <string name="demo_headphone_device">耳机</string>
+
+    <string name="demo_headphone_wired">有线耳机</string>
+
+    
+
+    
+
+    
+
+    
+
+    <string name="demo_bluetooth_device">蓝牙</string>
+
+    <string name="demo_bluetooth_wireless_earbuds">无线耳机</string>
+
+    <string name="demo_bluetooth_status_battery">已连接 • 82%</string>
+
+    <string name="demo_hotspot_device">热点</string>
+
+    <string name="demo_hotspot_state_on">热点已开启</string>
+
+    <string name="demo_hotspot_devices_connected">已连接 2 个设备</string>
+
+    <string name="demo_hotspot_action_turn_off">关闭</string>
+
+    <string name="demo_call_app_phone">电话</string>
+
+    <string name="demo_call_caller_name">Alex Morgan</string>
+
+    <string name="demo_call_state_incoming">来电</string>
+
+    <string name="demo_call_action_decline">拒绝</string>
+
+    <string name="demo_call_action_answer">接听</string>
+
+    <string name="demo_music_app">音乐</string>
+
+    <string name="demo_music_song_title">Midnight City</string>
+
+    <string name="demo_music_action_previous">上一首</string>
+
+    <string name="demo_action_pause_timer">暂停</string>
+
+    <string name="gesture_action_next">下一首</string>
+
+    <string name="demo_messages_app">信息</string>
+
+    <string name="demo_messages_sender_name">Sam</string>
+
+    <string name="demo_messages_preview">今晚还按原计划吗？</string>
+
+    <string name="demo_messages_big_text">今晚还按原计划吗？我订了 8 点的桌位，不合适的话告诉我。</string>
+
+    <string name="demo_maps_app">地图</string>
+
+    <string name="demo_maps_guidance">左转进入主街</string>
+
+    <string name="demo_maps_route_summary">250 米 • 12 分钟 • 4.2 公里</string>
+
+    <string name="demo_delivery_app">外卖</string>
+
+    <string name="demo_delivery_state_arriving">订单即将送达</string>
+
+    <string name="demo_delivery_courier_eta">骑手还有 5 分钟到达</string>
+
+    <string name="demo_chrome_app">Chrome</string>
+
+    <string name="demo_download_file_name">holiday-video.mp4</string>
+
+    <string name="demo_download_progress_detail">4.2 MB/s • 剩余 3 分钟</string>
+
+    <string name="demo_photos_app">照片</string>
+
+    <string name="demo_upload_state_photos">正在上传 24 张照片</string>
+
+    <string name="demo_upload_progress_detail">1.8 MB/s • 剩余 6 分钟</string>
+
+    <string name="demo_whatsapp_app">WhatsApp</string>
+
+    <string name="demo_backup_state_chats">正在备份聊天记录</string>
+
+    <string name="demo_files_app_copy">文件</string>
+
+    <string name="demo_copy_state_items">正在复制 12 个项目</string>
+
+    
+
+    <string name="demo_delete_state_files">正在删除 30 个文件</string>
+
+    <string name="demo_state_please_wait">请稍候</string>
+
+    <string name="demo_play_store_app">Play 商店</string>
+
+    <string name="demo_install_state_app">正在安装地图</string>
+
+    <string name="demo_flashlight_app">手电筒</string>
+
+    <string name="demo_flashlight_state_on">手电筒已开启</string>
+
+    <string name="demo_flashlight_hint_tap_to_turn_off">点按关闭</string>
+
+    <string name="demo_flashlight_action_turn_off">关闭</string>
+
+    <string name="demo_screen_recorder_app">录屏</string>
+
+    <string name="demo_screen_recording_state">录屏中</string>
+
+    <string name="demo_screen_recording_timer">正在录制 • 00:12</string>
+
+    
+
+    <string name="faceid_action_stop">停止</string>
+
+    <string name="demo_recorder_app">录音机</string>
+
+    <string name="demo_label_voice_recording">录音</string>
+
+    <string name="demo_state_recording_elapsed">录制中 • 00:08</string>
+
+    
+
+    
+
+    <string name="demo_item_clock">时钟</string>
+
+    <string name="demo_item_timer">计时器</string>
+
+    
+
+    
+
+    
+
+    <string name="demo_item_stopwatch">秒表</string>
+
+    <string name="demo_state_running">运行中</string>
+
+    <string name="demo_action_lap">计次</string>
+
+    
+
+    <string name="demo_action_reset">重置</string>
+
+    <string name="demo_title_sample_cards">示例卡片</string>
+
+    <string name="demo_note_island_not_ready">智能岛还没准备好，请重新打开应用。</string>
+
+    <string name="demo_note_island_off">智能岛已关闭。请在「主页」标签页中将其打开，然后点按某个按钮查看对应卡片。</string>
+
+    <string name="demo_note_show_puts_card">点按「显示」可在岛上放一张示例卡片。短暂的事件会自行消失；</string>
+
+    <string name="demo_note_cards_stay">其余的会一直留着，直到你清除它们。在「主页」标签页中关闭的事件会保持隐藏。</string>
+
+    <string name="demo_action_open_expanded">以展开状态打开卡片</string>
+
+    <string name="demo_state_no_cards">没有正在显示的演示卡片</string>
+
+    <string name="demo_count_more"> 其他 </string>
+
+    <string name="demo_face_id_expanded_mix_no_face">人脸识别 展开／混合（未检测到人脸）</string>
+
+    <string name="demo_state_switched_off">已在「主页」标签页中关闭</string>
+
+    <string name="demo_face_id_expanded_accepted">人脸识别 展开（人脸已通过）</string>
+
+    
+
+    <string name="demo_face_id_mix_accepted">人脸识别 混合（人脸已通过）</string>
+
+    
+
+    <string name="demo_face_id_cutout_no_face">人脸识别 挖孔模式（未检测到人脸）</string>
+
+    
+
+    <string name="demo_face_id_cutout_accepted">人脸识别 挖孔模式（人脸已通过）</string>
+
+    
+
+    <string name="demo_action_show">显示</string>
+
+    <string name="faceid_capture_mime_type">text/plain</string>
+
+    <string name="faceid_status_capture_saved">抓取已保存</string>
+
+    <string name="faceid_status_save_failed">保存失败</string>
+
+    <string name="faceid_title">人脸识别解锁</string>
+
+    <string name="faceid_note_unlock_trigger_intro">扫描结束后播放提示音的内容。「仅人脸解锁」会通过 Shizuku 读取系统日志，需要手机的</string>
+
+    <string name="faceid_note_shizuku_requirement">人脸解锁成功记录以及这次解锁本身。没有 Shizuku 时只有「任意解锁」可用。</string>
+
+    <string name="faceid_note_last_unlock_none">日志中最近一次解锁：暂无（需要 Shizuku 并开启人脸识别事件）。</string>
+
+    <string name="faceid_trigger_face_unlock_only">仅人脸解锁</string>
+
+    <string name="faceid_trigger_any_unlock">任意解锁</string>
+
+    <string name="faceid_action_capture_log">抓取人脸解锁日志</string>
+
+    <string name="faceid_step_lock_and_unlock">1. 点按「开始」。2. 锁定手机，唤醒后用人脸解锁（并用指纹或 PIN 解锁一次）。</string>
+
+    <string name="faceid_step_app_unlock">若要改为记录应用内解锁，请打开一个已锁定的应用并用人脸解锁。</string>
+
+    <string name="faceid_step_stop_and_send">3. 回到这里点按「停止」，然后保存文件并发过来。</string>
+
+    <string name="faceid_error_shizuku_unavailable">Shizuku 未在运行，或未授权给智能岛。</string>
+
+    <string name="faceid_state_recording">正在录制。现在用人脸解锁，然后回到这里。</string>
+
+    <string name="faceid_action_start">开始</string>
+
+    <string name="faceid_logcat_command">logcat -d -v threadtime -b main,system -t 30000</string>
+
+    <string name="faceid_capture_file_name">智能岛人脸解锁抓取</string>
+
+    
+
+    <string name="faceid_action_save_capture">保存抓取内容</string>
+
+    <string name="faceid_mode_expanded">展开</string>
+
+    <string name="faceid_mode_mix">混合</string>
+
+    <string name="faceid_mode_cutout">挖孔</string>
+
+    <string name="gesture_action_off">关闭（在上方关闭）</string>
+
+    <string name="gesture_note_long_press_opens_apps">如果中间区域没有被摄像头挖孔占据，在药丸上任意位置长按都能打开这些应用。横屏时药丸始终可以打开。</string>
+
+    <string name="gesture_area_collapsed_island">收起状态的岛（药丸）</string>
+
+    <string name="gesture_note_three_touch_areas">三个触摸区域：左侧的字形、摄像头位置上方没有字形的中间区域，以及右侧的字形或数值。滑动会跟随手指移动，松手前退回原位即可取消。</string>
+
+    <string name="gesture_step_tap_glyph">点按字形（左或右）</string>
+
+    <string name="gesture_note_glyph_tap_event_expansion">展开对应的事件。药丸自动隐藏时，会让药丸重新出现。</string>
+
+    <string name="gesture_step_tap_middle_band">点按中间区域</string>
+
+    <string name="gesture_note_middle_band_portrait_card_dismissal">竖屏、岛上有卡片时：一次性收起所有卡片（相当于跳过第一步的关闭）。</string>
+
+    <string name="gesture_note_middle_band_idle_card_restore">药丸上只有闲置小组件或什么都没有时：找回因闲置超时被收起的卡片（如果有）。</string>
+
+    <string name="gesture_note_middle_band_landscape_expansion">横屏：药丸不在摄像头上方，所以整条药丸都会展开。</string>
+
+    <string name="gesture_step_swipe_left">向左滑动</string>
+
+    <string name="gesture_step_swipe_right">向右滑动</string>
+
+    <string name="gesture_step_swipe_up">向上滑动</string>
+
+    <string name="gesture_step_swipe_down">向下滑动</string>
+
+    <string name="gesture_note_island_expansion_fixed">展开岛屿（固定操作，不可更改）。</string>
+
+    <string name="gesture_step_long_press">长按</string>
+
+    <string name="gesture_area_camera_hole">摄像头挖孔</string>
+
+    <string name="gesture_note_camera_hole_touch_target">当药丸的中间区域没有覆盖到实际摄像头挖孔时，挖孔位于药丸之外，并有自己独立的触摸目标（至少手指大小）。如果中间区域盖住了挖孔，则适用上面中间区域的规则。刘海模式也算作覆盖：此时药丸就是刘海。</string>
+
+    <string name="gesture_step_tap_camera_hole">点按摄像头挖孔</string>
+
+    <string name="gesture_note_camera_hole_tap_no_effect">无反应。该区域只响应长按，所以误点挖孔不会展开或关闭任何东西。</string>
+
+    <string name="gesture_step_long_press_camera_hole">长按摄像头挖孔</string>
+
+    <string name="gesture_step_tap_hold_middle_band_covered">点按或按住中间区域（挖孔被覆盖时）</string>
+
+    <string name="gesture_area_secondary_pills">第二、第三个药丸</string>
+
+    <string name="gesture_note_secondary_pill_layout">主药丸旁边显示其他事件的较小药丸。展开后，第二个药丸位于摄像头位置。</string>
+
+    <string name="gesture_step_tap_second_pill">点按第二个药丸</string>
+
+    <string name="gesture_note_second_pill_event_promotion">把该事件移到主药丸上；如果岛屿处于收起状态，则展开。</string>
+
+    <string name="gesture_step_tap_second_pill_siblings">点按已展开的第二个药丸（卡片还有其他同应用卡片）</string>
+
+    <string name="gesture_note_sibling_list_behaviour">显示三行内容，并打开该应用其他卡片的列表。再点一次可关闭列表。</string>
+
+    <string name="gesture_step_tap_third_pill">点按第三个药丸</string>
+
+    <string name="gesture_note_third_pill_event_switch">切换到该事件；如果岛屿处于收起状态，则展开。</string>
+
+    <string name="gesture_area_landscape_pill_beside_card">横屏：已展开卡片旁边的药丸</string>
+
+    <string name="gesture_note_landscape_pill_behaviour">点按可切换到另一张暂存的卡片。它和主药丸一样支持药丸的滑动手势和长按。</string>
+
+    <string name="gesture_area_idle_circle">闲置圆圈</string>
+
+    <string name="gesture_note_idle_circle_description">没有卡片时留下的小圆圈，多见于横屏。竖屏没有单独的圆圈：由药丸的中间区域承担它的作用。</string>
+
+    <string name="gesture_step_tap_idle_circle">点按</string>
+
+    <string name="gesture_note_idle_circle_card_restore">找回因闲置超时被收起的卡片。横屏时，岛上有卡片的情况下，圆圈会作为一个小控件保留：点一下即可收起所有卡片，圆圈先胀大再复原。</string>
+
+    <string name="gesture_action_long_press">长按</string>
+
+    <string name="gesture_area_idle_widgets">闲置小组件（时钟、天气等）</string>
+
+    <string name="gesture_note_idle_widgets_on_pill">没有卡片时显示在药丸上。</string>
+
+    <string name="gesture_step_tap_idle_widget">点按字形或数值</string>
+
+    <string name="gesture_note_idle_widget_island_growth">把药丸放大成小组件岛屿。再点按一次收起。</string>
+
+    
+
+    <string name="gesture_note_middle_band_stored_card_restore">有已收起的卡片时把它们调回来，没有则无反应。</string>
+
+    <string name="gesture_step_tap_outside_widget_island">点按小组件岛屿以外的区域</string>
+
+    <string name="gesture_note_outside_widget_island_closing">将其关闭。点按岛屿本身不会关闭。</string>
+
+    <string name="gesture_step_swipe_widget_pill">滑动小组件药丸</string>
+
+    <string name="gesture_note_widget_pill_swipe_always_active">即使药丸的滑动手势已关闭也有效。小圆点仍保持自己的行为。</string>
+
+    <string name="gesture_area_hidden_pill">隐藏的药丸</string>
+
+    <string name="gesture_note_hidden_pill_state">长按把它隐藏后，或自动隐藏把它收起时。它的位置仍可点按。</string>
+
+    <string name="gesture_step_tap_hidden_pill_spot">点按它的位置</string>
+
+    <string name="gesture_note_hidden_pill_spot_tap_behaviour">自动隐藏时：让药丸回来。闲置且卡片已收起时：把卡片调回来。岛上有卡片时：展开。</string>
+
+    <string name="gesture_area_expanded_card">展开的卡片</string>
+
+    <string name="gesture_note_open_card_touch_area">触摸已打开卡片上的任意位置。</string>
+
+    <string name="gesture_step_tap_card">点按卡片</string>
+
+    <string name="gesture_note_card_tap_app_launch">打开这张卡片来源的应用。</string>
+
+    <string name="gesture_step_tap_card_top_edge">点按上边缘中间</string>
+
+    <string name="gesture_step_tap_outside_card">点按卡片以外的区域</string>
+
+    <string name="gesture_note_outside_card_close_sequence">按顺序关闭：先关已打开的图片，再关打开的同应用卡片列表，最后岛屿收拢回药丸。</string>
+
+    
+
+    <string name="gesture_note_swipe_up_card_step_back">在含多个步骤的卡片内，会先退回上一步。</string>
+
+    <string name="gesture_step_hold_then_swipe_up_card">按住后向上滑动</string>
+
+    <string name="gesture_note_hold_swipe_pulse_feedback">按住约 300 ms，感到振动后滑动。</string>
+
+    
+
+    <string name="gesture_note_swipe_down_card_content_expansion">卡片有可展开的文字、图片或表情时将其打开；没有则无反应（固定）。</string>
+
+    
+
+    
+
+    <string name="gesture_step_pull_card_handle">拉动把手</string>
+
+    <string name="gesture_note_handle_pull_floating_window">卡片下边缘的把手，用更长、更稳的拉动可以打开悬浮窗（需开启悬浮窗）。</string>
+
+    <string name="gesture_area_card_steps">卡片步骤：长文字、图片、表情</string>
+
+    <string name="gesture_note_card_step_sequence">逐级展开：文字、预览（最近一条文字和最近一张图片）、阅读器（全部文字和缩略图），然后是图片。表情没有步骤。这些步骤中常规滑动操作无效。</string>
+
+    <string name="gesture_step_tap_arrow">点按箭头</string>
+
+    <string name="gesture_note_arrow_next_step">打开下一步。缩略图旁的箭头会以原尺寸打开那张图片。</string>
+
+    
+
+    <string name="gesture_note_swipe_down_step_deeper">深入一级。岛屿会跟随手指，超过一半时完成这一步。</string>
+
+    
+
+    <string name="gesture_note_swipe_up_step_back">退回一级，且不会关闭卡片。岛屿保持原位。</string>
+
+    <string name="gesture_area_card_swipe_horizontal">向左或向右滑动</string>
+
+    <string name="gesture_note_no_action">什么也不做，也不会被误认为点按。</string>
+
+    <string name="gesture_action_tap_picture_picker">点按选择器里的图片</string>
+
+    <string name="gesture_note_picker_tap_conflict">打开这张图片。图片有两张或更多时，选择器里的点按归选择器自己处理，卡片上的点按在这里不会打开应用。</string>
+
+    <string name="gesture_action_scroll_reader_text">滚动阅读器里的文字</string>
+
+    <string name="gesture_note_reader_drag_consumed">文字自己接收的拖动只归它自己，不会再触发别的动作。用手指按停正在快速滑动的阅读器，永远不算点按。</string>
+
+    <string name="gesture_area_sibling_list">同应用卡片列表（来自同一应用的卡片）</string>
+
+    <string name="gesture_note_sibling_list_opened">卡片有同应用卡片时，由第二个药丸打开。</string>
+
+    <string name="gesture_action_tap_row">点按某一行</string>
+
+    <string name="gesture_note_shows_that_card">显示那张卡片。</string>
+
+    <string name="gesture_action_drag_rows">在行上拖动</string>
+
+    <string name="gesture_note_list_scroll">滚动列表。从标题处开始的拖动算作岛屿滑动。</string>
+
+    <string name="gesture_action_tap_second_pill_or_outside">再次点按第二个药丸，或点按外侧</string>
+
+    <string name="gesture_note_closes_list">关闭列表。</string>
+
+    <string name="gesture_area_quick_launch_window">快捷启动窗口</string>
+
+    <string name="gesture_note_quick_launch_window_opened">由上面的长按打开（需开启应用快捷方式）。岛上没有卡片时，窗口里的任何拖动都归窗口。</string>
+
+    <string name="gesture_action_swipe_up_down">向上或向下滑动</string>
+
+    <string name="gesture_note_switch_apps_utilities">在你的应用和实用工具页之间切换，并循环。</string>
+
+    
+
+    <string name="gesture_note_switch_apps_recents">在应用和最近使用之间切换（需开启最近使用）。</string>
+
+    <string name="gesture_action_tap_app">点按某个应用</string>
+
+    <string name="gesture_note_opens_full_screen">全屏打开。</string>
+
+    <string name="gesture_action_long_press_app">长按某个应用</string>
+
+    <string name="gesture_note_long_press_app_options">应用信息、悬浮窗或分屏。继续拖动可以移动它，或把它放到另一个应用上组成文件夹。</string>
+
+    <string name="gesture_action_tap_outside">点按外侧</string>
+
+    <string name="gesture_note_closes_window">关闭窗口。</string>
+
+    <string name="gesture_area_utilities_page">实用工具页</string>
+
+    <string name="gesture_action_tap_tile">点按某个磁贴</string>
+
+    <string name="gesture_note_runs_tile_action">运行它：手电筒、Wi-Fi、计时器、秒表等等。计时器会先让你选时长。</string>
+
+    <string name="gesture_action_swipe_widget_edge">在可滚动小组件的边缘滑动</string>
+
+    <string name="gesture_note_widget_edge_strip">上下滚动的小组件会独占滑动，所以要回到应用页，请用小组件左右边缘的那条细窄区域滑动。</string>
+
+    <string name="gesture_section_all_gestures">全部手势</string>
+
+    <string name="gesture_note_all_gestures_summary">当前每次触摸的作用。想改动作，在上面的卡片里改。</string>
+
+    <string name="gesture_section_meet_your_island">认识你的岛</string>
+
+    <string name="gesture_note_island_overview">智能岛环绕在你的摄像头挖孔周围，显示正在发生的事：通话、音乐、计时器、充电、下载和通知。</string>
+
+    <string name="gesture_note_pill_start">它一开始很小，就是那颗药丸。其他一切都能从它这里一点展开。</string>
+
+    <string name="gesture_note_permissions_needed">它需要几项权限才能工作。应用里的「权限」页面会带你逐项设置。</string>
+
+    <string name="gesture_note_no_cards_yet">还没有卡片？放点音乐或启动一个计时器，药丸就会显示出来。</string>
+
+    <string name="gesture_action_tap_to_open">点按打开</string>
+
+    <string name="gesture_note_tap_glyph_expands">在药丸上点按一次某个字形，就能把它展开成带按钮的完整卡片。</string>
+
+    <string name="gesture_note_empty_middle_closes">点按药丸中间摄像头位置的空处，就能收起卡片。展开状态下，点按顶部同一位置会关闭岛屿。</string>
+
+    <string name="gesture_note_tap_card_opens_app">点按卡片，即可打开它所属的应用。</string>
+
+    <string name="gesture_note_tap_outside_closes">点按卡片外的任意位置，即可再次关闭。</string>
+
+    <string name="gesture_note_smaller_pill_event">点按主药丸旁的小药丸，即可把对应的活动提到前面。</string>
+
+    <string name="gesture_note_hidden_pill_tap">药丸隐藏时，点按一下就能让它回来。直接点按光秃秃的摄像头挖孔本身没有反应。</string>
+
+    <string name="gesture_action_swipe_pill">滑动手势</string>
+
+    <string name="gesture_note_swipe_down_expands">向下滑动：展开岛屿。</string>
+
+    <string name="gesture_note_island_follows_finger">岛屿会跟着你的手指走。中途改变主意，往回拉即可取消。</string>
+
+    
+
+    <string name="gesture_note_long_press_quick_launch">长按药丸可打开快捷启动应用。常用应用可在「应用快捷方式」里固定。</string>
+
+    <string name="gesture_note_long_press_hide_show">长按药丸可隐藏或显示它。</string>
+
+    <string name="gesture_note_long_press_camera_hole">当摄像头挖孔位于药丸之外时，长按挖孔本身或中间区域，执行的是常规长按操作，默认就是隐藏或显示。</string>
+
+    <string name="gesture_note_long_press_idle_circle">在闲置状态的小圆点上长按，可隐藏或显示药丸。</string>
+
+    <string name="gesture_note_hide_show_preference">更想用药丸来隐藏 / 显示？关掉「应用快捷方式」，或更改长按操作。</string>
+
+    <string name="gesture_area_open_card">在展开的卡片上</string>
+
+    <string name="gesture_note_open_card_steps">卡片含长文本、图片和表情贴纸时，向下滑动可一层层展开。向上滑动则退回上一层。</string>
+
+    <string name="gesture_note_handle_floating_window">拖动卡片底边的手柄，即可在悬浮窗中打开该应用。</string>
+
+    <string name="gesture_note_card_buttons">卡片上的按钮来自应用本身，「回复」「暂停」「停止」的作用和在通知栏里一样。</string>
+
+    <string name="gesture_section_quick_launch_and_utilities">快捷启动与实用工具</string>
+
+    <string name="gesture_note_quick_launch_swipe_up_down">在快捷启动窗口中向上或向下滑动，可在你的应用和实用工具页之间切换。</string>
+
+    <string name="gesture_note_quick_launch_swipe_left_right">开启最近任务后，向左或向右滑动即可打开。</string>
+
+    <string name="gesture_note_utilities_tiles">实用工具是点一下就能用的磁贴：手电筒、Wi-Fi、计时器、秒表、截屏等。也可以添加小组件。</string>
+
+    <string name="gesture_note_widget_edge_strip_back">可上下滚动的小组件，两侧各有一条窄边，在窄边上滑动即可回到应用。</string>
+
+    <string name="gesture_note_app_shortcuts_grid">网格可在「应用快捷方式」里编辑。</string>
+
+    <string name="gesture_section_make_it_yours">随心定制</string>
+
+    <string name="gesture_note_swipe_actions_configurable">每个滑动操作都能在「手势」界面里更改，也可以关掉。</string>
+
+    <string name="gesture_note_sensitivity_setting">太灵敏或太迟钝？把「手势灵敏度」设为低、标准或高。</string>
+
+    <string name="gesture_note_settings_vibration_colours">振动强度、动画速度和配色也都在「设置」里。</string>
+
+    <string name="gesture_note_reopen_tour">随时可以从「手势」界面顶部再次打开本引导。</string>
+
+    <string name="gesture_action_skip">跳过</string>
+
+    <string name="home_action_back">返回</string>
+
+    <string name="gesture_action_done">完成</string>
+
+    
+
+    <string name="gesture_step_new_to_smart_island_title">第一次用智能岛？</string>
+
+    <string name="gesture_step_tour_subtitle">花一分钟了解这些手势。</string>
+
+    
+
+    <string name="home_theme_system">电池续航</string>
+
+    <string name="home_screen_transition">屏幕过渡</string>
+
+    <string name="home_smart_island_logo">智能岛图标</string>
+
+    <string name="home_chip_accessibility">无障碍</string>
+
+    <string name="home_chip_notifications">通知</string>
+
+    
+
+    <string name="home_theme_light">浅色</string>
+
+    <string name="home_theme_dark">深色</string>
+
+    <string name="home_subtitle_permissions">无障碍、通知使用权、电池</string>
+
+    <string name="home_subtitle_backup">导出或导入全部设置</string>
+
+    <string name="home_subtitle_updates">查看 GitHub 发行版并下载更新</string>
+
+    <string name="home_subtitle_support">反馈问题、功能建议与社区</string>
+
+    <string name="home_subtitle_developer_options">诊断、日志记录与开发者选项</string>
+
+    <string name="home_status_recording">录制</string>
+
+    <string name="home_subtitle_color_studio">配色、不透明度、渐变与卡片样式</string>
+
+    <string name="home_summary_font_mixing">字体排印与字体混合</string>
+
+    <string name="home_subtitle_notifications_privacy">显示哪些应用和事件、锁屏隐私</string>
+
+    <string name="home_subtitle_notification_history">查看岛屿显示过的通知</string>
+
+    <string name="home_subtitle_app_shortcuts">从岛屿启动常用应用</string>
+
+    <string name="home_subtitle_gestures">滑动、点按、长按、灵敏度与振动</string>
+
+    
+
+    <string name="home_diagnostic_log">诊断日志</string>
+
+    <string name="home_face_id_settings">Face ID 设置</string>
+
+    <string name="home_action_take_gesture_tour">快速了解各项手势</string>
+
+    <string name="land_section_idle_cutout">闲置挖孔</string>
+
+    <string name="land_note_idle_cutout">岛屿上没有内容时显示的小圆圈</string>
+
+    <string name="land_field_position">位置</string>
+
+    <string name="land_option_camera">摄像头</string>
+
+    <string name="land_option_left">左侧</string>
+
+    <string name="land_option_middle">中间</string>
+
+    <string name="land_option_right">右侧</string>
+
+    <string name="land_note_camera_placement">摄像头位于摄像头挖孔处；如果没有挖孔信息，则置于摄像头所在一侧的顶角。</string>
+
+    <string name="land_section_size_and_look">尺寸与外观</string>
+
+    <string name="land_field_size">尺寸</string>
+
+    <string name="land_field_opacity">不透明度</string>
+
+    <string name="land_section_fine_tuning">微调</string>
+
+    <string name="land_field_horizontal_offset">水平偏移</string>
+
+    <string name="land_field_vertical_fine_tune">垂直微调（相对摄像头）</string>
+
+    <string name="land_field_vertical_offset">垂直偏移</string>
+
+    <string name="land_option_centre_on_side_edge">居中于屏幕侧边</string>
+
+    <string name="land_option_cutout_with_content">挖孔显示内容</string>
+
+    <string name="land_note_island_bar">岛屿上有通知或事件时显示的横条</string>
+
+    
+
+    
+
+    <string name="land_option_top_middle">顶部居中</string>
+
+    
+
+    <string name="land_note_bar_card_placement">在角落时，打开的卡片会上移到靠近屏幕边缘的位置；在中间时，卡片落在药丸栏下方。</string>
+
+    
+
+    <string name="land_field_bar_width">宽度</string>
+
+    <string name="land_field_bar_height">高度</string>
+
+    <string name="land_field_bar_size_with_card">带卡片时的尺寸</string>
+
+    <string name="land_note_bar_pill_width">只显示闲置小组件的药丸宽度如上。带上卡片后可以拉得更宽，收起卡片时会缩回原宽度。</string>
+
+    <string name="land_option_same_size_as_idle_cutout">与闲置时的挖孔一样大</string>
+
+    <string name="land_option_bar_cutout_width_with_content">有内容时的挖孔宽度</string>
+
+    
+
+    
+
+    
+
+    
+
+    <string name="land_section_bar_look">外观</string>
+
+    
+
+    <string name="land_section_exempt_apps">豁免应用</string>
+
+    <string name="land_note_exempt_apps">在横屏时完全关闭智能岛的应用</string>
+
+    <string name="history_icon_cache">图标缓存</string>
+
+    <string name="history_status_logging_active">日志记录已开启 • 仅存于本机</string>
+
+    <string name="history_state_disabled">已禁用</string>
+
+    <string name="history_option_retention_filter">保留时长</string>
+
+    <string name="history_range_24_hours">24 小时</string>
+
+    <string name="history_range_3_days">3 天</string>
+
+    <string name="history_range_7_days">7 天</string>
+
+    <string name="history_range_30_days">30 天</string>
+
+    <string name="history_range_forever">永久</string>
+
+    
+
+    <string name="history_state_selected">已选择</string>
+
+    <string name="history_action_clear_search">清除搜索</string>
+
+    <string name="history_action_clear_app_filter">清除应用筛选</string>
+
+    <string name="history_label_notification">通知</string>
+
+    <string name="history_action_delete_entry">删除该条目</string>
+
+    <string name="history_action_show_less">收起</string>
+
+    <string name="history_action_show_more">展开</string>
+
+    <string name="history_state_app_not_installed">应用未安装</string>
+
+    <string name="history_action_open_app">打开应用</string>
+
+    <string name="history_label_smart_island_notification">智能岛通知</string>
+
+    <string name="history_status_text_copied">通知文本已复制</string>
+
+    <string name="history_action_copy">复制</string>
+
+    <string name="history_action_close">关闭</string>
+
+    <string name="history_note_select_app_to_view">选择一个应用查看它的通知，或选择「全部应用」一起查看所有日志。</string>
+
+    
+
+    
+
+    <string name="history_action_delete_by_app">按应用删除</string>
+
+    
+
+    <string name="history_note_select_app_to_filter">选择一个应用，筛选或删除该应用记录的全部通知日志。</string>
+
+    <string name="history_format_datetime_seconds">EEEE, MMMM d, yyyy • h:mm:ss a</string>
+
+    <string name="history_header_inspection_details">通知详情</string>
+
+    <string name="history_detail_application">应用</string>
+
+    <string name="history_detail_title">标题</string>
+
+    <string name="history_detail_text_content">文本内容</string>
+
+    <string name="history_detail_subtext">副文本</string>
+
+    <string name="history_detail_received_time">接收时间</string>
+
+    <string name="history_detail_category">分类</string>
+
+    <string name="history_detail_channel_id">通道 ID</string>
+
+    <string name="history_detail_island_mode">岛屿模式</string>
+
+    <string name="history_detail_action_buttons">操作按钮</string>
+
+    <string name="history_action_delete_log">删除日志</string>
+
+    
+
+    <string name="history_format_date">EEEE, MMMM d, yyyy</string>
+
+    <string name="history_label_today">今天</string>
+
+    <string name="history_label_yesterday">昨天</string>
+
+    <string name="perm_shizuku_not_installed">未安装</string>
+
+    <string name="perm_shizuku_not_running">Shizuku 未运行</string>
+
+    <string name="perm_shizuku_permission_required">需要权限</string>
+
+    <string name="perm_shizuku_ready_to_grant">可自动授予</string>
+
+    <string name="perm_accessibility_repaired">已通过 Shizuku 修复无障碍服务！</string>
+
+    <string name="perm_accessibility_repairing">正在修复无障碍服务……</string>
+
+    <string name="perm_action_repair_accessibility">修复无障碍服务（Shizuku）</string>
+
+    <string name="perm_action_suppress_overlay_warning">屏蔽系统悬浮层提示</string>
+
+    <string name="perm_state_configured">已配置</string>
+
+    <string name="perm_note_cannot_open_notif_settings">无法在此设备上打开应用通知设置。</string>
+
+    <string name="perm_action_open">打开</string>
+
+    <string name="perm_action_hide_alert">隐藏提示</string>
+
+    <string name="perm_note_suppress_overlay_warning">打开 Android 系统通知渠道，隐藏常驻的「智能岛正在显示在其他应用之上」横幅。</string>
+
+    <string name="perm_oem_autostart_title">OEM 自启动与防杀保护</string>
+
+    
+
+    <string name="perm_oem_autostart_granted">已通过 Shizuku 授予 OEM 自启动权限！</string>
+
+    <string name="perm_shizuku_label">Shizuku</string>
+
+    <string name="perm_action_fix_kills">防止被杀</string>
+
+    <string name="perm_note_oem_autostart">在小米 / HyperOS、三星 One UI、OPPO ColorOS 和 vivo OriginOS 上，请开启自启动，避免厂商自带的清理工具结束智能岛。</string>
+
+    <string name="update_error_cannot_connect">无法连接 GitHub</string>
+
+    <string name="update_error_cannot_open_link">无法打开下载链接</string>
+
+    <string name="update_spin_transition">旋转过渡</string>
+
+    <string name="update_state_installed">已安装</string>
+
+    <string name="update_label_status">更新状态</string>
+
+    <string name="update_state_ready_to_check">可以检查了</string>
+
+    <string name="update_state_offline">离线模式（不检查网络）</string>
+
+    <string name="update_action_check">检查</string>
+
+    <string name="update_title_changelogs">更新日志</string>
+
+    <string name="update_action_collapse">收起</string>
+
+    <string name="update_action_expand">展开</string>
+
+    <string name="update_note_check_for_updates">点按「检查更新」获取最新的发行说明和更新日志。</string>
+
+    <string name="update_title_contributors">贡献者</string>
+
+    <string name="update_action_contribute">参与贡献</string>
+
+    <string name="update_title_commits">提交记录</string>
+
+    <string name="update_note_latest_activity">main 分支上的最新动态</string>
+
+    <string name="exp_action_add_minute">+1 分钟</string>
+
+    <string name="exp_nav_route_summary">剩余 24 分钟 \u2022 8.5 公里</string>
+
+    <string name="font_clean_modern_sans">简洁现代的无衬线字体</string>
+
+    <string name="font_warm_readable_serif">温暖易读的衬线字体</string>
+
+    <string name="theme_accent_colour">强调色</string>
+
+    <string name="island_status_active">活动</string>
+
+    <string name="exp_call_active">通话中</string>
+
+    <string name="theme_colour_amber">琥珀色</string>
+
+    <string name="faceid_app_face_id">应用面容 ID</string>
+
+    <string name="header_app_logo">应用图标</string>
+
+    <string name="faceid_app_animation_style">应用动画样式</string>
+
+    <string name="pos_desc_exempt_apps_portrait">在竖屏下完全关闭智能岛的应用</string>
+
+    <string name="island_status_arrived">已到达</string>
+
+    <string name="exp_music_artist">艺术家</string>
+
+    <string name="exp_audio_recording">录音</string>
+
+    <string name="theme_colour_azure_default">蔚蓝（默认）</string>
+
+    <string name="island_item_battery">电池</string>
+
+    <string name="exp_bluetooth_battery_level">电量</string>
+
+    <string name="exp_battery_saver_on">省电模式已开启</string>
+
+    <string name="exp_battery_full">电池已充满</string>
+
+    <string name="color_black">黑色</string>
+
+    <string name="theme_colour_blue">蓝色</string>
+
+    <string name="theme_colour_blue_grey">蓝灰色</string>
+
+    <string name="island_item_bluetooth_device">蓝牙设备</string>
+
+    <string name="exp_bluetooth_device_image">蓝牙设备图片</string>
+
+    <string name="theme_colour_brown">棕色</string>
+
+    <string name="exp_button_press">ButtonPress</string>
+
+    <string name="shortcut_msg_usage_access_unavailable">无法打开此设备的使用情况访问权限设置。</string>
+
+    <string name="support_error_cannot_open_link">无法打开链接</string>
+
+    <string name="lab_step_card_arrives">卡片到达：圆形退场，药丸滑入</string>
+
+    <string name="lab_step_card_returns">卡片在退出途中返回（原地反转）</string>
+
+    <string name="exp_battery_charger_connected">充电器已连接</string>
+
+    <string name="lab_action_clear">清除</string>
+
+    <string name="picker_action_clear_search">清除搜索</string>
+
+    <string name="exp_msg_clock_pause_unavailable">闹钟暂停/恢复操作不可用</string>
+
+    <string name="exp_action_close_picture">关闭图片</string>
+
+    <string name="lab_action_collapse">收起</string>
+
+    <string name="notif_action_configure">配置</string>
+
+    <string name="exp_battery_connect_charger">连接充电器</string>
+
+    <string name="exp_bluetooth_connected">已连接</string>
+
+    <string name="exp_hotspot_connected_devices">已连接的设备</string>
+
+    <string name="island_status_connection">连接</string>
+
+    <string name="island_contents_hidden">内容已隐藏</string>
+
+    <string name="color_coral">珊瑚色</string>
+
+    <string name="color_custom">自定义</string>
+
+    <string name="theme_colour_custom_hue">自定义色调</string>
+
+    <string name="theme_colour_cyan">青色</string>
+
+    <string name="slider_decrease">减少</string>
+
+    <string name="theme_colour_deep_orange">深橙</string>
+
+    <string name="theme_colour_deep_purple">深紫</string>
+
+    <string name="dev_permission_denied">已拒绝</string>
+
+    <string name="exp_live_activity_destination">目的地</string>
+
+    <string name="exp_hotspot_devices">设备</string>
+
+    <string name="picker_action_done">完成</string>
+
+    <string name="notif_app_download_manager">下载管理器</string>
+
+    <string name="pos_option_drop_shadow">岛下方投影（不透明度和颜色在「颜色」中设置）</string>
+
+    <string name="idle_sample_eeee_dmmmm">EEEEdMMMM</string>
+
+    <string name="idle_sample_eeee_dmmmy">EEEEdMMMMy</string>
+
+    <string name="idle_sample_eeed">EEEd</string>
+
+    <string name="island_item_earbuds">耳机</string>
+
+    <string name="color_emerald">翡翠绿</string>
+
+    <string name="exp_download_estimated_from_network_speed">根据网络速度估算</string>
+
+    <string name="notif_state_excluded">已排除</string>
+
+    <string name="pos_item_exempt_apps">豁免应用</string>
+
+    <string name="exempt_apps_portrait">豁免应用（竖屏）</string>
+
+    <string name="lab_action_expand">展开</string>
+
+    <string name="lab_step_expand_three_apps">展开并显示三个应用：角落药丸显示另一张卡片</string>
+
+    <string name="lab_step_expand_idle_circle_tap">展开后点按闲置圆点：先合并岛屿与副岛，随后药丸退出（只要仍处于打开过程）</string>
+
+    <string name="diag_action_export_log">导出日志</string>
+
+    <string name="diag_export_or_clear">导出或清除</string>
+
+    <string name="faceid_fingerprint_animation">指纹动画</string>
+
+    <string name="font_fixed_width_code">固定宽度，像代码一样</string>
+
+    <string name="island_item_flashlight">手电筒</string>
+
+    <string name="exp_flashlight_active">手电筒使用中</string>
+
+    <string name="exp_flashlight_on">手电筒已开启</string>
+
+    <string name="exp_battery_fully_charged">已充满电</string>
+
+    <string name="exp_nav_google_maps">Google 地图</string>
+
+    <string name="event_action_grant">授予</string>
+
+    <string name="shortcut_action_grant_usage_access">授予使用情况访问权限</string>
+
+    <string name="theme_colour_green">绿色</string>
+
+    <string name="gesture_hold_swipe_up">按住并向上滑动</string>
+
+    <string name="island_item_hotspot">热点</string>
+
+    <string name="lab_idle_circle">闲置圆形</string>
+
+    <string name="lab_idle_camera_cutout">闲置：摄像头挖孔</string>
+
+    <string name="lab_idle_left_corner">闲置：左侧角</string>
+
+    <string name="lab_idle_no_cutout">闲置：未检测到挖孔</string>
+
+    <string name="lab_idle_right_corner">闲置：右侧角</string>
+
+    <string name="lab_idle_top_middle">闲置：顶部居中</string>
+
+    <string name="exp_call_incoming">来电</string>
+
+    <string name="lab_step_incoming_call_expanded">来电时展开卡片</string>
+
+    <string name="slider_increase">增加</string>
+
+    <string name="theme_colour_indigo">靛蓝</string>
+
+    <string name="exp_live_activity_initial">初始</string>
+
+    <string name="font_inter_display">Inter Display</string>
+
+    <string name="exempt_option_island_off">岛屿关闭</string>
+
+    <string name="exp_island_pager">IslandPager</string>
+
+    <string name="orient_landscape">横屏</string>
+
+    <string name="lab_step_last_card_gone">最后一张卡片：药丸滑出，圆形展开</string>
+
+    <string name="theme_colour_light_blue">浅蓝</string>
+
+    <string name="theme_colour_light_green">浅绿</string>
+
+    <string name="theme_colour_lime">柠檬绿</string>
+
+    <string name="exp_live_activity_update">实时活动更新</string>
+
+    <string name="diag_log_exported">日志已导出</string>
+
+    <string name="font_lora">Lora</string>
+
+    <string name="exp_battery_low">电量不足</string>
+
+    <string name="theme_material_you_colours">Material You 配色</string>
+
+    <string name="exp_hotspot_mobile">移动热点</string>
+
+    <string name="font_monospace">等宽</string>
+
+    <string name="notif_state_muted">已静音</string>
+
+    <string name="color_navy">藏青</string>
+
+    <string name="timing_option_never">从不</string>
+
+    <string name="exp_action_next">下一曲</string>
+
+    <string name="shortcut_empty_title">尚未固定任何应用</string>
+
+    <string name="exempt_empty_no_app_selected">未选择应用。</string>
+
+    <string name="exp_msg_no_clock_pause_action">没有可用的时钟暂停/恢复操作</string>
+
+    <string name="lab_normal_landscape">普通横屏（摄像头在左）</string>
+
+    <string name="dev_not_connected">未连接</string>
+
+    <string name="diag_not_recording">未录屏</string>
+
+    <string name="theme_note_material_you_on">开启 Material You 时不使用。</string>
+
+    <string name="lab_empty_nothing_selected">未选择任何内容。</string>
+
+    <string name="faceid_desc_fingerprint_off">关闭：指纹解锁会直接结束人脸扫描。</string>
+
+    <string name="exp_live_activity_open_app">打开应用</string>
+
+    <string name="notif_action_options">选项</string>
+
+    <string name="color_orange">橙色</string>
+
+    <string name="exp_media_pause">暂停</string>
+
+    <string name="idle_action_pause_switching">暂停小组件切换</string>
+
+    <string name="exp_status_paused_timer">已暂停</string>
+
+    <string name="exp_status_paused_recorder">已暂停 • </string>
+
+    <string name="theme_material_colour_hint">选择一种 Material 配色，整个应用的色调都由它生成。</string>
+
+    <string name="lab_step_picker_closes">选择器关闭，岛屿收起</string>
+
+    <string name="lab_pill_left">药丸：左侧</string>
+
+    <string name="lab_pill_middle">药丸：中间</string>
+
+    <string name="lab_pill_right">药丸：右侧</string>
+
+    <string name="color_pink">粉色</string>
+
+    <string name="exp_media_play">播放</string>
+
+    <string name="lab_action_play">播放（转到横屏时开始）</string>
+
+    <string name="faceid_desc_fingerprint_scan_play">用指纹解锁手机或应用锁提示时，播放指纹扫描动画。 </string>
+
+    <string name="faceid_desc_face_scan_app_lock">用你的人脸解锁应用锁提示时播放同样的扫描，条件是手机处于 </string>
+
+    <string name="exp_battery_plugged_in">已接电源</string>
+
+    <string name="font_poppins">Poppins</string>
+
+    <string name="orient_portrait">竖屏</string>
+
+    <string name="exp_battery_power_saver_active">省电模式已开启</string>
+
+    <string name="exp_action_previous">上一曲</string>
+
+    <string name="color_purple">紫色</string>
+
+    <string name="diag_action_record_log">记录诊断日志</string>
+
+    <string name="exempt_action_remove">移除</string>
+
+    <string name="exp_action_reset">重置</string>
+
+    <string name="idle_action_resume_switching">恢复小组件切换</string>
+
+    <string name="lab_reverse_landscape">反向横屏（摄像头在右）</string>
+
+    <string name="island_status_ringing">正在响铃...</string>
+
+    <string name="font_round_geometric_sans">圆润的几何无衬线字体</string>
+
+    <string name="exp_battery_running_on_battery">正在使用电池</string>
+
+    <string name="lab_step_sibling_picker_away">同应用兄弟项：选择器避开摄像头打开</string>
+
+    <string name="exp_action_save">保存</string>
+
+    <string name="exp_screen_recording">录屏</string>
+
+    <string name="exempt_action_search_apps">搜索应用</string>
+
+    <string name="lab_step_second_app_bubble_merge">第二个应用再次：气泡合并</string>
+
+    <string name="lab_step_second_app_slide_merge">第二个应用：副挖孔，滑动合并</string>
+
+    <string name="picker_title_pinned_apps">选择固定应用</string>
+
+    <string name="exempt_action_select_apps">选择应用</string>
+
+    <string name="custom_selected">已选择</string>
+
+    <string name="exp_action_send_reply">发送回复</string>
+
+    <string name="font_serif">衬线</string>
+
+    <string name="pos_item_shadow">阴影</string>
+
+    <string name="exp_hotspot_sharing_mobile_data">正在共享移动数据</string>
+
+    <string name="island_shell_state">ShellState</string>
+
+    <string name="lab_step_short_event_waits">短事件在实时卡片后等待（不弹窗）</string>
+
+    <string name="exp_action_show_more">展开</string>
+
+    <string name="pos_item_size_and_position">大小与位置</string>
+
+    <string name="color_slate">石板灰</string>
+
+    <string name="dev_island_diagnostic_logs">智能岛诊断日志</string>
+
+    <string name="exp_music_song">歌曲</string>
+
+    <string name="lab_status_starting">启动中</string>
+
+    <string name="exempt_option_static_island">静态岛屿</string>
+
+    <string name="exp_action_stop">停止</string>
+
+    <string name="exp_stopwatch">秒表</string>
+
+    <string name="exp_status_stopwatch_active">秒表运行中</string>
+
+    <string name="gesture_swipe_down">下滑</string>
+
+    <string name="gesture_swipe_left">左滑</string>
+
+    <string name="gesture_swipe_right">右滑</string>
+
+    <string name="gesture_swipe_up">上滑</string>
+
+    <string name="gesture_desc_swipe_disabled">收起状态的药丸上已禁用滑动操作。点按仍可展开药丸。</string>
+
+    <string name="font_system">系统</string>
+
+    <string name="theme_wallpaper_colours_note">从壁纸取色，而不是使用下方的强调色。</string>
+
+    <string name="shortcut_empty_hint">点按此处选择要固定到岛屿启动器的应用。</string>
+
+    <string name="color_teal">青色</string>
+
+    <string name="lab_desc_island_not_ready">岛屿尚未就绪，请重新打开应用。</string>
+
+    <string name="exempt_desc_island_off_in_landscape">以下任一应用打开时，横屏下完全关闭智能岛。</string>
+
+    <string name="diag_log_persistence_note">应用重启或被结束后，日志仍会继续记录。</string>
+
+    <string name="font_phone_serif">手机自带的衬线字体</string>
+
+    <string name="diag_report_contents_note">报告包含设备信息、权限状态、你的设置、已录制的 </string>
+
+    <string name="lab_step_third_app_cutout">第三个应用：第三挖孔</string>
+
+    <string name="exp_msg_time_up">时间到！</string>
+
+    <string name="island_item_timer">计时器</string>
+
+    <string name="exp_status_timer_active">计时器运行中</string>
+
+    <string name="exp_timer_expanded">TimerExpanded</string>
+
+    <string name="exp_flashlight_torch_active">手电筒已开启</string>
+
+    <string name="exp_live_activity_tracking_real_time">实时追踪</string>
+
+    <string name="theme_glass_panels_note">半透明玻璃面板，柔和色彩背景配发光边缘。关闭后是扁平的 Material 风格。</string>
+
+    <string name="exp_flashlight_turn_off">关闭</string>
+
+    <string name="island_item_turn_direction">转向</string>
+
+    <string name="event_action_turn_on">开启</string>
+
+    <string name="diag_missed_call_hint">打开此开关，然后复现漏掉的 WhatsApp 或 VoIP 通话。 </string>
+
+    <string name="exp_nav_guidance">逐步导航指引</string>
+
+    <string name="exp_battery_unplugged">未接电源</string>
+
+    <string name="shortcut_slots_hint">岛屿药丸上最多 8 个位置。在岛内把一个应用拖到另一个应用上，可创建最多容纳 4 个应用的文件夹。</string>
+
+    <string name="event_vpn_location_hint">VPN：需要开启位置权限的网络检查</string>
+
+    <string name="theme_vibrant_colours">鲜艳配色</string>
+
+    <string name="color_violet">紫色</string>
+
+    <string name="lab_desc_waiting_for_landscape">等待横屏。请旋转手机。</string>
+
+    <string name="exempt_desc_off_or_static">这些应用打开时，岛屿要么处于关闭状态（隐藏、无弹窗、无手势），要么保持静止（收起的岛屿留在原位，但不响应任何操作）。</string>
+
+    <string name="event_wifi_permission_hint">Wi-Fi：授予位置权限以显示网络名称</string>
+
+    <string name="event_wifi_location_hint">Wi-Fi：开启定位服务以显示网络名称</string>
+
+    <string name="pos_desc_size_and_position">宽度、高度、偏移量和圆角半径</string>
+
+    <string name="idle_weather_wind">风</string>
+
+    <string name="font_phone_own">手机自带字体</string>
+
+    <string name="color_zinc">锌灰</string>
+
+    <string name="faceid_desc_face_scan_log_shizuku">已解锁。信息读取自系统日志，因此需要 Shizuku。它不依赖锁屏上的 Face ID 开关。</string>
+
+    <string name="backup_mime_json">application/json</string>
+
+    <string name="island_media_en_pause">已暂停</string>
+
+    <string name="diag_report_logcat_note">事件和应用日志。其中可能包含相关应用的通知标题， </string>
+
+    <string name="diag_share_warning_note">已记录，分享前请先检查。</string>
+
+    <string name="font_sans_serif">sans-serif</string>
+
+    <string name="mime_plain">text/plain</string>
+
+    <string name="backup_date_pattern_readable">yyyy-MM-dd HH:mm</string>
+
+    <string name="date_pattern_filename">yyyyMMdd_HHmmss</string>
+
+    <string name="service_app_unavailable">应用已不可用</string>
+
+    <string name="service_lmo_freeform_missing">此设备未安装 LMO Freeform。</string>
+
+    <string name="service_cannot_open">无法打开 </string>
+
+    <string name="service_floating_window_needs_android7">悬浮窗需要 Android 7 及以上版本。</string>
+
+    <string name="service_island_active">智能岛正在运行</string>
+
+    <string name="service_tap_to_open">点按打开智能岛</string>
+
+    <string name="service_opening_hotspot_settings">正在打开热点设置…</string>
+
+    <string name="service_flashlight_on">手电筒已打开</string>
+
+    <string name="color_sky">天蓝</string>
+
 <string name="ev_001_label">充电器已接入（显示简短卡片）</string>
+
     <string name="ev_001_short">已接入</string>
+
     <string name="ev_002_label">充电器已断开</string>
+
     <string name="ev_002_short">未接入</string>
+
     <string name="ev_003_label">电量已充满</string>
+
     <string name="ev_003_short">满电</string>
+
     <string name="ev_004_label">电量偏低</string>
+
     <string name="ev_004_short">低电量</string>
+
     <string name="ev_005_label">省电模式已开启</string>
+
     <string name="ev_005_short">省电</string>
+
     <string name="ev_006_label">已连接 Wi-Fi（显示网络名称）</string>
+
     <string name="ev_006_short">Wi-Fi</string>
+
     <string name="ev_007_label">VPN 已连接（显示所在位置）</string>
+
     <string name="ev_007_short">VPN</string>
+
     <string name="ev_008_label">Wi-Fi 已断开</string>
+
     <string name="ev_008_short">Wi-Fi 断开</string>
+
     <string name="ev_009_label">VPN 已断开（流量不再受保护）</string>
+
     <string name="ev_009_short">VPN 断开</string>
+
     <string name="ev_010_label">蓝牙已连接</string>
+
     <string name="ev_010_short">蓝牙</string>
+
     <string name="ev_011_label">USB 设备已接入</string>
+
     <string name="ev_011_short">USB 接入</string>
+
     <string name="ev_012_label">USB 设备已断开</string>
+
     <string name="ev_012_short">USB 断开</string>
+
     <string name="ev_013_label">有线耳机已接入</string>
+
     <string name="ev_013_short">耳机接入</string>
+
     <string name="ev_014_label">有线耳机已断开</string>
+
     <string name="ev_014_short">耳机断开</string>
+
     <string name="ev_015_label">个人热点已开启</string>
+
     <string name="ev_015_short">热点</string>
+
     <string name="ev_016_label">来电与进行中的通话</string>
+
     <string name="ev_016_short">通话</string>
+
     <string name="ev_017_label">音乐播放</string>
+
     <string name="ev_017_short">音乐</string>
+
     <string name="ev_018_label">应用通知</string>
+
     <string name="ev_018_short">通知</string>
+
     <string name="ev_019_label">导航运行时显示当前转向和路线信息</string>
+
     <string name="ev_019_short">导航</string>
+
     <string name="ev_020_label">实时活动，如正在进行的音乐播放、计时器等动态</string>
+
     <string name="ev_020_short">实时</string>
+
     <string name="ev_021_label">文件下载开始或完成时显示</string>
+
     <string name="ev_021_short">下载</string>
+
     <string name="ev_022_label">文件上传开始或完成时显示</string>
+
     <string name="ev_022_short">上传</string>
+
     <string name="ev_023_label">备份和恢复应用数据时显示</string>
+
     <string name="ev_023_short">备份</string>
+
     <string name="ev_024_label">复制或移动文件时显示</string>
+
     <string name="ev_024_short">复制/移动</string>
+
     <string name="ev_025_label">删除文件时显示</string>
+
     <string name="ev_025_short">删除</string>
+
     <string name="ev_026_label">安装或更新应用时显示</string>
+
     <string name="ev_026_short">安装</string>
+
     <string name="ev_027_label">手电筒打开或关闭时显示</string>
+
     <string name="ev_027_short">手电筒</string>
+
     <string name="ev_028_label">录屏</string>
+
     <string name="ev_028_short">录屏</string>
+
     <string name="ev_029_label">录音</string>
+
     <string name="ev_029_short">录音</string>
+
     <string name="ev_030_label">计时器</string>
+
     <string name="ev_030_short">计时器</string>
+
     <string name="ev_031_label">秒表</string>
+
     <string name="ev_031_short">秒表</string>
+
     <string name="ev_032_label">面容 ID 识别（面容解锁动画）</string>
+
     <string name="ev_032_short">面容 ID</string>
+
     <string name="ev_grp_Power">电源</string>
+
     <string name="ev_grp_Connectivity">连接</string>
+
     <string name="ev_grp_Activities">活动</string>
-    <string name="mi_001">快速预设</string>
-    <string name="mi_002">一键套用常见摄像头挖孔的布局</string>
-    <string name="mi_003">%1$d/%2$d 已开启</string>
+
+    <string name="preset_title_quick">快速预设</string>
+
+    <string name="preset_note_one_tap_layouts">一键套用常见摄像头挖孔的布局</string>
+
+    <string name="preset_count_enabled">%1$d/%2$d 已开启</string>
+
+    <string name="faceid_note_last_unlock">日志中最近一次解锁：%1$s</string>
+
+    <string name="wx_sunny">晴</string>
+
+    <string name="wx_clear">晴朗</string>
+
+    <string name="wx_mostly_sunny">大部晴朗</string>
+
+    <string name="wx_mostly_clear">大部晴朗</string>
+
+    <string name="wx_partly_cloudy">局部多云</string>
+
+    <string name="wx_overcast">阴</string>
+
+    <string name="wx_foggy">有雾</string>
+
+    <string name="wx_drizzle">毛毛雨</string>
+
+    <string name="wx_freezing_drizzle">冻毛毛雨</string>
+
+    <string name="wx_light_rain">小雨</string>
+
+    <string name="wx_rainy">有雨</string>
+
+    <string name="wx_heavy_rain">大雨</string>
+
+    <string name="wx_freezing_rain">冻雨</string>
+
+    <string name="wx_light_snow">小雪</string>
+
+    <string name="wx_snowy">有雪</string>
+
+    <string name="wx_heavy_snow">大雪</string>
+
+    <string name="wx_snow_grains">米雪</string>
+
+    <string name="wx_light_showers">小阵雨</string>
+
+    <string name="wx_showers">阵雨</string>
+
+    <string name="wx_heavy_showers">强阵雨</string>
+
+    <string name="wx_snow_showers">阵雪</string>
+
+    <string name="wx_thunderstorm">雷阵雨</string>
+
+    <string name="wx_thunderstorm_hail">雷阵雨伴冰雹</string>
+
+    <string name="wx_cloudy">多云</string>
+
+    <string name="wx_stat_high_low">最高 / 最低</string>
+
+    <string name="wx_stat_rain_chance">降雨概率</string>
+
+    <string name="wx_stat_humidity">湿度</string>
+
+    <string name="wx_stat_uv_index">紫外线指数</string>
+
+    <string name="wx_stat_sun">日出日落</string>
+
+    <string name="wx_stat_air_quality">空气质量</string>
+
+    <string name="wx_uv_low">低</string>
+
+    <string name="wx_uv_moderate">中等</string>
+
+    <string name="wx_uv_high">高</string>
+
+    <string name="wx_uv_very_high">很高</string>
+
+    <string name="wx_uv_extreme">极高</string>
+
+    <string name="wx_aqi_good">优</string>
+
+    <string name="wx_aqi_moderate">良</string>
+
+    <string name="wx_aqi_poor">轻度污染</string>
+
+    <string name="wx_aqi_unhealthy">中度污染</string>
+
+    <string name="wx_aqi_very_bad">重度污染</string>
+
+    <string name="wx_aqi_hazardous">严重污染</string>
+
+    <string name="dnd_dnd">勿扰模式</string>
+
+    <string name="dnd_total_silence">完全静音</string>
+
+    <string name="dnd_alarms_only">仅闹钟</string>
+
+    <string name="dnd_bedtime">就寝</string>
+
+    <string name="dnd_driving">驾驶</string>
+
+    <string name="dnd_theater">剧场</string>
+
+    <string name="dnd_gaming">游戏</string>
+
+    <string name="dnd_work">工作</string>
+
+    <string name="dnd_schedule">日程</string>
+
+    <string name="dnd_custom">模式</string>
+
+    <string name="dnd_detail_mode_on">模式已开启</string>
+
+    <string name="dnd_detail_nothing">不会有任何通知打扰</string>
+
+    <string name="dnd_detail_alarms_only">只有闹钟可以打扰</string>
+
+    <string name="dnd_detail_priority_only">只有高优先级通知可以打扰</string>
+
+    <string name="tr_downloading">正在下载</string>
+
+    <string name="tr_downloading_file">正在下载文件</string>
+
+    <string name="tr_uploading">正在上传</string>
+
+    <string name="tr_uploading_file">正在上传文件</string>
+
+    <string name="tr_backing_up">正在备份</string>
+
+    <string name="tr_backing_up_file">正在备份</string>
+
+    <string name="tr_copying">正在复制</string>
+
+    <string name="tr_copying_files">正在复制文件</string>
+
+    <string name="tr_deleting">正在删除</string>
+
+    <string name="tr_deleting_files">正在删除文件</string>
+
+    <string name="tr_installing">正在安装</string>
+
+    <string name="tr_installing_app">正在安装应用</string>
+
+    <string name="tr_paused">已暂停</string>
+
+    <string name="tr_waiting">等待中</string>
+
+    <string name="tr_failed">失败</string>
+
+    <string name="tr_done">已完成</string>
+
+    <string name="tr_timer">计时器</string>
+
+    <string name="tr_time_up">时间到</string>
+
+    <string name="tr_running">进行中</string>
+
+    <string name="tr_pause">暂停</string>
+
+    <string name="tr_resume">继续</string>
+
+    <string name="tr_add_minute">+1 分钟</string>
+
+    <string name="tr_stop">停止</string>
+
+    <string name="unlock_face">人脸</string>
+
+    <string name="unlock_fingerprint">指纹</string>
+
+    <string name="unlock_credential">密码 / 图案 / PIN</string>
+    <string name="color_red">红色</string>
 </resources>

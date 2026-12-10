@@ -104,7 +104,7 @@ fun OverlayIsland(
                 if (notif.mode == com.agupta07505.smartisland.model.IslandMode.Notification) {
                     notif.copy(
                         title = notif.appName,
-                        text = context.getString(R.string.u_072),
+                        text = context.getString(R.string.island_contents_hidden),
                         actionIntents = emptyList(),
                         media = emptyList()
                     )

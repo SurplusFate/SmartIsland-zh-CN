@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.model
 
+import com.agupta07505.smartisland.R
+
 import java.util.Locale
 import org.json.JSONArray
 import org.json.JSONObject
@@ -126,7 +128,14 @@ sealed interface WeatherSlotFace {
 
 data class WeatherSlots(val left: WeatherSlotFace, val right: WeatherSlotFace)
 
-data class WeatherStat(val label: String, val value: String)
+data class WeatherStat(
+    val label: String,
+    val value: String,
+    /** Localised label as a string resource id; 0 when [label] holds the final text. */
+    val labelRes: Int = 0,
+    /** Localised grade word that follows [value] (e.g. "High" for the UV index); 0 when there is none. */
+    val valueSuffixRes: Int = 0
+)
 
 /** Turns the weather service's answers into a [WeatherSnapshot]. */
 object WeatherParser {
@@ -285,13 +294,13 @@ object WeatherDisplay {
 
     fun stat(id: String, x: WeatherExtras, fahrenheit: Boolean, is24: Boolean): WeatherStat? = when (id) {
         WeatherReadouts.HIGH_LOW ->
-            WeatherStat("High / Low", IdleWidgets.displayTemp(x.highC, fahrenheit) + " / " + IdleWidgets.displayTemp(x.lowC, fahrenheit))
-        WeatherReadouts.RAIN -> WeatherStat("Rain chance", "${x.rainChancePct}%")
-        WeatherReadouts.HUMIDITY -> WeatherStat("Humidity", "${x.humidityPct}%")
-        WeatherReadouts.UV -> WeatherStat("UV index", "${Math.round(x.uvIndex)} ${uvLabel(x.uvIndex)}")
+            WeatherStat("", IdleWidgets.displayTemp(x.highC, fahrenheit) + " / " + IdleWidgets.displayTemp(x.lowC, fahrenheit), R.string.wx_stat_high_low)
+        WeatherReadouts.RAIN -> WeatherStat("", "${x.rainChancePct}%", R.string.wx_stat_rain_chance)
+        WeatherReadouts.HUMIDITY -> WeatherStat("", "${x.humidityPct}%", R.string.wx_stat_humidity)
+        WeatherReadouts.UV -> WeatherStat("", "${Math.round(x.uvIndex)}", R.string.wx_stat_uv_index, uvLabelRes(x.uvIndex))
         WeatherReadouts.SUN ->
-            WeatherStat("Sun", "\u2191" + clockText(x.sunriseSec, x.utcOffsetSec, is24) + " \u2193" + clockText(x.sunsetSec, x.utcOffsetSec, is24))
-        WeatherReadouts.AQI -> WeatherStat("Air quality", "${x.aqi} ${aqiLabel(x.aqi)}")
+            WeatherStat("", "\u2191" + clockText(x.sunriseSec, x.utcOffsetSec, is24) + " \u2193" + clockText(x.sunsetSec, x.utcOffsetSec, is24), R.string.wx_stat_sun)
+        WeatherReadouts.AQI -> WeatherStat("", "${x.aqi}", R.string.wx_stat_air_quality, aqiLabelRes(x.aqi))
         else -> null
     }
 
@@ -303,6 +312,14 @@ object WeatherDisplay {
         else -> "Extreme"
     }
 
+    fun uvLabelRes(uv: Float): Int = when (Math.round(uv)) {
+        in Int.MIN_VALUE..2 -> R.string.wx_uv_low
+        in 3..5 -> R.string.wx_uv_moderate
+        in 6..7 -> R.string.wx_uv_high
+        in 8..10 -> R.string.wx_uv_very_high
+        else -> R.string.wx_uv_extreme
+    }
+
     fun aqiLabel(aqi: Int): String = when {
         aqi <= 50 -> "Good"
         aqi <= 100 -> "Moderate"
@@ -310,6 +327,15 @@ object WeatherDisplay {
         aqi <= 200 -> "Unhealthy"
         aqi <= 300 -> "Very bad"
         else -> "Hazardous"
+    }
+
+    fun aqiLabelRes(aqi: Int): Int = when {
+        aqi <= 50 -> R.string.wx_aqi_good
+        aqi <= 100 -> R.string.wx_aqi_moderate
+        aqi <= 150 -> R.string.wx_aqi_poor
+        aqi <= 200 -> R.string.wx_aqi_unhealthy
+        aqi <= 300 -> R.string.wx_aqi_very_bad
+        else -> R.string.wx_aqi_hazardous
     }
 
     fun upcomingHours(x: WeatherExtras, nowMs: Long, count: Int = HOURLY_SHOWN): List<HourPoint> =

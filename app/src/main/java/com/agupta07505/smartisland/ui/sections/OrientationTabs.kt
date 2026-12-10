@@ -28,8 +28,8 @@ import com.agupta07505.smartisland.R
 
 /** Which orientation profile the Home and Position tabs are editing. */
 enum class OrientationTab(val labelRes: Int) {
-    Portrait(R.string.u_212),
-    Landscape(R.string.u_145)
+    Portrait(R.string.orient_portrait),
+    Landscape(R.string.orient_landscape)
 }
 
 /** Segmented Portrait / Landscape switch shown at the top of the Home and Position tabs. */

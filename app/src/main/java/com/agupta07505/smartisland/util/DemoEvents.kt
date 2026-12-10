@@ -107,7 +107,7 @@ object DemoEvents {
         val pi = noop(context)
         fun button(title: String) = IslandNotificationAction(title = title, pendingIntent = pi)
         fun battery(category: String, title: String, text: String) = IslandNotification(
-            key = key, packageName = "com.android.systemui", appName = context.getString(R.string.de_001),
+            key = key, packageName = "com.android.systemui", appName = context.getString(R.string.demo_app_system),
             title = title, text = text, category = category, mode = IslandMode.Battery, timeMillis = now
         )
         fun transfer(
@@ -120,148 +120,148 @@ object DemoEvents {
         )
 
         return when (event) {
-            IslandEvent.PLUGGED_IN -> battery("battery_plugged_in", context.getString(R.string.de_002), "78%")
-            IslandEvent.PLUGGED_OUT -> battery("battery_plugged_out", context.getString(R.string.de_003), "78%")
-            IslandEvent.FULLY_CHARGED -> battery("battery_full", context.getString(R.string.de_004), "100%")
-            IslandEvent.LOW_BATTERY -> battery("battery_low", context.getString(R.string.de_005), "15%")
-            IslandEvent.BATTERY_SAVER -> battery("battery_saver", context.getString(R.string.de_006), "18%")
+            IslandEvent.PLUGGED_IN -> battery("battery_plugged_in", context.getString(R.string.demo_battery_state_plugged_in), "78%")
+            IslandEvent.PLUGGED_OUT -> battery("battery_plugged_out", context.getString(R.string.demo_battery_state_unplugged), "78%")
+            IslandEvent.FULLY_CHARGED -> battery("battery_full", context.getString(R.string.demo_battery_state_fully_charged), "100%")
+            IslandEvent.LOW_BATTERY -> battery("battery_low", context.getString(R.string.demo_battery_state_low), "15%")
+            IslandEvent.BATTERY_SAVER -> battery("battery_saver", context.getString(R.string.demo_battery_state_saver), "18%")
 
             IslandEvent.WIFI -> IslandNotification(
                 key = key, packageName = "com.android.systemui", appName = "Wi-Fi",
-                title = context.getString(R.string.de_007), text = context.getString(R.string.de_008), category = "wifi",
+                title = context.getString(R.string.demo_wifi_network_name), text = context.getString(R.string.demo_usb_status_connected), category = "wifi",
                 mode = IslandMode.Bluetooth, timeMillis = now
             )
             IslandEvent.VPN -> IslandNotification(
                 key = key, packageName = "com.android.systemui", appName = "VPN",
-                title = context.getString(R.string.de_009), text = context.getString(R.string.de_010), category = "vpn",
+                title = context.getString(R.string.demo_vpn_status_connected), text = context.getString(R.string.demo_vpn_location), category = "vpn",
                 mode = IslandMode.Bluetooth, timeMillis = now
             )
             IslandEvent.WIFI_DISCONNECTED -> IslandNotification(
                 key = key, packageName = "com.android.systemui", appName = "Wi-Fi",
-                title = context.getString(R.string.de_011), text = context.getString(R.string.de_012), category = "wifi_disconnected",
+                title = context.getString(R.string.demo_wifi_network_name), text = context.getString(R.string.demo_usb_status_disconnected), category = "wifi_disconnected",
                 mode = IslandMode.Bluetooth, timeMillis = now
             )
             IslandEvent.VPN_DISCONNECTED -> IslandNotification(
                 key = key, packageName = "com.android.systemui", appName = "VPN",
-                title = context.getString(R.string.de_013), text = context.getString(R.string.de_014), category = "vpn_disconnected",
+                title = context.getString(R.string.demo_vpn_status_disconnected), text = context.getString(R.string.demo_vpn_note_traffic_unprotected), category = "vpn_disconnected",
                 mode = IslandMode.Bluetooth, timeMillis = now
             )
             IslandEvent.USB_CONNECTED -> IslandNotification(
                 key = key, packageName = "com.android.systemui", appName = "USB",
-                title = context.getString(R.string.de_015), text = context.getString(R.string.de_016), category = "usb_connected",
+                title = context.getString(R.string.demo_usb_device), text = context.getString(R.string.demo_usb_status_connected), category = "usb_connected",
                 mode = IslandMode.Bluetooth, timeMillis = now
             )
             IslandEvent.USB_DISCONNECTED -> IslandNotification(
                 key = key, packageName = "com.android.systemui", appName = "USB",
-                title = context.getString(R.string.de_017), text = context.getString(R.string.de_018), category = "usb_disconnected",
+                title = context.getString(R.string.demo_usb_device), text = context.getString(R.string.demo_usb_status_disconnected), category = "usb_disconnected",
                 mode = IslandMode.Bluetooth, timeMillis = now
             )
             IslandEvent.HEADPHONES_CONNECTED -> IslandNotification(
-                key = key, packageName = "com.android.systemui", appName = context.getString(R.string.de_019),
-                title = context.getString(R.string.de_020), text = context.getString(R.string.de_021), category = "headphones_connected",
+                key = key, packageName = "com.android.systemui", appName = context.getString(R.string.demo_headphone_device),
+                title = context.getString(R.string.demo_headphone_wired), text = context.getString(R.string.demo_usb_status_connected), category = "headphones_connected",
                 mode = IslandMode.Bluetooth, timeMillis = now
             )
             IslandEvent.HEADPHONES_DISCONNECTED -> IslandNotification(
-                key = key, packageName = "com.android.systemui", appName = context.getString(R.string.de_022),
-                title = context.getString(R.string.de_023), text = context.getString(R.string.de_024), category = "headphones_disconnected",
+                key = key, packageName = "com.android.systemui", appName = context.getString(R.string.demo_headphone_device),
+                title = context.getString(R.string.demo_headphone_wired), text = context.getString(R.string.demo_usb_status_disconnected), category = "headphones_disconnected",
                 mode = IslandMode.Bluetooth, timeMillis = now
             )
             IslandEvent.BLUETOOTH -> IslandNotification(
-                key = key, packageName = "com.android.bluetooth", appName = context.getString(R.string.de_025),
-                title = context.getString(R.string.de_026), text = context.getString(R.string.de_027), progress = 82, progressMax = 100,
+                key = key, packageName = "com.android.bluetooth", appName = context.getString(R.string.demo_bluetooth_device),
+                title = context.getString(R.string.demo_bluetooth_wireless_earbuds), text = context.getString(R.string.demo_bluetooth_status_battery), progress = 82, progressMax = 100,
                 mode = IslandMode.Bluetooth, timeMillis = now
             )
             IslandEvent.HOTSPOT -> IslandNotification(
-                key = key, packageName = "com.android.systemui", appName = context.getString(R.string.de_028),
-                title = context.getString(R.string.de_029), text = context.getString(R.string.de_030),
-                actionIntents = listOf(button(context.getString(R.string.de_031))),
+                key = key, packageName = "com.android.systemui", appName = context.getString(R.string.demo_hotspot_device),
+                title = context.getString(R.string.demo_hotspot_state_on), text = context.getString(R.string.demo_hotspot_devices_connected),
+                actionIntents = listOf(button(context.getString(R.string.demo_hotspot_action_turn_off))),
                 mode = IslandMode.Hotspot, timeMillis = now
             )
 
             IslandEvent.CALL -> IslandNotification(
-                key = key, packageName = "com.google.android.dialer", appName = context.getString(R.string.de_032),
-                title = context.getString(R.string.de_033), text = context.getString(R.string.de_034),
-                actionIntents = listOf(button(context.getString(R.string.de_035)), button(context.getString(R.string.de_036))),
+                key = key, packageName = "com.google.android.dialer", appName = context.getString(R.string.demo_call_app_phone),
+                title = context.getString(R.string.demo_call_caller_name), text = context.getString(R.string.demo_call_state_incoming),
+                actionIntents = listOf(button(context.getString(R.string.demo_call_action_decline)), button(context.getString(R.string.demo_call_action_answer))),
                 mode = IslandMode.IncomingCall, timeMillis = now
             )
             IslandEvent.MUSIC -> IslandNotification(
-                key = key, packageName = "com.spotify.music", appName = context.getString(R.string.de_037),
-                title = context.getString(R.string.de_038), text = "M83",
-                actionIntents = listOf(button(context.getString(R.string.de_039)), button(context.getString(R.string.de_040)), button(context.getString(R.string.de_041))),
+                key = key, packageName = "com.spotify.music", appName = context.getString(R.string.demo_music_app),
+                title = context.getString(R.string.demo_music_song_title), text = "M83",
+                actionIntents = listOf(button(context.getString(R.string.demo_music_action_previous)), button(context.getString(R.string.demo_action_pause_timer)), button(context.getString(R.string.gesture_action_next))),
                 mediaPositionMs = 92_000L, mediaDurationMs = 243_000L, mediaIsPlaying = true,
                 mode = IslandMode.Music, timeMillis = now
             )
             IslandEvent.NOTIFICATION -> IslandNotification(
-                key = key, packageName = "com.google.android.apps.messaging", appName = context.getString(R.string.de_042),
-                title = context.getString(R.string.de_043), text = context.getString(R.string.de_044),
-                bigText = context.getString(R.string.de_045),
+                key = key, packageName = "com.google.android.apps.messaging", appName = context.getString(R.string.demo_messages_app),
+                title = context.getString(R.string.demo_messages_sender_name), text = context.getString(R.string.demo_messages_preview),
+                bigText = context.getString(R.string.demo_messages_big_text),
                 mode = IslandMode.Notification, timeMillis = now
             )
             IslandEvent.NAVIGATION -> IslandNotification(
-                key = key, packageName = "com.google.android.apps.maps", appName = context.getString(R.string.de_046),
-                title = context.getString(R.string.de_047), text = context.getString(R.string.de_048),
+                key = key, packageName = "com.google.android.apps.maps", appName = context.getString(R.string.demo_maps_app),
+                title = context.getString(R.string.demo_maps_guidance), text = context.getString(R.string.demo_maps_route_summary),
                 mode = IslandMode.Navigation, timeMillis = now
             )
             IslandEvent.LIVE_ACTIVITY -> IslandNotification(
-                key = key, packageName = "com.demo.delivery", appName = context.getString(R.string.de_049),
-                title = context.getString(R.string.de_050), text = context.getString(R.string.de_051),
+                key = key, packageName = "com.demo.delivery", appName = context.getString(R.string.demo_delivery_app),
+                title = context.getString(R.string.demo_delivery_state_arriving), text = context.getString(R.string.demo_delivery_courier_eta),
                 progress = 60, progressMax = 100,
                 mode = IslandMode.LiveActivity, timeMillis = now
             )
 
             IslandEvent.DOWNLOAD -> transfer(
-                TransferKind.DOWNLOAD, "com.android.chrome", context.getString(R.string.de_052),
-                context.getString(R.string.de_053), "62% • 4.2 MB/s", 62, context.getString(R.string.de_054)
+                TransferKind.DOWNLOAD, "com.android.chrome", context.getString(R.string.demo_chrome_app),
+                context.getString(R.string.demo_download_file_name), "62% • 4.2 MB/s", 62, context.getString(R.string.demo_download_progress_detail)
             )
             IslandEvent.UPLOAD -> transfer(
-                TransferKind.UPLOAD, "com.google.android.apps.photos", context.getString(R.string.de_055),
-                context.getString(R.string.de_056), "35% • 1.8 MB/s", 35, context.getString(R.string.de_057)
+                TransferKind.UPLOAD, "com.google.android.apps.photos", context.getString(R.string.demo_photos_app),
+                context.getString(R.string.demo_upload_state_photos), "35% • 1.8 MB/s", 35, context.getString(R.string.demo_upload_progress_detail)
             )
             IslandEvent.BACKUP -> transfer(
-                TransferKind.BACKUP, "com.whatsapp", context.getString(R.string.de_058),
-                context.getString(R.string.de_059), "48%", 48, ""
+                TransferKind.BACKUP, "com.whatsapp", context.getString(R.string.demo_whatsapp_app),
+                context.getString(R.string.demo_backup_state_chats), "48%", 48, ""
             )
             IslandEvent.FILE_COPY_MOVE -> transfer(
-                TransferKind.COPY_MOVE, "com.google.android.apps.nbu.files", context.getString(R.string.de_060),
-                context.getString(R.string.de_061), "71%", 71, ""
+                TransferKind.COPY_MOVE, "com.google.android.apps.nbu.files", context.getString(R.string.demo_files_app_copy),
+                context.getString(R.string.demo_copy_state_items), "71%", 71, ""
             )
             IslandEvent.FILE_DELETE -> transfer(
-                TransferKind.DELETE, "com.google.android.apps.nbu.files", context.getString(R.string.de_062),
-                context.getString(R.string.de_063), context.getString(R.string.de_064), 0, ""
+                TransferKind.DELETE, "com.google.android.apps.nbu.files", context.getString(R.string.demo_files_app_copy),
+                context.getString(R.string.demo_delete_state_files), context.getString(R.string.demo_state_please_wait), 0, ""
             )
             IslandEvent.APP_INSTALL -> transfer(
-                TransferKind.INSTALL, "com.android.vending", context.getString(R.string.de_065),
-                context.getString(R.string.de_066), "55%", 55, ""
+                TransferKind.INSTALL, "com.android.vending", context.getString(R.string.demo_play_store_app),
+                context.getString(R.string.demo_install_state_app), "55%", 55, ""
             )
 
             IslandEvent.FLASHLIGHT -> IslandNotification(
-                key = key, packageName = "com.android.systemui", appName = context.getString(R.string.de_067),
-                title = context.getString(R.string.de_068), text = context.getString(R.string.de_069),
-                actionIntents = listOf(button(context.getString(R.string.de_070))),
+                key = key, packageName = "com.android.systemui", appName = context.getString(R.string.demo_flashlight_app),
+                title = context.getString(R.string.demo_flashlight_state_on), text = context.getString(R.string.demo_flashlight_hint_tap_to_turn_off),
+                actionIntents = listOf(button(context.getString(R.string.demo_flashlight_action_turn_off))),
                 mode = IslandMode.Flashlight, timeMillis = now
             )
             IslandEvent.SCREEN_RECORDING -> IslandNotification(
-                key = key, packageName = "com.android.systemui", appName = context.getString(R.string.de_071),
-                title = context.getString(R.string.de_072), text = context.getString(R.string.de_073),
-                actionIntents = listOf(button(context.getString(R.string.de_074)), button(context.getString(R.string.de_075))),
+                key = key, packageName = "com.android.systemui", appName = context.getString(R.string.demo_screen_recorder_app),
+                title = context.getString(R.string.demo_screen_recording_state), text = context.getString(R.string.demo_screen_recording_timer),
+                actionIntents = listOf(button(context.getString(R.string.demo_action_pause_timer)), button(context.getString(R.string.faceid_action_stop))),
                 mode = IslandMode.ScreenRecording, timeMillis = now - 12_000L
             )
             IslandEvent.AUDIO_RECORDING -> IslandNotification(
-                key = key, packageName = "com.google.android.apps.recorder", appName = context.getString(R.string.de_076),
-                title = context.getString(R.string.de_077), text = context.getString(R.string.de_078),
-                actionIntents = listOf(button(context.getString(R.string.de_079)), button(context.getString(R.string.de_080))),
+                key = key, packageName = "com.google.android.apps.recorder", appName = context.getString(R.string.demo_recorder_app),
+                title = context.getString(R.string.demo_label_voice_recording), text = context.getString(R.string.demo_state_recording_elapsed),
+                actionIntents = listOf(button(context.getString(R.string.demo_action_pause_timer)), button(context.getString(R.string.faceid_action_stop))),
                 mode = IslandMode.AudioRecording, timeMillis = now - 8_000L
             )
             IslandEvent.TIMER -> IslandNotification(
-                key = key, packageName = "com.google.android.deskclock", appName = context.getString(R.string.de_081),
-                title = context.getString(R.string.de_082), text = "05:00",
-                actionIntents = listOf(button(context.getString(R.string.de_083)), button(context.getString(R.string.de_084))),
+                key = key, packageName = "com.google.android.deskclock", appName = context.getString(R.string.demo_item_clock),
+                title = context.getString(R.string.demo_item_timer), text = "05:00",
+                actionIntents = listOf(button(context.getString(R.string.demo_action_pause_timer)), button(context.getString(R.string.faceid_action_stop))),
                 mode = IslandMode.Timer, timeMillis = now + 300_000L
             )
             IslandEvent.STOPWATCH -> IslandNotification(
-                key = key, packageName = "com.google.android.deskclock", appName = context.getString(R.string.de_085),
-                title = context.getString(R.string.de_086), text = context.getString(R.string.de_087),
-                actionIntents = listOf(button(context.getString(R.string.de_088)), button(context.getString(R.string.de_089)), button(context.getString(R.string.de_090))),
+                key = key, packageName = "com.google.android.deskclock", appName = context.getString(R.string.demo_item_clock),
+                title = context.getString(R.string.demo_item_stopwatch), text = context.getString(R.string.demo_state_running),
+                actionIntents = listOf(button(context.getString(R.string.demo_action_lap)), button(context.getString(R.string.demo_action_pause_timer)), button(context.getString(R.string.demo_action_reset))),
                 mode = IslandMode.Stopwatch, timeMillis = now - 45_000L
             )
 

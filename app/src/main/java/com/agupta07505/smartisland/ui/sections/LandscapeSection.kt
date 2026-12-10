@@ -128,35 +128,35 @@ fun LandscapeSection(
         }
 
         CollapsibleCard(
-            title = stringResource(R.string.ls_001),
+            title = stringResource(R.string.land_section_idle_cutout),
             stateKey = "land_idle",
-            summary = stringResource(R.string.ls_002),
+            summary = stringResource(R.string.land_note_idle_cutout),
             initiallyExpanded = false
         ) {
-            GroupLabel(stringResource(R.string.ls_003))
+            GroupLabel(stringResource(R.string.land_field_position))
             ChoiceRow(
                 options = listOf(
-                    SmartIslandSettings.LANDSCAPE_POSITION_AUTO to stringResource(R.string.ls_004),
-                    SmartIslandSettings.LANDSCAPE_POSITION_LEFT to stringResource(R.string.ls_005),
-                    SmartIslandSettings.LANDSCAPE_POSITION_MIDDLE to stringResource(R.string.ls_006),
-                    SmartIslandSettings.LANDSCAPE_POSITION_RIGHT to stringResource(R.string.ls_007)
+                    SmartIslandSettings.LANDSCAPE_POSITION_AUTO to stringResource(R.string.land_option_camera),
+                    SmartIslandSettings.LANDSCAPE_POSITION_LEFT to stringResource(R.string.land_option_left),
+                    SmartIslandSettings.LANDSCAPE_POSITION_MIDDLE to stringResource(R.string.land_option_middle),
+                    SmartIslandSettings.LANDSCAPE_POSITION_RIGHT to stringResource(R.string.land_option_right)
                 ),
                 selected = settings.landscapeCirclePosition,
                 onSelect = { scope.launch { repository.setLandscapeCirclePosition(it) } }
             )
-            HintText(stringResource(R.string.ls_008))
+            HintText(stringResource(R.string.land_note_camera_placement))
 
             GroupDivider()
-            GroupLabel(stringResource(R.string.ls_009))
+            GroupLabel(stringResource(R.string.land_section_size_and_look))
             SliderSettingItem(
-                label = stringResource(R.string.ls_010),
+                label = stringResource(R.string.land_field_size),
                 value = circleSize,
                 range = SmartIslandSettings.MIN_CIRCLE_SIZE..SmartIslandSettings.MAX_CIRCLE_SIZE,
                 onValueChange = { circleSize = it },
                 onValueChangeFinished = { scope.launch { repository.setLandscapeCircleSize(circleSize) } }
             )
             SliderSettingItem(
-                label = stringResource(R.string.ls_011),
+                label = stringResource(R.string.land_field_opacity),
                 value = circleOpacity * 100f,
                 range = (SmartIslandSettings.MIN_CIRCLE_OPACITY * 100f)..(SmartIslandSettings.MAX_OPACITY * 100f),
                 suffix = "%",
@@ -168,9 +168,9 @@ fun LandscapeSection(
             )
 
             GroupDivider()
-            GroupLabel(stringResource(R.string.ls_012))
+            GroupLabel(stringResource(R.string.land_section_fine_tuning))
             SliderSettingItem(
-                label = stringResource(R.string.ls_013),
+                label = stringResource(R.string.land_field_horizontal_offset),
                 value = circleXAdjust.coerceIn(-landscapeHalfWidthDp, landscapeHalfWidthDp),
                 range = -landscapeHalfWidthDp..landscapeHalfWidthDp,
                 onValueChange = { circleXAdjust = it },
@@ -179,7 +179,7 @@ fun LandscapeSection(
             if (settings.landscapeCirclePosition == SmartIslandSettings.LANDSCAPE_POSITION_AUTO) {
                 // On the camera the height comes from the cutout itself; this only nudges it.
                 SliderSettingItem(
-                    label = stringResource(R.string.ls_014),
+                    label = stringResource(R.string.land_field_vertical_fine_tune),
                     value = circleYAdjust,
                     range = -VERTICAL_TUNE_RANGE_DP..VERTICAL_TUNE_RANGE_DP,
                     onValueChange = { circleYAdjust = it },
@@ -187,7 +187,7 @@ fun LandscapeSection(
                 )
             } else {
                 SliderSettingItem(
-                    label = stringResource(R.string.ls_015),
+                    label = stringResource(R.string.land_field_vertical_offset),
                     value = circleY,
                     range = SmartIslandSettings.MIN_Y_OFFSET..SmartIslandSettings.MAX_LANDSCAPE_Y_OFFSET,
                     onValueChange = { circleY = it },
@@ -201,22 +201,22 @@ fun LandscapeSection(
                     circleY = (landscapeHeightDp / 2f - circleSize / 2f)
                         .coerceIn(SmartIslandSettings.MIN_Y_OFFSET, SmartIslandSettings.MAX_LANDSCAPE_Y_OFFSET)
                     scope.launch { repository.setLandscapeCircleYOffset(circleY) }
-                }) { Text(stringResource(R.string.ls_016)) }
+                }) { Text(stringResource(R.string.land_option_centre_on_side_edge)) }
             }
         }
 
         CollapsibleCard(
-            title = stringResource(R.string.ls_017),
+            title = stringResource(R.string.land_option_cutout_with_content),
             stateKey = "land_content",
-            summary = stringResource(R.string.ls_018),
+            summary = stringResource(R.string.land_note_island_bar),
             initiallyExpanded = false
         ) {
-            GroupLabel(stringResource(R.string.ls_019))
+            GroupLabel(stringResource(R.string.land_field_position))
             ChoiceRow(
                 options = listOf(
-                    SmartIslandSettings.LANDSCAPE_POSITION_LEFT to stringResource(R.string.ls_020),
-                    SmartIslandSettings.LANDSCAPE_POSITION_MIDDLE to stringResource(R.string.ls_021),
-                    SmartIslandSettings.LANDSCAPE_POSITION_RIGHT to stringResource(R.string.ls_022)
+                    SmartIslandSettings.LANDSCAPE_POSITION_LEFT to stringResource(R.string.land_option_left),
+                    SmartIslandSettings.LANDSCAPE_POSITION_MIDDLE to stringResource(R.string.land_option_top_middle),
+                    SmartIslandSettings.LANDSCAPE_POSITION_RIGHT to stringResource(R.string.land_option_right)
                 ),
                 // An older "camera" choice behaves as top middle.
                 selected = settings.landscapePillPosition.takeIf {
@@ -224,19 +224,19 @@ fun LandscapeSection(
                 } ?: SmartIslandSettings.LANDSCAPE_POSITION_MIDDLE,
                 onSelect = { scope.launch { repository.setLandscapePillPosition(it) } }
             )
-            HintText(stringResource(R.string.ls_023))
+            HintText(stringResource(R.string.land_note_bar_card_placement))
 
             GroupDivider()
-            GroupLabel(stringResource(R.string.ls_024))
+            GroupLabel(stringResource(R.string.land_field_size))
             SliderSettingItem(
-                label = stringResource(R.string.ls_025),
+                label = stringResource(R.string.land_field_bar_width),
                 value = pillWidth,
                 range = SmartIslandSettings.MIN_WIDTH..SmartIslandSettings.MAX_WIDTH,
                 onValueChange = { pillWidth = it },
                 onValueChangeFinished = { scope.launch { repository.setLandscapePillGeometry(pillWidth, settings.landscapeHeight, settings.landscapeXOffset, settings.landscapeYOffset) } }
             )
             SliderSettingItem(
-                label = stringResource(R.string.ls_026),
+                label = stringResource(R.string.land_field_bar_height),
                 value = pillHeight,
                 range = SmartIslandSettings.MIN_HEIGHT..SmartIslandSettings.MAX_HEIGHT,
                 onValueChange = { pillHeight = it },
@@ -244,14 +244,14 @@ fun LandscapeSection(
             )
 
             GroupDivider()
-            GroupLabel(stringResource(R.string.ls_027))
-            HintText(stringResource(R.string.ls_028))
+            GroupLabel(stringResource(R.string.land_field_bar_size_with_card))
+            HintText(stringResource(R.string.land_note_bar_pill_width))
             Row(
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Text(stringResource(R.string.ls_029), modifier = Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.land_option_same_size_as_idle_cutout), modifier = Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
                 Switch(
                     checked = settings.contentPillSameAsIdleLandscape,
                     onCheckedChange = { scope.launch { repository.setContentPillSameAsIdle(true, it) } }
@@ -259,7 +259,7 @@ fun LandscapeSection(
             }
             if (!settings.contentPillSameAsIdleLandscape) {
                 SliderSettingItem(
-                    label = stringResource(R.string.ls_030),
+                    label = stringResource(R.string.land_option_bar_cutout_width_with_content),
                     value = contentPercent,
                     range = SmartIslandSettings.MIN_CONTENT_PILL_PERCENT..SmartIslandSettings.MAX_CONTENT_PILL_PERCENT,
                     suffix = "%",
@@ -270,16 +270,16 @@ fun LandscapeSection(
             }
 
             GroupDivider()
-            GroupLabel(stringResource(R.string.ls_031))
+            GroupLabel(stringResource(R.string.land_section_fine_tuning))
             SliderSettingItem(
-                label = stringResource(R.string.ls_032),
+                label = stringResource(R.string.land_field_horizontal_offset),
                 value = pillX.coerceIn(-landscapeHalfWidthDp, landscapeHalfWidthDp),
                 range = -landscapeHalfWidthDp..landscapeHalfWidthDp,
                 onValueChange = { pillX = it },
                 onValueChangeFinished = { scope.launch { repository.setLandscapePillGeometry(settings.landscapeWidth, settings.landscapeHeight, pillX, settings.landscapeYOffset) } }
             )
             SliderSettingItem(
-                label = stringResource(R.string.ls_033),
+                label = stringResource(R.string.land_field_vertical_offset),
                 value = pillY,
                 range = SmartIslandSettings.MIN_Y_OFFSET..SmartIslandSettings.MAX_LANDSCAPE_Y_OFFSET,
                 onValueChange = { pillY = it },
@@ -292,13 +292,13 @@ fun LandscapeSection(
                     pillY = (landscapeHeightDp / 2f - settings.landscapeHeight / 2f)
                         .coerceIn(SmartIslandSettings.MIN_Y_OFFSET, SmartIslandSettings.MAX_LANDSCAPE_Y_OFFSET)
                     scope.launch { repository.setLandscapePillGeometry(settings.landscapeWidth, settings.landscapeHeight, settings.landscapeXOffset, pillY) }
-                }) { Text(stringResource(R.string.ls_034)) }
+                }) { Text(stringResource(R.string.land_option_centre_on_side_edge)) }
             }
 
             GroupDivider()
-            GroupLabel(stringResource(R.string.ls_035))
+            GroupLabel(stringResource(R.string.land_section_bar_look))
             SliderSettingItem(
-                label = stringResource(R.string.ls_036),
+                label = stringResource(R.string.land_field_opacity),
                 value = pillOpacity * 100f,
                 range = (SmartIslandSettings.MIN_OPACITY * 100f)..(SmartIslandSettings.MAX_OPACITY * 100f),
                 suffix = "%",
@@ -311,9 +311,9 @@ fun LandscapeSection(
         }
 
         CollapsibleCard(
-            title = stringResource(R.string.ls_037),
+            title = stringResource(R.string.land_section_exempt_apps),
             stateKey = "land_exempt_apps",
-            summary = stringResource(R.string.ls_038),
+            summary = stringResource(R.string.land_note_exempt_apps),
             initiallyExpanded = false
         ) {
             ExemptAppsCard(settings = settings, repository = repository, landscape = true)

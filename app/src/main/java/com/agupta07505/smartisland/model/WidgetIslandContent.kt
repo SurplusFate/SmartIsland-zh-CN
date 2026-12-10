@@ -7,6 +7,7 @@
 
 package com.agupta07505.smartisland.model
 
+import com.agupta07505.smartisland.R
 import java.util.Locale
 
 /**
@@ -130,7 +131,38 @@ object WidgetIslandContent {
         }
     }
 
-    /** Name of a WMO weather code. Open-Meteo reports only the code, so these are the standard WMO names. */
+    /**
+     * Name of a WMO weather code. Open-Meteo reports only the code, so these are the standard WMO names.
+     *
+     * Returns a string resource id so the name can be localised; the UI layer resolves it with
+     * stringResource(). [weatherName] still returns the English text for callers outside a Compose scope.
+     */
+    fun weatherNameRes(code: Int, isDay: Boolean): Int = when (code) {
+        0 -> if (isDay) R.string.wx_sunny else R.string.wx_clear
+        1 -> if (isDay) R.string.wx_mostly_sunny else R.string.wx_mostly_clear
+        2 -> R.string.wx_partly_cloudy
+        3 -> R.string.wx_overcast
+        45, 48 -> R.string.wx_foggy
+        51, 53, 55 -> R.string.wx_drizzle
+        56, 57 -> R.string.wx_freezing_drizzle
+        61 -> R.string.wx_light_rain
+        63 -> R.string.wx_rainy
+        65 -> R.string.wx_heavy_rain
+        66, 67 -> R.string.wx_freezing_rain
+        71 -> R.string.wx_light_snow
+        73 -> R.string.wx_snowy
+        75 -> R.string.wx_heavy_snow
+        77 -> R.string.wx_snow_grains
+        80 -> R.string.wx_light_showers
+        81 -> R.string.wx_showers
+        82 -> R.string.wx_heavy_showers
+        85, 86 -> R.string.wx_snow_showers
+        95 -> R.string.wx_thunderstorm
+        96, 99 -> R.string.wx_thunderstorm_hail
+        else -> R.string.wx_cloudy
+    }
+
+    /** English name of a WMO weather code. [weatherNameRes] is the localised version. */
     fun weatherName(code: Int, isDay: Boolean): String = when (code) {
         0 -> if (isDay) "Sunny" else "Clear"
         1 -> if (isDay) "Mostly sunny" else "Mostly clear"

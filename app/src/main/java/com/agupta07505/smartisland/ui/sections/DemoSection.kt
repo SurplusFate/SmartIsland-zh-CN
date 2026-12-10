@@ -79,17 +79,17 @@ fun DemoSection(
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    text = stringResource(R.string.ds_001),
+                    text = stringResource(R.string.demo_title_sample_cards),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = when {
-                        notificationRepository == null -> stringResource(R.string.ds_002)
-                        !settings.enabled -> stringResource(R.string.ds_003)
-                        else -> stringResource(R.string.ds_004) +
-                            stringResource(R.string.ds_005)
+                        notificationRepository == null -> stringResource(R.string.demo_note_island_not_ready)
+                        !settings.enabled -> stringResource(R.string.demo_note_island_off)
+                        else -> stringResource(R.string.demo_note_show_puts_card) +
+                            stringResource(R.string.demo_note_cards_stay)
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -100,7 +100,7 @@ fun DemoSection(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = stringResource(R.string.ds_006),
+                        text = stringResource(R.string.demo_action_open_expanded),
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -115,7 +115,7 @@ fun DemoSection(
                 ) {
                     Icon(Icons.Rounded.ClearAll, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text(if (showingKeys.isEmpty()) stringResource(R.string.ds_007) else "Clear all demo cards (${showingKeys.size})")
+                    Text(if (showingKeys.isEmpty()) stringResource(R.string.demo_state_no_cards) else "Clear all demo cards (${showingKeys.size})")
                 }
             }
         }
@@ -126,7 +126,7 @@ fun DemoSection(
             CollapsibleCard(
                 title = stringResource(events.first().groupRes),
                 stateKey = "demo_group_$group",
-                summary = if (showingCount > 0) "$showingCount ${stringResource(R.string.ds_008)}" else "${events.size} samples",
+                summary = if (showingCount > 0) "$showingCount ${stringResource(R.string.demo_count_more)}" else "${events.size} samples",
                 icon = iconFor(events.first()),
                 initiallyExpanded = false
             ) {
@@ -137,8 +137,8 @@ fun DemoSection(
                     val showing = if (event == IslandEvent.FACE_UNLOCK) faceIdState.active else DemoEvents.keyFor(event) in showingKeys
                     val off = !settings.isEventEnabled(event.id)
                     DemoRow(
-                        title = if (event == IslandEvent.FACE_UNLOCK) stringResource(R.string.ds_009) else stringResource(event.labelRes),
-                        subtitle = if (off) stringResource(R.string.ds_010) else null,
+                        title = if (event == IslandEvent.FACE_UNLOCK) stringResource(R.string.demo_face_id_expanded_mix_no_face) else stringResource(event.labelRes),
+                        subtitle = if (off) stringResource(R.string.demo_state_switched_off) else null,
                         event = event,
                         showing = showing,
                         enabled = notificationRepository != null || event == IslandEvent.FACE_UNLOCK,
@@ -160,8 +160,8 @@ fun DemoSection(
                     if (event == IslandEvent.FACE_UNLOCK) {
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
                         DemoRow(
-                            title = stringResource(R.string.ds_011),
-                            subtitle = if (off) stringResource(R.string.ds_012) else null,
+                            title = stringResource(R.string.demo_face_id_expanded_accepted),
+                            subtitle = if (off) stringResource(R.string.demo_state_switched_off) else null,
                             event = event,
                             showing = faceIdState.active,
                             enabled = true,
@@ -172,8 +172,8 @@ fun DemoSection(
                         )
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
                         DemoRow(
-                            title = stringResource(R.string.ds_013),
-                            subtitle = if (off) stringResource(R.string.ds_014) else null,
+                            title = stringResource(R.string.demo_face_id_mix_accepted),
+                            subtitle = if (off) stringResource(R.string.demo_state_switched_off) else null,
                             event = event,
                             showing = faceIdState.active,
                             enabled = true,
@@ -184,8 +184,8 @@ fun DemoSection(
                         )
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
                         DemoRow(
-                            title = stringResource(R.string.ds_015),
-                            subtitle = if (off) stringResource(R.string.ds_016) else null,
+                            title = stringResource(R.string.demo_face_id_cutout_no_face),
+                            subtitle = if (off) stringResource(R.string.demo_state_switched_off) else null,
                             event = event,
                             showing = faceIdState.active,
                             enabled = true,
@@ -196,8 +196,8 @@ fun DemoSection(
                         )
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
                         DemoRow(
-                            title = stringResource(R.string.ds_017),
-                            subtitle = if (off) stringResource(R.string.ds_018) else null,
+                            title = stringResource(R.string.demo_face_id_cutout_accepted),
+                            subtitle = if (off) stringResource(R.string.demo_state_switched_off) else null,
                             event = event,
                             showing = faceIdState.active,
                             enabled = true,
@@ -277,7 +277,7 @@ private fun DemoRow(
             FilledTonalButton(onClick = onShow, enabled = enabled) {
                 Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(4.dp))
-                Text(stringResource(R.string.ds_019))
+                Text(stringResource(R.string.demo_action_show))
             }
         }
     }

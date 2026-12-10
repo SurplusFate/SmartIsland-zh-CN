@@ -29,8 +29,8 @@ fun AudioRecordingExpanded(
         bottomPadding = bottomPadding,
         onCollapse = onCollapse,
         accent = Color(settings.screenRecordingColor),
-        defaultTitle = stringResource(R.string.u_037),
-        statusLabel = stringResource(R.string.u_037),
+        defaultTitle = stringResource(R.string.exp_audio_recording),
+        statusLabel = stringResource(R.string.exp_audio_recording),
         leadingIcon = Icons.Rounded.Mic
     )
 }

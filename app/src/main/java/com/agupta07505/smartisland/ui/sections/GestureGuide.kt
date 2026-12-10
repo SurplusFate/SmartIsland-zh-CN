@@ -70,7 +70,7 @@ private data class GestureGroup(val title: String, val note: String?, val lines:
 
 @Composable
 private fun actionText(id: String, default: SwipeAction, enabled: Boolean): String =
-    if (!enabled) stringResource(R.string.gg_001) else getSwipeActionTitle(SwipeAction.fromId(id, default))
+    if (!enabled) stringResource(R.string.gesture_action_off) else getSwipeActionTitle(SwipeAction.fromId(id, default))
 
 @Composable
 private fun gestureGroups(settings: SmartIslandSettings): List<GestureGroup> {
@@ -80,126 +80,126 @@ private fun gestureGroups(settings: SmartIslandSettings): List<GestureGroup> {
     val longPressTitle = getSwipeActionTitle(longPress)
     val longPressText = if (settings.enableAppShortcuts) {
         "On a glyph: opens your quick-launch apps (see Quick-launch window below). In the middle band: $longPressTitle. " +
-            stringResource(R.string.gg_002)
+            stringResource(R.string.gesture_note_long_press_opens_apps)
     } else {
         "$longPressTitle, anywhere on the pill."
     }
     return listOf(
         GestureGroup(
-            title = stringResource(R.string.gg_003),
-            note = stringResource(R.string.gg_004),
+            title = stringResource(R.string.gesture_area_collapsed_island),
+            note = stringResource(R.string.gesture_note_three_touch_areas),
             lines = listOf(
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_005), stringResource(R.string.gg_006)),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_step_tap_glyph), stringResource(R.string.gesture_note_glyph_tap_event_expansion)),
                 GestureLine(
-                    Icons.Rounded.TouchApp, stringResource(R.string.gg_007),
-                    stringResource(R.string.gg_008) +
-                        stringResource(R.string.gg_009) +
-                        stringResource(R.string.gg_010)
+                    Icons.Rounded.TouchApp, stringResource(R.string.gesture_step_tap_middle_band),
+                    stringResource(R.string.gesture_note_middle_band_portrait_card_dismissal) +
+                        stringResource(R.string.gesture_note_middle_band_idle_card_restore) +
+                        stringResource(R.string.gesture_note_middle_band_landscape_expansion)
                 ),
-                GestureLine(Icons.Rounded.Swipe, stringResource(R.string.gg_011), actionText(settings.pillSwipeLeftAction, SwipeAction.PreviousNotification, pill)),
-                GestureLine(Icons.Rounded.Swipe, stringResource(R.string.gg_012), actionText(settings.pillSwipeRightAction, SwipeAction.NextNotification, pill)),
-                GestureLine(Icons.Rounded.ArrowUpward, stringResource(R.string.gg_013), actionText(settings.pillSwipeUpAction, SwipeAction.DismissCurrent, pill)),
-                GestureLine(Icons.Rounded.ArrowDownward, stringResource(R.string.gg_014), stringResource(R.string.gg_015)),
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_016), longPressText),
+                GestureLine(Icons.Rounded.Swipe, stringResource(R.string.gesture_step_swipe_left), actionText(settings.pillSwipeLeftAction, SwipeAction.PreviousNotification, pill)),
+                GestureLine(Icons.Rounded.Swipe, stringResource(R.string.gesture_step_swipe_right), actionText(settings.pillSwipeRightAction, SwipeAction.NextNotification, pill)),
+                GestureLine(Icons.Rounded.ArrowUpward, stringResource(R.string.gesture_step_swipe_up), actionText(settings.pillSwipeUpAction, SwipeAction.DismissCurrent, pill)),
+                GestureLine(Icons.Rounded.ArrowDownward, stringResource(R.string.gesture_step_swipe_down), stringResource(R.string.gesture_note_island_expansion_fixed)),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_step_long_press), longPressText),
             )
         ),
         GestureGroup(
-            title = stringResource(R.string.gg_017),
-            note = stringResource(R.string.gg_018),
+            title = stringResource(R.string.gesture_area_camera_hole),
+            note = stringResource(R.string.gesture_note_camera_hole_touch_target),
             lines = listOf(
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_019), stringResource(R.string.gg_020)),
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_021), "$longPressTitle. It never opens the quick-launch apps; that is the pill's own long press."),
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_022), "Same as the middle band above: tap puts the cards away, long press runs $longPressTitle, and the glyphs on either side open the apps."),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_step_tap_camera_hole), stringResource(R.string.gesture_note_camera_hole_tap_no_effect)),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_step_long_press_camera_hole), "$longPressTitle. It never opens the quick-launch apps; that is the pill's own long press."),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_step_tap_hold_middle_band_covered), "Same as the middle band above: tap puts the cards away, long press runs $longPressTitle, and the glyphs on either side open the apps."),
             )
         ),
         GestureGroup(
-            title = stringResource(R.string.gg_023),
-            note = stringResource(R.string.gg_024),
+            title = stringResource(R.string.gesture_area_secondary_pills),
+            note = stringResource(R.string.gesture_note_secondary_pill_layout),
             lines = listOf(
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_025), stringResource(R.string.gg_026)),
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_027), stringResource(R.string.gg_028)),
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_029), stringResource(R.string.gg_030)),
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_031), stringResource(R.string.gg_032)),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_step_tap_second_pill), stringResource(R.string.gesture_note_second_pill_event_promotion)),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_step_tap_second_pill_siblings), stringResource(R.string.gesture_note_sibling_list_behaviour)),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_step_tap_third_pill), stringResource(R.string.gesture_note_third_pill_event_switch)),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_area_landscape_pill_beside_card), stringResource(R.string.gesture_note_landscape_pill_behaviour)),
             )
         ),
         GestureGroup(
-            title = stringResource(R.string.gg_033),
-            note = stringResource(R.string.gg_034),
+            title = stringResource(R.string.gesture_area_idle_circle),
+            note = stringResource(R.string.gesture_note_idle_circle_description),
             lines = listOf(
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_035), stringResource(R.string.gg_036)),
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_037), "$longPressTitle (hides or shows the pill by default). It never opens the quick-launch apps."),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_step_tap_idle_circle), stringResource(R.string.gesture_note_idle_circle_card_restore)),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_action_long_press), "$longPressTitle (hides or shows the pill by default). It never opens the quick-launch apps."),
             )
         ),
         GestureGroup(
-            title = stringResource(R.string.gg_038),
-            note = stringResource(R.string.gg_039),
+            title = stringResource(R.string.gesture_area_idle_widgets),
+            note = stringResource(R.string.gesture_note_idle_widgets_on_pill),
             lines = listOf(
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_040), stringResource(R.string.gg_041)),
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_042), stringResource(R.string.gg_043)),
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_044), stringResource(R.string.gg_045)),
-                GestureLine(Icons.Rounded.Swipe, stringResource(R.string.gg_046), stringResource(R.string.gg_047)),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_step_tap_idle_widget), stringResource(R.string.gesture_note_idle_widget_island_growth)),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_step_tap_middle_band), stringResource(R.string.gesture_note_middle_band_stored_card_restore)),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_step_tap_outside_widget_island), stringResource(R.string.gesture_note_outside_widget_island_closing)),
+                GestureLine(Icons.Rounded.Swipe, stringResource(R.string.gesture_step_swipe_widget_pill), stringResource(R.string.gesture_note_widget_pill_swipe_always_active)),
             )
         ),
         GestureGroup(
-            title = stringResource(R.string.gg_048),
-            note = stringResource(R.string.gg_049),
+            title = stringResource(R.string.gesture_area_hidden_pill),
+            note = stringResource(R.string.gesture_note_hidden_pill_state),
             lines = listOf(
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_050), stringResource(R.string.gg_051)),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_step_tap_hidden_pill_spot), stringResource(R.string.gesture_note_hidden_pill_spot_tap_behaviour)),
             )
         ),
         GestureGroup(
-            title = stringResource(R.string.gg_052),
-            note = stringResource(R.string.gg_053),
+            title = stringResource(R.string.gesture_area_expanded_card),
+            note = stringResource(R.string.gesture_note_open_card_touch_area),
             lines = listOf(
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_054), stringResource(R.string.gg_055)),
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_056), "Portrait: that is the camera spot. It closes the island with the second pill's merge, then puts the cards away. A long press there runs $longPressTitle. The glyphs on either side keep switching cards."),
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_057), stringResource(R.string.gg_058)),
-                GestureLine(Icons.Rounded.ArrowUpward, stringResource(R.string.gg_059), actionText(settings.swipeUpAction, SwipeAction.DismissCurrent, card) + stringResource(R.string.gg_060)),
-                GestureLine(Icons.Rounded.DeleteSweep, stringResource(R.string.gg_061), actionText(settings.swipeHoldUpAction, SwipeAction.DismissAll, card) + stringResource(R.string.gg_062)),
-                GestureLine(Icons.Rounded.ArrowDownward, stringResource(R.string.gg_063), stringResource(R.string.gg_064)),
-                GestureLine(Icons.Rounded.Swipe, stringResource(R.string.gg_065), actionText(settings.swipeLeftAction, SwipeAction.None, card)),
-                GestureLine(Icons.Rounded.Swipe, stringResource(R.string.gg_066), actionText(settings.swipeRightAction, SwipeAction.None, card)),
-                GestureLine(Icons.Rounded.ArrowDownward, stringResource(R.string.gg_067), stringResource(R.string.gg_068)),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_step_tap_card), stringResource(R.string.gesture_note_card_tap_app_launch)),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_step_tap_card_top_edge), "Portrait: that is the camera spot. It closes the island with the second pill's merge, then puts the cards away. A long press there runs $longPressTitle. The glyphs on either side keep switching cards."),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_step_tap_outside_card), stringResource(R.string.gesture_note_outside_card_close_sequence)),
+                GestureLine(Icons.Rounded.ArrowUpward, stringResource(R.string.gesture_step_swipe_up), actionText(settings.swipeUpAction, SwipeAction.DismissCurrent, card) + stringResource(R.string.gesture_note_swipe_up_card_step_back)),
+                GestureLine(Icons.Rounded.DeleteSweep, stringResource(R.string.gesture_step_hold_then_swipe_up_card), actionText(settings.swipeHoldUpAction, SwipeAction.DismissAll, card) + stringResource(R.string.gesture_note_hold_swipe_pulse_feedback)),
+                GestureLine(Icons.Rounded.ArrowDownward, stringResource(R.string.gesture_step_swipe_down), stringResource(R.string.gesture_note_swipe_down_card_content_expansion)),
+                GestureLine(Icons.Rounded.Swipe, stringResource(R.string.gesture_step_swipe_left), actionText(settings.swipeLeftAction, SwipeAction.None, card)),
+                GestureLine(Icons.Rounded.Swipe, stringResource(R.string.gesture_step_swipe_right), actionText(settings.swipeRightAction, SwipeAction.None, card)),
+                GestureLine(Icons.Rounded.ArrowDownward, stringResource(R.string.gesture_step_pull_card_handle), stringResource(R.string.gesture_note_handle_pull_floating_window)),
             )
         ),
         GestureGroup(
-            title = stringResource(R.string.gg_069),
-            note = stringResource(R.string.gg_070),
+            title = stringResource(R.string.gesture_area_card_steps),
+            note = stringResource(R.string.gesture_note_card_step_sequence),
             lines = listOf(
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_071), stringResource(R.string.gg_072)),
-                GestureLine(Icons.Rounded.ArrowDownward, stringResource(R.string.gg_073), stringResource(R.string.gg_074)),
-                GestureLine(Icons.Rounded.ArrowUpward, stringResource(R.string.gg_075), stringResource(R.string.gg_076)),
-                GestureLine(Icons.Rounded.Swipe, stringResource(R.string.gg_077), stringResource(R.string.gg_078)),
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_079), stringResource(R.string.gg_080)),
-                GestureLine(Icons.Rounded.ArrowUpward, stringResource(R.string.gg_081), stringResource(R.string.gg_082)),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_step_tap_arrow), stringResource(R.string.gesture_note_arrow_next_step)),
+                GestureLine(Icons.Rounded.ArrowDownward, stringResource(R.string.gesture_step_swipe_down), stringResource(R.string.gesture_note_swipe_down_step_deeper)),
+                GestureLine(Icons.Rounded.ArrowUpward, stringResource(R.string.gesture_step_swipe_up), stringResource(R.string.gesture_note_swipe_up_step_back)),
+                GestureLine(Icons.Rounded.Swipe, stringResource(R.string.gesture_area_card_swipe_horizontal), stringResource(R.string.gesture_note_no_action)),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_action_tap_picture_picker), stringResource(R.string.gesture_note_picker_tap_conflict)),
+                GestureLine(Icons.Rounded.ArrowUpward, stringResource(R.string.gesture_action_scroll_reader_text), stringResource(R.string.gesture_note_reader_drag_consumed)),
             )
         ),
         GestureGroup(
-            title = stringResource(R.string.gg_083),
-            note = stringResource(R.string.gg_084),
+            title = stringResource(R.string.gesture_area_sibling_list),
+            note = stringResource(R.string.gesture_note_sibling_list_opened),
             lines = listOf(
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_085), stringResource(R.string.gg_086)),
-                GestureLine(Icons.Rounded.Swipe, stringResource(R.string.gg_087), stringResource(R.string.gg_088)),
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_089), stringResource(R.string.gg_090)),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_action_tap_row), stringResource(R.string.gesture_note_shows_that_card)),
+                GestureLine(Icons.Rounded.Swipe, stringResource(R.string.gesture_action_drag_rows), stringResource(R.string.gesture_note_list_scroll)),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_action_tap_second_pill_or_outside), stringResource(R.string.gesture_note_closes_list)),
             )
         ),
         GestureGroup(
-            title = stringResource(R.string.gg_091),
-            note = stringResource(R.string.gg_092),
+            title = stringResource(R.string.gesture_area_quick_launch_window),
+            note = stringResource(R.string.gesture_note_quick_launch_window_opened),
             lines = listOf(
-                GestureLine(Icons.Rounded.ArrowUpward, stringResource(R.string.gg_093), stringResource(R.string.gg_094)),
-                GestureLine(Icons.Rounded.Swipe, stringResource(R.string.gg_095), stringResource(R.string.gg_096)),
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_097), stringResource(R.string.gg_098)),
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_099), stringResource(R.string.gg_100)),
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_101), stringResource(R.string.gg_102)),
+                GestureLine(Icons.Rounded.ArrowUpward, stringResource(R.string.gesture_action_swipe_up_down), stringResource(R.string.gesture_note_switch_apps_utilities)),
+                GestureLine(Icons.Rounded.Swipe, stringResource(R.string.gesture_area_card_swipe_horizontal), stringResource(R.string.gesture_note_switch_apps_recents)),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_action_tap_app), stringResource(R.string.gesture_note_opens_full_screen)),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_action_long_press_app), stringResource(R.string.gesture_note_long_press_app_options)),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_action_tap_outside), stringResource(R.string.gesture_note_closes_window)),
             )
         ),
         GestureGroup(
-            title = stringResource(R.string.gg_103),
+            title = stringResource(R.string.gesture_area_utilities_page),
             note = null,
             lines = listOf(
-                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gg_104), stringResource(R.string.gg_105)),
-                GestureLine(Icons.Rounded.ArrowUpward, stringResource(R.string.gg_106), stringResource(R.string.gg_107)),
+                GestureLine(Icons.Rounded.TouchApp, stringResource(R.string.gesture_action_tap_tile), stringResource(R.string.gesture_note_runs_tile_action)),
+                GestureLine(Icons.Rounded.ArrowUpward, stringResource(R.string.gesture_action_swipe_widget_edge), stringResource(R.string.gesture_note_widget_edge_strip)),
             )
         ),
     )
@@ -220,9 +220,9 @@ fun GestureReferenceCard(settings: SmartIslandSettings) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 IconBadge(Icons.Rounded.Gesture, size = 36)
                 Column {
-                    Text(stringResource(R.string.gg_108), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.gesture_section_all_gestures), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Text(
-                        stringResource(R.string.gg_109),
+                        stringResource(R.string.gesture_note_all_gestures_summary),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -274,76 +274,76 @@ private fun tourSteps(settings: SmartIslandSettings): List<TourStep> {
     val cardHold = getSwipeActionTitle(SwipeAction.fromId(settings.swipeHoldUpAction, SwipeAction.DismissAll))
     return listOf(
         TourStep(
-            Icons.Rounded.Gesture, stringResource(R.string.gg_110),
+            Icons.Rounded.Gesture, stringResource(R.string.gesture_section_meet_your_island),
             listOf(
-                stringResource(R.string.gg_111),
-                stringResource(R.string.gg_112),
-                stringResource(R.string.gg_113)
+                stringResource(R.string.gesture_note_island_overview),
+                stringResource(R.string.gesture_note_pill_start),
+                stringResource(R.string.gesture_note_permissions_needed)
             ),
-            stringResource(R.string.gg_114)
+            stringResource(R.string.gesture_note_no_cards_yet)
         ),
         TourStep(
-            Icons.Rounded.TouchApp, stringResource(R.string.gg_115),
+            Icons.Rounded.TouchApp, stringResource(R.string.gesture_action_tap_to_open),
             listOf(
-                stringResource(R.string.gg_116),
-                stringResource(R.string.gg_117),
-                stringResource(R.string.gg_118),
-                stringResource(R.string.gg_119),
-                stringResource(R.string.gg_120)
+                stringResource(R.string.gesture_note_tap_glyph_expands),
+                stringResource(R.string.gesture_note_empty_middle_closes),
+                stringResource(R.string.gesture_note_tap_card_opens_app),
+                stringResource(R.string.gesture_note_tap_outside_closes),
+                stringResource(R.string.gesture_note_smaller_pill_event)
             ),
-            stringResource(R.string.gg_121)
+            stringResource(R.string.gesture_note_hidden_pill_tap)
         ),
         TourStep(
-            Icons.Rounded.Swipe, stringResource(R.string.gg_122),
+            Icons.Rounded.Swipe, stringResource(R.string.gesture_action_swipe_pill),
             listOf(
                 "Swipe left: $left.",
                 "Swipe right: $right.",
                 "Swipe up: $up.",
-                stringResource(R.string.gg_123)
+                stringResource(R.string.gesture_note_swipe_down_expands)
             ),
-            stringResource(R.string.gg_124)
+            stringResource(R.string.gesture_note_island_follows_finger)
         ),
         TourStep(
-            Icons.Rounded.TouchApp, stringResource(R.string.gg_125),
+            Icons.Rounded.TouchApp, stringResource(R.string.gesture_step_long_press),
             listOf(
                 if (settings.enableAppShortcuts) {
-                    stringResource(R.string.gg_126)
+                    stringResource(R.string.gesture_note_long_press_quick_launch)
                 } else {
-                    stringResource(R.string.gg_127)
+                    stringResource(R.string.gesture_note_long_press_hide_show)
                 },
-                stringResource(R.string.gg_128),
-                stringResource(R.string.gg_129)
+                stringResource(R.string.gesture_note_long_press_camera_hole),
+                stringResource(R.string.gesture_note_long_press_idle_circle)
             ),
-            stringResource(R.string.gg_130)
+            stringResource(R.string.gesture_note_hide_show_preference)
         ),
         TourStep(
-            Icons.Rounded.ArrowUpward, stringResource(R.string.gg_131),
+            Icons.Rounded.ArrowUpward, stringResource(R.string.gesture_area_open_card),
             listOf(
                 "Swipe up: $cardUp.",
                 "Hold for a moment until you feel a pulse, then swipe up: $cardHold.",
-                stringResource(R.string.gg_132),
-                stringResource(R.string.gg_133)
+                stringResource(R.string.gesture_note_open_card_steps),
+                stringResource(R.string.gesture_note_handle_floating_window)
             ),
-            stringResource(R.string.gg_134)
+            stringResource(R.string.gesture_note_card_buttons)
         ),
         TourStep(
-            Icons.Rounded.Apps, stringResource(R.string.gg_135),
+            Icons.Rounded.Apps, stringResource(R.string.gesture_section_quick_launch_and_utilities),
             listOf(
-                stringResource(R.string.gg_136),
-                stringResource(R.string.gg_137),
-                stringResource(R.string.gg_138),
-                stringResource(R.string.gg_139)
+                stringResource(R.string.gesture_note_quick_launch_swipe_up_down),
+                stringResource(R.string.gesture_note_quick_launch_swipe_left_right),
+                stringResource(R.string.gesture_note_utilities_tiles),
+                stringResource(R.string.gesture_note_widget_edge_strip_back)
             ),
-            stringResource(R.string.gg_140)
+            stringResource(R.string.gesture_note_app_shortcuts_grid)
         ),
         TourStep(
-            Icons.Rounded.Tune, stringResource(R.string.gg_141),
+            Icons.Rounded.Tune, stringResource(R.string.gesture_section_make_it_yours),
             listOf(
-                stringResource(R.string.gg_142),
-                stringResource(R.string.gg_143),
-                stringResource(R.string.gg_144)
+                stringResource(R.string.gesture_note_swipe_actions_configurable),
+                stringResource(R.string.gesture_note_sensitivity_setting),
+                stringResource(R.string.gesture_note_settings_vibration_colours)
             ),
-            stringResource(R.string.gg_145)
+            stringResource(R.string.gesture_note_reopen_tour)
         ),
     )
 }
@@ -376,7 +376,7 @@ fun NewUserTour(settings: SmartIslandSettings, onFinish: () -> Unit) {
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.weight(1f)
                     )
-                    if (!last) TextButton(onClick = onFinish) { Text(stringResource(R.string.gg_146)) }
+                    if (!last) TextButton(onClick = onFinish) { Text(stringResource(R.string.gesture_action_skip)) }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     steps.indices.forEach { i ->
@@ -427,11 +427,11 @@ fun NewUserTour(settings: SmartIslandSettings, onFinish: () -> Unit) {
                 }
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (index > 0) {
-                        TextButton(onClick = { index -= 1 }) { Text(stringResource(R.string.gg_147)) }
+                        TextButton(onClick = { index -= 1 }) { Text(stringResource(R.string.home_action_back)) }
                     }
                     Spacer(Modifier.weight(1f))
                     Button(onClick = { if (last) onFinish() else index += 1 }, shape = RoundedCornerShape(14.dp)) {
-                        Text(if (last) stringResource(R.string.gg_148) else stringResource(R.string.gg_149), fontWeight = FontWeight.Bold)
+                        Text(if (last) stringResource(R.string.gesture_action_done) else stringResource(R.string.gesture_action_next), fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -459,14 +459,14 @@ fun NewUserTourCard(onStart: () -> Unit) {
         ) {
             IconBadge(Icons.Rounded.Lightbulb, size = 40)
             Column(modifier = Modifier.weight(1f)) {
-                Text(stringResource(R.string.gg_150), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.gesture_step_new_to_smart_island_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(
-                    stringResource(R.string.gg_151),
+                    stringResource(R.string.gesture_step_tour_subtitle),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Text(stringResource(R.string.gg_152), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.faceid_action_start), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
         }
     }
 }

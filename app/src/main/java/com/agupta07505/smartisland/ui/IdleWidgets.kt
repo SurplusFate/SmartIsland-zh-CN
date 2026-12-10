@@ -267,7 +267,7 @@ private fun PauseToggle(paused: Boolean, onClick: () -> Unit) {
     ) {
         Icon(
             imageVector = if (paused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
-            contentDescription = if (paused) stringResource(R.string.u_226) else stringResource(R.string.u_195),
+            contentDescription = if (paused) stringResource(R.string.idle_action_resume_switching) else stringResource(R.string.idle_action_pause_switching),
             tint = Color.White,
             modifier = Modifier.size(18.dp)
         )
@@ -293,7 +293,7 @@ private fun ClockIslandBody(frame: IdleWidgetFrame) {
     val locale = Locale.getDefault()
     val timeFormat = remember(is24, locale) { SimpleDateFormat(if (is24) "HH:mm" else "h:mm a", locale) }
     val dateFormat = remember(locale) {
-        SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(locale, context.getString(R.string.u_088)), locale)
+        SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(locale, context.getString(R.string.idle_sample_eeee_dmmmm)), locale)
     }
     val date = Date(frame.data.nowMs)
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -330,7 +330,7 @@ private fun DateIslandBody(frame: IdleWidgetFrame) {
                 year = SimpleDateFormat("yyyy", locale).format(date).toIntOrNull() ?: 0
             )
         } else {
-            SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(locale, context.getString(R.string.u_089)), locale).format(date)
+            SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(locale, context.getString(R.string.idle_sample_eeee_dmmmy)), locale).format(date)
         }
     }
     // The next calendar event (within 24 hours) under the date: its title, when it begins and how long until then.
@@ -403,7 +403,7 @@ private fun WeatherIslandBody(frame: IdleWidgetFrame) {
                     softWrap = false
                 )
                 Text(
-                    text = WidgetIslandContent.weatherName(snapshot.weatherCode, snapshot.isDay),
+                    text = stringResource(WidgetIslandContent.weatherNameRes(snapshot.weatherCode, snapshot.isDay)),
                     color = SOFT_WHITE,
                     fontSize = 11.sp,
                     maxLines = 2
@@ -457,9 +457,11 @@ private fun WeatherIslandBody(frame: IdleWidgetFrame) {
 
 @Composable
 private fun WeatherStatCell(stat: WeatherStat, modifier: Modifier) {
+    val label = if (stat.labelRes != 0) stringResource(stat.labelRes) else stat.label
+    val value = if (stat.valueSuffixRes != 0) "${stat.value} ${stringResource(stat.valueSuffixRes)}" else stat.value
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-        Text(text = stat.label, color = SOFT_WHITE, fontSize = 9.sp, maxLines = 1, softWrap = false)
-        Text(text = stat.value, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false)
+        Text(text = label, color = SOFT_WHITE, fontSize = 9.sp, maxLines = 1, softWrap = false)
+        Text(text = value, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false)
     }
 }
 
@@ -479,7 +481,7 @@ private fun WindIslandBody(frame: IdleWidgetFrame) {
                 softWrap = false
             )
             Text(
-                text = listOfNotNull(stringResource(R.string.u_314), direction).joinToString(" \u00B7 "),
+                text = listOfNotNull(stringResource(R.string.idle_weather_wind), direction).joinToString(" \u00B7 "),
                 color = SOFT_WHITE,
                 fontSize = 11.sp,
                 maxLines = 1
@@ -685,11 +687,13 @@ private fun AppIcon(packageName: String, size: Dp = 16.dp) {
 @Composable
 private fun ModesIslandBody(frame: IdleWidgetFrame) {
     val mode = frame.data.mode
+    // The built-in mode names read in the user's language; the system's own name (a maker's mode) is used as-is.
+    val modeName = if (mode.nameRes != 0) stringResource(mode.nameRes) else mode.name
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         ModeIcon(mode, size = 28.dp)
         Column {
-            Text(text = mode.name, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(text = DndModes.detail(mode), color = SOFT_WHITE, fontSize = 10.sp, maxLines = 2)
+            Text(text = modeName, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(text = stringResource(DndModes.detailRes(mode)), color = SOFT_WHITE, fontSize = 10.sp, maxLines = 2)
         }
     }
 }
@@ -1566,7 +1570,7 @@ internal fun IdleWidgetValue(kind: IdleWidgetKind, frame: IdleWidgetFrame, compa
     val locale = Locale.getDefault()
     val timeFormat = remember(is24, locale) { SimpleDateFormat(if (is24) "HH:mm" else "h:mm", locale) }
     val dateFormat = remember(locale) {
-        SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(locale, context.getString(R.string.u_090)), locale)
+        SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(locale, context.getString(R.string.idle_sample_eeed)), locale)
     }
     val dayFormat = remember(locale) { SimpleDateFormat("d", locale) }
     val weekdayFormat = remember(locale) { SimpleDateFormat("EEE", locale) }

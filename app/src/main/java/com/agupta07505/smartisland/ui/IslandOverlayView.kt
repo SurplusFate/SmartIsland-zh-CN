@@ -319,7 +319,7 @@ fun IslandOverlayView(
             kotlinx.coroutines.delay(com.agupta07505.smartisland.model.ShellStateGuard.waitMs(sideBySideHold, sideBySideHoldMs))
             val reason = reasonNow() ?: return@collectLatest
             com.agupta07505.smartisland.util.AppLogRecorder.w(
-                context.getString(R.string.u_248),
+                context.getString(R.string.island_shell_state),
                 "Shell state stuck: reason=$reason pickerSideBySide=$pickerSideBySide now=$pickerSideBySideNow hold=$sideBySideHold " +
                     "splitShown=${stepDragForHold.splitShown} radius=${layoutForSurface.safeRadius.value} " +
                     "singleSurfaceAlpha=${layoutForSurface.singleSurfaceAlpha} cardPop=${ui.cardPop.value} cardDragX=${ui.cardDragX} " +

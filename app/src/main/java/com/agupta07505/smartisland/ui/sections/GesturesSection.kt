@@ -365,7 +365,7 @@ fun GesturesSection(
                                 modifier = Modifier.size(18.dp)
                             )
                             Text(
-                                text = stringResource(R.string.u_275),
+                                text = stringResource(R.string.gesture_desc_swipe_disabled),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onErrorContainer
                             )
@@ -416,10 +416,10 @@ fun GesturesSection(
                                 )
                             }
                             val gestureLabel = when (gesture) {
-                                ConfigurableGesture.PillSwipeLeft -> stringResource(R.string.u_272)
-                                ConfigurableGesture.PillSwipeRight -> stringResource(R.string.u_273)
-                                ConfigurableGesture.PillSwipeUp -> stringResource(R.string.u_274)
-                                ConfigurableGesture.PillSwipeDown -> stringResource(R.string.u_271)
+                                ConfigurableGesture.PillSwipeLeft -> stringResource(R.string.gesture_swipe_left)
+                                ConfigurableGesture.PillSwipeRight -> stringResource(R.string.gesture_swipe_right)
+                                ConfigurableGesture.PillSwipeUp -> stringResource(R.string.gesture_swipe_up)
+                                ConfigurableGesture.PillSwipeDown -> stringResource(R.string.gesture_swipe_down)
                                 else -> stringResource(gesture.titleRes)
                             }
                             Column(modifier = Modifier.padding(end = 8.dp)) {
@@ -630,11 +630,11 @@ fun GesturesSection(
                                 )
                             }
                             val gestureLabel = when (gesture) {
-                                ConfigurableGesture.ExpandedSwipeUp -> stringResource(R.string.u_274)
-                                ConfigurableGesture.ExpandedSwipeHoldUp -> stringResource(R.string.u_126)
-                                ConfigurableGesture.ExpandedSwipeDown -> stringResource(R.string.u_271)
-                                ConfigurableGesture.ExpandedSwipeLeft -> stringResource(R.string.u_272)
-                                ConfigurableGesture.ExpandedSwipeRight -> stringResource(R.string.u_273)
+                                ConfigurableGesture.ExpandedSwipeUp -> stringResource(R.string.gesture_swipe_up)
+                                ConfigurableGesture.ExpandedSwipeHoldUp -> stringResource(R.string.gesture_hold_swipe_up)
+                                ConfigurableGesture.ExpandedSwipeDown -> stringResource(R.string.gesture_swipe_down)
+                                ConfigurableGesture.ExpandedSwipeLeft -> stringResource(R.string.gesture_swipe_left)
+                                ConfigurableGesture.ExpandedSwipeRight -> stringResource(R.string.gesture_swipe_right)
                                 else -> stringResource(gesture.titleRes)
                             }
                             Column(modifier = Modifier.padding(end = 8.dp)) {

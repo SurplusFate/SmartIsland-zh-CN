@@ -74,7 +74,7 @@ fun FlashlightExpanded(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.FlashlightOn,
-                    contentDescription = stringResource(R.string.u_110),
+                    contentDescription = stringResource(R.string.exp_flashlight_active),
                     tint = torchColor,
                     modifier = Modifier.size(24.dp)
                 )
@@ -82,7 +82,7 @@ fun FlashlightExpanded(
 
             Column {
                 Text(
-                    text = stringResource(R.string.u_111),
+                    text = stringResource(R.string.exp_flashlight_on),
                     color = LocalIslandPalette.current.text,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold
@@ -97,7 +97,7 @@ fun FlashlightExpanded(
                     )
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        text = stringResource(R.string.u_292),
+                        text = stringResource(R.string.exp_flashlight_torch_active),
                         color = torchColor,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold
@@ -118,7 +118,7 @@ fun FlashlightExpanded(
             )
         ) {
             Text(
-                text = stringResource(R.string.u_295),
+                text = stringResource(R.string.exp_flashlight_turn_off),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold
             )

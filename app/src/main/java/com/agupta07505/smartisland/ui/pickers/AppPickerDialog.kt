@@ -134,7 +134,7 @@ fun AppPickerDialog(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = stringResource(R.string.u_241),
+                    text = stringResource(R.string.picker_title_pinned_apps),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -168,7 +168,7 @@ fun AppPickerDialog(
                     trailingIcon = {
                         if (query.isNotEmpty()) {
                             IconButton(onClick = { query = "" }) {
-                                Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.u_062), modifier = Modifier.size(18.dp))
+                                Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.picker_action_clear_search), modifier = Modifier.size(18.dp))
                             }
                         }
                     },
@@ -287,7 +287,7 @@ fun AppPickerDialog(
             TextButton(
                 onClick = onDismiss
             ) {
-                Text(stringResource(R.string.u_084), fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.picker_action_done), fontWeight = FontWeight.Bold)
             }
         }
     )

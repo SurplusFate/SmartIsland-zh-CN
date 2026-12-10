@@ -255,7 +255,7 @@ fun AppShortcutsSection(
                                 if (enabled && !usageAccess) {
                                     context.safeStartActivity(
                                         Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS),
-                                        context.getString(R.string.u_056)
+                                        context.getString(R.string.shortcut_msg_usage_access_unavailable)
                                     )
                                 }
                                 scope.launch { repository.setShowRecentApps(enabled) }
@@ -268,13 +268,13 @@ fun AppShortcutsSection(
                             onClick = {
                                 context.safeStartActivity(
                                     Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS),
-                                    context.getString(R.string.u_056)
+                                    context.getString(R.string.shortcut_msg_usage_access_unavailable)
                                 )
                             },
                             shape = RoundedCornerShape(10.dp),
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Text(stringResource(R.string.u_119), fontWeight = FontWeight.SemiBold)
+                            Text(stringResource(R.string.shortcut_action_grant_usage_access), fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
@@ -302,7 +302,7 @@ fun AppShortcutsSection(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = stringResource(R.string.u_304),
+                            text = stringResource(R.string.shortcut_slots_hint),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -354,13 +354,13 @@ fun AppShortcutsSection(
                                 )
                             }
                             Text(
-                                text = stringResource(R.string.u_176),
+                                text = stringResource(R.string.shortcut_empty_title),
                                 fontWeight = FontWeight.Bold,
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = stringResource(R.string.u_278),
+                                text = stringResource(R.string.shortcut_empty_hint),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

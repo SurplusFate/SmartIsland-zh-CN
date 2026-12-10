@@ -640,7 +640,7 @@ fun NotificationsAndPrivacySection(
                     val label = runCatching {
                         val pm = context.packageManager
                         pm.getApplicationLabel(pm.getApplicationInfo(dmPackage, 0)).toString()
-                    }.getOrNull()?.takeIf { it.isNotBlank() } ?: context.getString(R.string.u_085)
+                    }.getOrNull()?.takeIf { it.isNotBlank() } ?: context.getString(R.string.notif_app_download_manager)
                     (apps + LaunchableApp(packageName = dmPackage, label = label))
                         .sortedBy { it.label.lowercase() }
                 }
@@ -1107,7 +1107,7 @@ fun NotificationsAndPrivacySection(
                                 color = MaterialTheme.colorScheme.primary
                             )
                             Text(
-                                text = stringResource(R.string.u_023),
+                                text = stringResource(R.string.island_status_active),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer
                             )
@@ -1131,7 +1131,7 @@ fun NotificationsAndPrivacySection(
                                 color = if (excludedCount > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(
-                                text = stringResource(R.string.u_096),
+                                text = stringResource(R.string.notif_state_excluded),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (excludedCount > 0) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -1155,7 +1155,7 @@ fun NotificationsAndPrivacySection(
                                 color = if (mutedCount > 0) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(
-                                text = stringResource(R.string.u_170),
+                                text = stringResource(R.string.notif_state_muted),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (mutedCount > 0) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -1256,7 +1256,7 @@ fun NotificationsAndPrivacySection(
 
                                 Icon(
                                     imageVector = Icons.Rounded.Tune,
-                                    contentDescription = stringResource(R.string.u_067),
+                                    contentDescription = stringResource(R.string.notif_action_configure),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -1380,7 +1380,7 @@ fun NotificationsAndPrivacySection(
                             trailingIcon = {
                                 if (query.isNotEmpty()) {
                                     IconButton(onClick = { query = "" }) {
-                                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.u_062), modifier = Modifier.size(18.dp))
+                                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.picker_action_clear_search), modifier = Modifier.size(18.dp))
                                     }
                                 }
                             },
@@ -1555,7 +1555,7 @@ fun NotificationsAndPrivacySection(
                                                         )
                                                     } else {
                                                         Text(
-                                                            text = if (isSoundMuted) "Active • Muted" else stringResource(R.string.u_023),
+                                                            text = if (isSoundMuted) "Active • Muted" else stringResource(R.string.island_status_active),
                                                             style = MaterialTheme.typography.labelSmall,
                                                             color = if (isSoundMuted) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant
                                                         )
@@ -1586,7 +1586,7 @@ fun NotificationsAndPrivacySection(
                                             ) {
                                                 Icon(
                                                     imageVector = Icons.Rounded.Tune,
-                                                    contentDescription = stringResource(R.string.u_189),
+                                                    contentDescription = stringResource(R.string.notif_action_options),
                                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                                     modifier = Modifier.size(18.dp)
                                                 )
@@ -1600,7 +1600,7 @@ fun NotificationsAndPrivacySection(
                 },
                 confirmButton = {
                     TextButton(onClick = { showAppManagerDialog = false }) {
-                        Text(stringResource(R.string.u_084), fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.picker_action_done), fontWeight = FontWeight.Bold)
                     }
                 }
             )
@@ -1813,7 +1813,7 @@ fun NotificationsAndPrivacySection(
                 },
                 confirmButton = {
                     TextButton(onClick = { selectedAppForOptions = null }) {
-                        Text(stringResource(R.string.u_084), fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.picker_action_done), fontWeight = FontWeight.Bold)
                     }
                 },
                 dismissButton = {

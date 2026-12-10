@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.util
 
+import com.agupta07505.smartisland.R
+
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
@@ -48,6 +50,11 @@ object InAppTimer {
     private const val LABEL_RESUME = "Resume"
     private const val LABEL_ADD_MINUTE = "+1 min"
     private const val LABEL_STOP = "Stop"
+
+    private val LABEL_PAUSE_RES = R.string.tr_pause
+    private val LABEL_RESUME_RES = R.string.tr_resume
+    private val LABEL_ADD_MINUTE_RES = R.string.tr_add_minute
+    private val LABEL_STOP_RES = R.string.tr_stop
 
     private val main = Handler(Looper.getMainLooper())
     private var ringtone: Ringtone? = null
@@ -188,21 +195,21 @@ object InAppTimer {
         val now = System.currentTimeMillis()
         val actions = buildList {
             if (!s.finished) {
-                add(IslandNotificationAction(if (s.running) LABEL_PAUSE else LABEL_RESUME, broadcast(app, ACTION_TOGGLE)))
-                add(IslandNotificationAction(LABEL_ADD_MINUTE, broadcast(app, ACTION_ADD_MINUTE)))
+                add(IslandNotificationAction(app.getString(if (s.running) LABEL_PAUSE_RES else LABEL_RESUME_RES), broadcast(app, ACTION_TOGGLE)))
+                add(IslandNotificationAction(app.getString(LABEL_ADD_MINUTE_RES), broadcast(app, ACTION_ADD_MINUTE)))
             }
-            add(IslandNotificationAction(LABEL_STOP, broadcast(app, ACTION_STOP)))
+            add(IslandNotificationAction(app.getString(LABEL_STOP_RES), broadcast(app, ACTION_STOP)))
         }
         val remaining = s.remainingAt(now)
         val card = IslandNotification(
             key = KEY,
             packageName = app.packageName,
-            appName = "Timer",
-            title = "Timer",
+            appName = app.getString(R.string.tr_timer),
+            title = app.getString(R.string.tr_timer),
             text = when {
-                s.finished -> "Time's up"
-                s.running -> "Running"
-                else -> "Paused"
+                s.finished -> app.getString(R.string.tr_time_up)
+                s.running -> app.getString(R.string.tr_running)
+                else -> app.getString(R.string.tr_paused)
             },
             // A running timer counts down to its end; a paused or finished one does not move.
             timeMillis = if (s.running) s.endMs else now + remaining,

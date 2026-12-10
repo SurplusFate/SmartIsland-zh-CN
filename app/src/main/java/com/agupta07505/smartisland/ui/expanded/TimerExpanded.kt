@@ -246,9 +246,9 @@ private fun TimerExpandedMiui(
                 )
                 Spacer(Modifier.height(2.dp))
                 val timerSubtitle = if (remainingSec == 0L && !isPaused) {
-                    stringResource(R.string.u_288)
+                    stringResource(R.string.exp_msg_time_up)
                 } else if (isPaused) {
-                    stringResource(R.string.u_196)
+                    stringResource(R.string.exp_status_paused_timer)
                 } else {
                     val notifTitle = notification?.title.orEmpty()
                     val notifText = notification?.text.orEmpty()
@@ -257,7 +257,7 @@ private fun TimerExpandedMiui(
                     } else if (notifText.isNotBlank() && !notifText.equals("Timer", ignoreCase = true) && !notifText.matches(ClockOnlyRegex)) {
                         notifText
                     } else {
-                        stringResource(R.string.u_290)
+                        stringResource(R.string.exp_status_timer_active)
                     }
                 }
                 Text(
@@ -306,18 +306,18 @@ private fun TimerExpandedMiui(
                             pendingIntent == null
                         ) {
                             android.util.Log.w(
-                                context.getString(R.string.u_291),
-                                context.getString(R.string.u_178)
+                                context.getString(R.string.exp_timer_expanded),
+                                context.getString(R.string.exp_msg_no_clock_pause_action)
                             )
 
                             Toast.makeText(
                                 context,
-                                context.getString(R.string.u_063),
+                                context.getString(R.string.exp_msg_clock_pause_unavailable),
                                 Toast.LENGTH_SHORT
                             ).show()
                         } else {
                             android.util.Log.d(
-                                context.getString(R.string.u_291),
+                                context.getString(R.string.exp_timer_expanded),
                                 "Sending Clock action: ${action.title}"
                             )
 
@@ -338,7 +338,7 @@ private fun TimerExpandedMiui(
                     } else {
                         Icons.Rounded.Pause
                     },
-                    contentDescription = if (isPaused) "Resume" else stringResource(R.string.u_194),
+                    contentDescription = if (isPaused) "Resume" else stringResource(R.string.exp_media_pause),
                     tint = Color.Black,
                     modifier = Modifier.size(20.dp)
                 )
@@ -365,7 +365,7 @@ private fun TimerExpandedMiui(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Stop,
-                    contentDescription = stringResource(R.string.u_266),
+                    contentDescription = stringResource(R.string.exp_action_stop),
                     tint = Color(0xFFEF4444),
                     modifier = Modifier.size(18.dp)
                 )
@@ -538,9 +538,9 @@ private fun TimerExpandedCurrent(
                 )
                 Spacer(Modifier.height(2.dp))
                 val timerSubtitle = if (finished && !isPaused) {
-                    stringResource(R.string.u_288)
+                    stringResource(R.string.exp_msg_time_up)
                 } else if (isPaused) {
-                    stringResource(R.string.u_196)
+                    stringResource(R.string.exp_status_paused_timer)
                 } else {
                     val notifTitle = notification?.title.orEmpty()
                     val notifText = notification?.text.orEmpty()
@@ -549,7 +549,7 @@ private fun TimerExpandedCurrent(
                     } else if (notifText.isNotBlank() && !notifText.equals("Timer", ignoreCase = true) && !notifText.matches(ClockOnlyRegex)) {
                         notifText
                     } else {
-                        stringResource(R.string.u_290)
+                        stringResource(R.string.exp_status_timer_active)
                     }
                 }
                 Text(
@@ -617,7 +617,7 @@ private fun TimerExpandedCurrent(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = stringResource(R.string.u_014),
+                        text = stringResource(R.string.exp_action_add_minute),
                         color = timerColor,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,

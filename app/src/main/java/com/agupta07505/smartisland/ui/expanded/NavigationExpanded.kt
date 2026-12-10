@@ -68,7 +68,7 @@ fun NavigationExpanded(
                 distance = "In 300 m",
                 instruction = "Turn left onto MG Road",
                 detail = "Stay in the left lane",
-                eta = context.getString(R.string.u_017)
+                eta = context.getString(R.string.exp_nav_route_summary)
             )
         } else {
             NavigationParser.cardText(notification.title, notification.text)
@@ -135,7 +135,7 @@ fun NavigationExpanded(
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = notification?.appName ?: stringResource(R.string.u_117),
+                    text = notification?.appName ?: stringResource(R.string.exp_nav_google_maps),
                     color = LocalIslandPalette.current.text,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -144,7 +144,7 @@ fun NavigationExpanded(
                     fontWeight = FontWeight.SemiBold
                 )
                 Text(
-                    text = card.eta.ifEmpty { stringResource(R.string.u_300) },
+                    text = card.eta.ifEmpty { stringResource(R.string.exp_nav_guidance) },
                     color = LocalIslandPalette.current.textSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

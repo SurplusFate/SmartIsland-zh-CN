@@ -120,7 +120,7 @@ fun AboutSection(
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Column {
                     Text(
-                        text = stringResource(R.string.ab_001),
+                        text = stringResource(R.string.about_app_name),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -139,7 +139,7 @@ fun AboutSection(
                 ) {
                     RepoBadge(
                         icon = Icons.Rounded.Star,
-                        label = stringResource(R.string.ab_002),
+                        label = stringResource(R.string.about_stars),
                         value = repoStats?.stars?.toString() ?: "—",
                         tint = MaterialTheme.colorScheme.primary,
                         onClick = {
@@ -149,7 +149,7 @@ fun AboutSection(
                     )
                     RepoBadge(
                         icon = Icons.Rounded.ForkRight,
-                        label = stringResource(R.string.ab_003),
+                        label = stringResource(R.string.about_forks),
                         value = repoStats?.forks?.toString() ?: "—",
                         tint = MaterialTheme.colorScheme.primary,
                         onClick = {
@@ -159,7 +159,7 @@ fun AboutSection(
                     )
                     RepoBadge(
                         icon = Icons.Rounded.BugReport,
-                        label = stringResource(R.string.ab_004),
+                        label = stringResource(R.string.about_issues),
                         value = repoStats?.openIssues?.toString() ?: "—",
                         tint = MaterialTheme.colorScheme.primary,
                         onClick = {
@@ -169,8 +169,8 @@ fun AboutSection(
                     )
                     RepoBadge(
                         icon = Icons.Rounded.Description,
-                        label = stringResource(R.string.ab_005),
-                        value = repoStats?.licenseName ?: stringResource(R.string.ab_006),
+                        label = stringResource(R.string.about_license_label),
+                        value = repoStats?.licenseName ?: stringResource(R.string.about_license_id),
                         tint = MaterialTheme.colorScheme.primary,
                         onClick = {
                             val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/agupta07505/SmartIsland/blob/main/LICENSE"))
@@ -202,20 +202,20 @@ fun AboutSection(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Security,
-                        contentDescription = stringResource(R.string.ab_007),
+                        contentDescription = stringResource(R.string.about_privacy_shield),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(22.dp)
                     )
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        text = stringResource(R.string.ab_008),
+                        text = stringResource(R.string.about_privacy_claim),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
                     )
                     Text(
-                        text = stringResource(R.string.ab_009),
+                        text = stringResource(R.string.about_privacy_summary),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         lineHeight = 18.sp
@@ -256,7 +256,7 @@ fun AboutSection(
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/agupta07505/SmartIsland/blob/main/PRIVACY.md"))
                         runCatchingLogged("AboutSection", "Failed to open Privacy Policy") {
                             context.startActivity(intent)
-                        } ?: Toast.makeText(context, context.getString(R.string.ab_012), Toast.LENGTH_SHORT).show()
+                        } ?: Toast.makeText(context, context.getString(R.string.about_link_cannot_open), Toast.LENGTH_SHORT).show()
                     }
                 )
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
@@ -269,7 +269,7 @@ fun AboutSection(
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/agupta07505/SmartIsland/blob/main/TERMS.md"))
                         runCatchingLogged("AboutSection", "Failed to open Privacy Policy") {
                             context.startActivity(intent)
-                        } ?: Toast.makeText(context, context.getString(R.string.ab_015), Toast.LENGTH_SHORT).show()
+                        } ?: Toast.makeText(context, context.getString(R.string.about_link_cannot_open), Toast.LENGTH_SHORT).show()
                     }
                 )
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
@@ -282,7 +282,7 @@ fun AboutSection(
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/agupta07505/SmartIsland"))
                         runCatchingLogged("AboutSection", "Failed to open Privacy Policy") {
                             context.startActivity(intent)
-                        } ?: Toast.makeText(context, context.getString(R.string.ab_018), Toast.LENGTH_SHORT).show()
+                        } ?: Toast.makeText(context, context.getString(R.string.about_link_cannot_open), Toast.LENGTH_SHORT).show()
                     }
                 )
             }
@@ -332,23 +332,23 @@ fun AboutSection(
                 ) {
                     ContactButton(
                         icon = { GithubIcon(tint = MaterialTheme.colorScheme.onSurface) },
-                        label = stringResource(R.string.ab_019),
+                        label = stringResource(R.string.about_link_github),
                         onClick = {
                             val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/agupta07505"))
                             runCatchingLogged("AboutSection", "Failed to open Privacy Policy") {
                                 context.startActivity(intent)
-                            } ?: Toast.makeText(context, context.getString(R.string.ab_022), Toast.LENGTH_SHORT).show()
+                            } ?: Toast.makeText(context, context.getString(R.string.about_link_cannot_open), Toast.LENGTH_SHORT).show()
                         },
                         modifier = Modifier.weight(1f)
                     )
                     ContactButton(
                         icon = { LinkedinIcon() },
-                        label = stringResource(R.string.ab_023),
+                        label = stringResource(R.string.about_link_linkedin),
                         onClick = {
                             val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://linkedin.com/in/agupta07505"))
                             runCatchingLogged("AboutSection", "Failed to open Privacy Policy") {
                                 context.startActivity(intent)
-                            } ?: Toast.makeText(context, context.getString(R.string.ab_026), Toast.LENGTH_SHORT).show()
+                            } ?: Toast.makeText(context, context.getString(R.string.about_link_cannot_open), Toast.LENGTH_SHORT).show()
                         },
                         modifier = Modifier.weight(1f)
                     )
@@ -360,26 +360,26 @@ fun AboutSection(
                 ) {
                     ContactButton(
                         icon = { InstagramIcon() },
-                        label = stringResource(R.string.ab_027),
+                        label = stringResource(R.string.about_link_instagram),
                         onClick = {
                             val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://instagram.com/agupta07505"))
                             runCatchingLogged("AboutSection", "Failed to open Privacy Policy") {
                                 context.startActivity(intent)
-                            } ?: Toast.makeText(context, context.getString(R.string.ab_030), Toast.LENGTH_SHORT).show()
+                            } ?: Toast.makeText(context, context.getString(R.string.about_link_cannot_open), Toast.LENGTH_SHORT).show()
                         },
                         modifier = Modifier.weight(1f)
                     )
                     ContactButton(
                         icon = { EmailIcon(tint = Color(0xFFEA4335)) },
-                        label = context.getString(R.string.ab_031),
+                        label = context.getString(R.string.about_link_email),
                         onClick = {
                             val intent = Intent(Intent.ACTION_SENDTO).apply {
-                                data = Uri.parse(context.getString(R.string.ab_032))
-                                putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.ab_033))
+                                data = Uri.parse(context.getString(R.string.about_email_address))
+                                putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.about_feedback_subject))
                             }
                             runCatchingLogged("AboutSection", "Failed to open Privacy Policy") {
                                 context.startActivity(intent)
-                            } ?: Toast.makeText(context, context.getString(R.string.ab_036), Toast.LENGTH_SHORT).show()
+                            } ?: Toast.makeText(context, context.getString(R.string.about_email_cannot_open), Toast.LENGTH_SHORT).show()
                         },
                         modifier = Modifier.weight(1f)
                     )

@@ -171,7 +171,7 @@ fun RecorderCard(
                 Spacer(Modifier.height(2.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = if (isPaused) stringResource(R.string.u_197) else "$statusLabel • ",
+                        text = if (isPaused) stringResource(R.string.exp_status_paused_recorder) else "$statusLabel • ",
                         color = LocalIslandPalette.current.textMuted,
                         fontSize = 12.sp
                     )
@@ -203,7 +203,7 @@ fun RecorderCard(
                 ) {
                     Icon(
                         imageVector = if (isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
-                        contentDescription = toggleAction.title.ifBlank { if (isPaused) "Resume" else stringResource(R.string.u_194) },
+                        contentDescription = toggleAction.title.ifBlank { if (isPaused) "Resume" else stringResource(R.string.exp_media_pause) },
                         tint = LocalIslandPalette.current.text,
                         modifier = Modifier.size(20.dp)
                     )
@@ -228,7 +228,7 @@ fun RecorderCard(
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Icon(
-                            imageVector = if (recorderSaveLabel(stopAction.title) == stringResource(R.string.u_234)) Icons.Rounded.Check else Icons.Rounded.Stop,
+                            imageVector = if (recorderSaveLabel(stopAction.title) == stringResource(R.string.exp_action_save)) Icons.Rounded.Check else Icons.Rounded.Stop,
                             contentDescription = stopAction.title,
                             tint = Color.White,
                             modifier = Modifier.size(16.dp)

@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.util
 
+import com.agupta07505.smartisland.R
+
 enum class FaceUnlockLogEvent {
     Start,
 
@@ -17,11 +19,11 @@ enum class FaceUnlockLogEvent {
     End
 }
 
-enum class UnlockType(val label: String) {
-    Face("Face"),
-    Fingerprint("Fingerprint"),
+enum class UnlockType(val labelRes: Int) {
+    Face(R.string.unlock_face),
+    Fingerprint(R.string.unlock_fingerprint),
 
-    Credential("PIN / pattern / password")
+    Credential(R.string.unlock_credential)
 }
 
 object FaceUnlockLog {

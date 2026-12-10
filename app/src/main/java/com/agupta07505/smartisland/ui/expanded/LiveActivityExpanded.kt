@@ -69,14 +69,14 @@ fun LiveActivityExpanded(
 
     val (etaText, progressRatio, statusTitle, subStatusText) = remember(notification) {
         if (notification == null) {
-            Tuple4("Active", 0.65f, "Live Tracking", context.getString(R.string.u_293))
+            Tuple4("Active", 0.65f, "Live Tracking", context.getString(R.string.exp_live_activity_tracking_real_time))
         } else {
             val text = "${notification.title} ${notification.text}"
             val matcher = java.util.regex.Pattern.compile("(\\d+)\\s*(?:mins?|minutes?|min|m)\\b", java.util.regex.Pattern.CASE_INSENSITIVE).matcher(text)
             val eta = if (matcher.find()) "${matcher.group(1)} min" else "Active"
             val pct = if (notification.progressMax > 0) (notification.progress.toFloat() / notification.progressMax.toFloat()).coerceIn(0.15f, 0.95f) else 0.65f
             val title = if (notification.title.isNotBlank()) notification.title else notification.appName
-            val sub = if (notification.text.isNotBlank()) notification.text else context.getString(R.string.u_156)
+            val sub = if (notification.text.isNotBlank()) notification.text else context.getString(R.string.exp_live_activity_update)
             Tuple4(eta, pct, title, sub)
         }
     }
@@ -225,9 +225,9 @@ fun LiveActivityExpanded(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(stringResource(R.string.u_139), color = LocalIslandPalette.current.textMuted, fontSize = 10.sp)
+                Text(stringResource(R.string.exp_live_activity_initial), color = LocalIslandPalette.current.textMuted, fontSize = 10.sp)
                 Text("Traveled ${(progressRatio * 100).toInt()}%", color = brandColor, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                Text(stringResource(R.string.u_081), color = LocalIslandPalette.current.textMuted, fontSize = 10.sp)
+                Text(stringResource(R.string.exp_live_activity_destination), color = LocalIslandPalette.current.textMuted, fontSize = 10.sp)
             }
         }
 
@@ -282,7 +282,7 @@ fun LiveActivityExpanded(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.KeyboardArrowDown,
-                    contentDescription = stringResource(R.string.u_188),
+                    contentDescription = stringResource(R.string.exp_live_activity_open_app),
                     tint = LocalIslandPalette.current.text,
                     modifier = Modifier.size(16.dp)
                 )

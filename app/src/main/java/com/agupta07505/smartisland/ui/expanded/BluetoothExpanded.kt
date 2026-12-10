@@ -116,7 +116,7 @@ fun BluetoothExpanded(
             ) {
                 Icon(
                     imageVector = connectivityLeadingIcon(notification?.category),
-                    contentDescription = stringResource(R.string.u_071),
+                    contentDescription = stringResource(R.string.island_status_connection),
                     tint = accent,
                     modifier = Modifier.size(24.dp)
                 )
@@ -144,7 +144,7 @@ fun BluetoothExpanded(
                         )
                         Spacer(Modifier.width(6.dp))
                         Text(
-                            text = if (settings.showBluetoothBattery && batteryLevel != null && !lost) stringResource(R.string.u_069) else statusText,
+                            text = if (settings.showBluetoothBattery && batteryLevel != null && !lost) stringResource(R.string.exp_bluetooth_connected) else statusText,
                             color = if (lost) accent else LocalIslandPalette.current.success,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold
@@ -261,7 +261,7 @@ fun BluetoothExpanded(
                         ) {
                             Icon(
                                 imageVector = batteryIcon,
-                                contentDescription = stringResource(R.string.u_041),
+                                contentDescription = stringResource(R.string.exp_bluetooth_battery_level),
                                 tint = batteryColor,
                                 modifier = Modifier.size(18.dp)
                             )
@@ -284,7 +284,7 @@ fun BluetoothExpanded(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Headphones,
-                            contentDescription = stringResource(R.string.u_091),
+                            contentDescription = stringResource(R.string.island_item_earbuds),
                             tint = Color(settings.bluetoothColor),
                             modifier = Modifier.size(24.dp)
                         )
@@ -294,7 +294,7 @@ fun BluetoothExpanded(
         } else {
             Image(
                 painter = painterResource(id = R.drawable.ic_bluetooth_device),
-                contentDescription = stringResource(R.string.u_050),
+                contentDescription = stringResource(R.string.exp_bluetooth_device_image),
                 modifier = Modifier
                     .size(46.dp)
                     .clip(RoundedCornerShape(12.dp))

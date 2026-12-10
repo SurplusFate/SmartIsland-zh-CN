@@ -483,7 +483,7 @@ fun NotificationExpanded(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.Send,
-                        contentDescription = stringResource(R.string.u_244),
+                        contentDescription = stringResource(R.string.exp_action_send_reply),
                         tint = if (replyText.isNotBlank()) Color.White else LocalIslandPalette.current.textTertiary,
                         modifier = Modifier.size(16.dp)
                     )
@@ -577,7 +577,7 @@ fun NotificationExpanded(
                     ) {
                         Icon(
                             imageVector = if (textExpanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
-                            contentDescription = if (textExpanded) "Show less" else stringResource(R.string.u_252),
+                            contentDescription = if (textExpanded) "Show less" else stringResource(R.string.exp_action_show_more),
                             tint = LocalIslandPalette.current.text,
                             modifier = Modifier.size(16.dp)
                         )
@@ -648,7 +648,7 @@ internal fun ExpandedMediaViewer(
         ) {
             Icon(
                 imageVector = Icons.Rounded.KeyboardArrowUp,
-                contentDescription = stringResource(R.string.u_064),
+                contentDescription = stringResource(R.string.exp_action_close_picture),
                 tint = Color.White,
                 modifier = Modifier.size(22.dp)
             )

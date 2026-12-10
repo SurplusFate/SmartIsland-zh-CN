@@ -67,14 +67,14 @@ fun DiagnosticsSection(
     }
 
     val exportLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.CreateDocument(stringResource(R.string.u_395))
+        contract = ActivityResultContracts.CreateDocument(stringResource(R.string.mime_plain))
     ) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
         scope.launch {
             val result = AppLogRecorder.exportLogsToUri(context, uri, settings)
             Toast.makeText(
                 context,
-                if (result.isSuccess) context.getString(R.string.u_158) else "Export failed: ${result.exceptionOrNull()?.localizedMessage ?: "IO error"}",
+                if (result.isSuccess) context.getString(R.string.diag_log_exported) else "Export failed: ${result.exceptionOrNull()?.localizedMessage ?: "IO error"}",
                 Toast.LENGTH_LONG
             ).show()
         }
@@ -97,13 +97,13 @@ fun DiagnosticsSection(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = stringResource(R.string.u_220),
+                            text = stringResource(R.string.diag_action_record_log),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold
                         )
                         Text(
-                            text = stringResource(R.string.u_299) +
-                                stringResource(R.string.u_282),
+                            text = stringResource(R.string.diag_missed_call_hint) +
+                                stringResource(R.string.diag_log_persistence_note),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -118,7 +118,7 @@ fun DiagnosticsSection(
                     )
                 }
                 Text(
-                    text = "${if (settings.recordLogs) "Recording" else stringResource(R.string.u_181)} • $entryCount entries",
+                    text = "${if (settings.recordLogs) "Recording" else stringResource(R.string.diag_not_recording)} • $entryCount entries",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -134,26 +134,26 @@ fun DiagnosticsSection(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Text(
-                    text = stringResource(R.string.u_105),
+                    text = stringResource(R.string.diag_export_or_clear),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold
                 )
                 Text(
-                    text = stringResource(R.string.u_284) +
-                        stringResource(R.string.u_337) +
-                        stringResource(R.string.u_362),
+                    text = stringResource(R.string.diag_report_contents_note) +
+                        stringResource(R.string.diag_report_logcat_note) +
+                        stringResource(R.string.diag_share_warning_note),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Button(onClick = {
-                        val stamp = SimpleDateFormat(context.getString(R.string.u_408), Locale.US).format(Date())
+                        val stamp = SimpleDateFormat(context.getString(R.string.date_pattern_filename), Locale.US).format(Date())
                         exportLauncher.launch("smartisland_log_$stamp.txt")
-                    }) { Text(stringResource(R.string.u_104)) }
+                    }) { Text(stringResource(R.string.diag_action_export_log)) }
                     OutlinedButton(onClick = {
                         AppLogRecorder.clear(context)
                         entryCount = AppLogRecorder.getLogCount()
-                    }) { Text(stringResource(R.string.u_061)) }
+                    }) { Text(stringResource(R.string.lab_action_clear)) }
                 }
             }
         }

@@ -130,14 +130,14 @@ fun IslandNotification.fireAction(context: Context, action: com.agupta07505.smar
     )
     if (refusal != null || intent == null) {
         com.agupta07505.smartisland.util.AppLogRecorder.w(
-            context.getString(R.string.u_054),
+            context.getString(R.string.exp_button_press),
             "pkg=$packageName '${action.title}' (${classifyAction(action.title)}) not sent: $refusal"
         )
         return false
     }
     val sent = triggerAction(context, packageName, intent, action.title, contentIntent)
     com.agupta07505.smartisland.util.AppLogRecorder.d(
-        context.getString(R.string.u_054),
+        context.getString(R.string.exp_button_press),
         "pkg=$packageName '${action.title}' (${classifyAction(action.title)}) via=${if (action.viaView) "view" else "app"} sent=$sent"
     )
     if (sent) SmartIslandRepositories.notificationRepository(context).resetTimer()

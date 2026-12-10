@@ -7,6 +7,8 @@
 
 package com.agupta07505.smartisland.model
 
+import com.agupta07505.smartisland.R
+
 /**
  * Do Not Disturb / mode idle widget: the pill's left slot shows the active mode's glyph, the island its glyph and
  * name. Pure rules; reading the system is util/DndModeReader.kt.
@@ -25,7 +27,12 @@ data class ModeStatus(
     /** Plain interruption filter in effect ([DndModes.FILTER_*]); 0 otherwise. */
     val filter: Int = 0,
     val iconRes: Int = 0,
-    val iconPackage: String = ""
+    val iconPackage: String = "",
+    /**
+     * Localised name of the mode, as a string resource id; 0 when the system's own name should be used.
+     * The widget prefers this over [name] so the built-in mode names read in the user's language.
+     */
+    val nameRes: Int = 0
 ) {
     companion object {
         val Off = ModeStatus(active = false)
@@ -44,10 +51,24 @@ object DndModes {
 
     /** Plain Do Not Disturb as [filter] describes it, for phones that cannot tell which mode is on. */
     fun fromFilter(filter: Int): ModeStatus = when (filter) {
-        FILTER_PRIORITY -> ModeStatus(true, ModeKind.Dnd, defaultName(ModeKind.Dnd), filter = filter)
-        FILTER_NONE -> ModeStatus(true, ModeKind.TotalSilence, defaultName(ModeKind.TotalSilence), filter = filter)
-        FILTER_ALARMS -> ModeStatus(true, ModeKind.AlarmsOnly, defaultName(ModeKind.AlarmsOnly), filter = filter)
+        FILTER_PRIORITY -> ModeStatus(true, ModeKind.Dnd, defaultName(ModeKind.Dnd), filter = filter, nameRes = defaultNameRes(ModeKind.Dnd))
+        FILTER_NONE -> ModeStatus(true, ModeKind.TotalSilence, defaultName(ModeKind.TotalSilence), filter = filter, nameRes = defaultNameRes(ModeKind.TotalSilence))
+        FILTER_ALARMS -> ModeStatus(true, ModeKind.AlarmsOnly, defaultName(ModeKind.AlarmsOnly), filter = filter, nameRes = defaultNameRes(ModeKind.AlarmsOnly))
         else -> ModeStatus.Off
+    }
+
+    /** Localised default name of a mode kind. [defaultNameRes] returns the string resource id. */
+    fun defaultNameRes(kind: ModeKind): Int = when (kind) {
+        ModeKind.Dnd -> R.string.dnd_dnd
+        ModeKind.TotalSilence -> R.string.dnd_total_silence
+        ModeKind.AlarmsOnly -> R.string.dnd_alarms_only
+        ModeKind.Bedtime -> R.string.dnd_bedtime
+        ModeKind.Driving -> R.string.dnd_driving
+        ModeKind.Theater -> R.string.dnd_theater
+        ModeKind.Gaming -> R.string.dnd_gaming
+        ModeKind.Work -> R.string.dnd_work
+        ModeKind.Schedule -> R.string.dnd_schedule
+        ModeKind.Custom -> R.string.dnd_custom
     }
 
     fun defaultName(kind: ModeKind): String = when (kind) {
@@ -98,6 +119,14 @@ object DndModes {
     fun pick(active: List<ModeStatus>): ModeStatus? = active.minByOrNull { rank(it.kind) }
 
     fun withName(kind: ModeKind, name: String?): String = name?.trim().takeUnless { it.isNullOrEmpty() } ?: defaultName(kind)
+
+    /** Localised one-line explanation of what the current mode lets through. */
+    fun detailRes(status: ModeStatus): Int = when {
+        status.fromRule -> R.string.dnd_detail_mode_on
+        status.filter == FILTER_NONE -> R.string.dnd_detail_nothing
+        status.filter == FILTER_ALARMS -> R.string.dnd_detail_alarms_only
+        else -> R.string.dnd_detail_priority_only
+    }
 
     fun detail(status: ModeStatus): String = when {
         status.fromRule -> "Mode is on"

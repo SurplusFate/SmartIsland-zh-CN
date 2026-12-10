@@ -79,7 +79,7 @@ class FaceUnlockWatcher(
                             }
                             val type = FaceUnlockLog.classifyUnlock(line)
                             if (type != null && UnlockTypeTracker.record(type, System.currentTimeMillis())) {
-                                AppLogRecorder.d(TAG, "unlock type ${type.label}: ${line.take(300)}")
+                                AppLogRecorder.d(TAG, "unlock type ${type.name}: ${line.take(300)}")
                                 onUnlock(type, line)
                             }
                         }

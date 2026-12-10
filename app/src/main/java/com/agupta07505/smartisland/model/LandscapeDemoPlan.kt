@@ -14,22 +14,22 @@ import com.agupta07505.smartisland.data.SmartIslandSettings
 
 /** Landscape Lab: the matrix of landscape situations and the script played in each. */
 enum class LabRotation(val labelRes: Int, val reversed: Boolean) {
-    NORMAL(R.string.u_179, false),
-    REVERSE(R.string.u_227, true)
+    NORMAL(R.string.lab_normal_landscape, false),
+    REVERSE(R.string.lab_reverse_landscape, true)
 }
 
 enum class LabIdle(val labelRes: Int, val position: String, val cameraReported: Boolean) {
-    AUTO_CAMERA(R.string.u_129, SmartIslandSettings.LANDSCAPE_POSITION_AUTO, true),
-    AUTO_NO_CAMERA(R.string.u_131, SmartIslandSettings.LANDSCAPE_POSITION_AUTO, false),
-    LEFT(R.string.u_130, SmartIslandSettings.LANDSCAPE_POSITION_LEFT, false),
-    RIGHT(R.string.u_132, SmartIslandSettings.LANDSCAPE_POSITION_RIGHT, false),
-    MIDDLE(R.string.u_133, SmartIslandSettings.LANDSCAPE_POSITION_MIDDLE, false)
+    AUTO_CAMERA(R.string.lab_idle_camera_cutout, SmartIslandSettings.LANDSCAPE_POSITION_AUTO, true),
+    AUTO_NO_CAMERA(R.string.lab_idle_no_cutout, SmartIslandSettings.LANDSCAPE_POSITION_AUTO, false),
+    LEFT(R.string.lab_idle_left_corner, SmartIslandSettings.LANDSCAPE_POSITION_LEFT, false),
+    RIGHT(R.string.lab_idle_right_corner, SmartIslandSettings.LANDSCAPE_POSITION_RIGHT, false),
+    MIDDLE(R.string.lab_idle_top_middle, SmartIslandSettings.LANDSCAPE_POSITION_MIDDLE, false)
 }
 
 enum class LabPill(val labelRes: Int, val position: String) {
-    LEFT(R.string.u_201, SmartIslandSettings.LANDSCAPE_POSITION_LEFT),
-    MIDDLE(R.string.u_202, SmartIslandSettings.LANDSCAPE_POSITION_MIDDLE),
-    RIGHT(R.string.u_203, SmartIslandSettings.LANDSCAPE_POSITION_RIGHT)
+    LEFT(R.string.lab_pill_left, SmartIslandSettings.LANDSCAPE_POSITION_LEFT),
+    MIDDLE(R.string.lab_pill_middle, SmartIslandSettings.LANDSCAPE_POSITION_MIDDLE),
+    RIGHT(R.string.lab_pill_right, SmartIslandSettings.LANDSCAPE_POSITION_RIGHT)
 }
 
 data class LabStage(val rotation: LabRotation, val idle: LabIdle, val pill: LabPill) {
@@ -129,28 +129,28 @@ const val LAB_INTERRUPT_AFTER_MS = 170L
  * island. [quick] steps are the short run: entry, expand, exit.
  */
 fun labSteps(): List<LabStep> = listOf(
-    LabStep("idle", R.string.u_128, listOf(LabAction.RemoveAll), 1400, quick = true),
-    LabStep("enter", R.string.u_058, listOf(LabAction.Post(LabCard.MUSIC)), 2000, quick = true),
-    LabStep("expand", R.string.u_100, listOf(LabAction.Expand), 2400, quick = true),
-    LabStep("collapse", R.string.u_066, listOf(LabAction.Collapse), 1400, quick = false),
+    LabStep("idle", R.string.lab_idle_circle, listOf(LabAction.RemoveAll), 1400, quick = true),
+    LabStep("enter", R.string.lab_step_card_arrives, listOf(LabAction.Post(LabCard.MUSIC)), 2000, quick = true),
+    LabStep("expand", R.string.lab_action_expand, listOf(LabAction.Expand), 2400, quick = true),
+    LabStep("collapse", R.string.lab_action_collapse, listOf(LabAction.Collapse), 1400, quick = false),
     LabStep(
-        "second_slide", R.string.u_239,
+        "second_slide", R.string.lab_step_second_app_slide_merge,
         listOf(LabAction.SetMerge(SLIDE), LabAction.Post(LabCard.MESSAGE)), 2400, quick = false
     ),
     LabStep(
-        "second_bubble", R.string.u_238,
+        "second_bubble", R.string.lab_step_second_app_bubble_merge,
         listOf(
             LabAction.Remove(LabCard.MESSAGE), LabAction.Wait(900), LabAction.SetMerge(BUBBLE),
             LabAction.Post(LabCard.MESSAGE)
         ), 2800, quick = false
     ),
-    LabStep("third", R.string.u_285, listOf(LabAction.Post(LabCard.DOWNLOAD)), 2400, quick = false),
+    LabStep("third", R.string.lab_step_third_app_cutout, listOf(LabAction.Post(LabCard.DOWNLOAD)), 2400, quick = false),
     LabStep(
-        "expand_many", R.string.u_101,
+        "expand_many", R.string.lab_step_expand_three_apps,
         listOf(LabAction.Expand), 2600, quick = false
     ),
     LabStep(
-        "siblings", R.string.u_233,
+        "siblings", R.string.lab_step_sibling_picker_away,
         listOf(
             LabAction.Collapse, LabAction.Wait(500), LabAction.RemoveAll, LabAction.Wait(900),
             LabAction.Post(LabCard.SIBLING_A), LabAction.Post(LabCard.SIBLING_B), LabAction.Post(LabCard.SIBLING_C),
@@ -158,33 +158,33 @@ fun labSteps(): List<LabStep> = listOf(
         ), 2800, quick = false
     ),
     LabStep(
-        "picker_close", R.string.u_199,
+        "picker_close", R.string.lab_step_picker_closes,
         listOf(LabAction.ClosePicker, LabAction.Wait(500), LabAction.Collapse), 1400, quick = false
     ),
     LabStep(
-        "call", R.string.u_136,
+        "call", R.string.lab_step_incoming_call_expanded,
         listOf(LabAction.RemoveAll, LabAction.Wait(900), LabAction.Post(LabCard.CALL, autoExpand = true)), 2800, quick = false
     ),
     LabStep(
-        "popup", R.string.u_250,
+        "popup", R.string.lab_step_short_event_waits,
         listOf(
             LabAction.Collapse, LabAction.Wait(500), LabAction.RemoveAll, LabAction.Wait(900),
             LabAction.Post(LabCard.MUSIC), LabAction.Wait(1400), LabAction.Post(LabCard.PLUG)
         ), 3200, quick = false
     ),
-    LabStep("exit", R.string.u_148, listOf(LabAction.RemoveAll), 2200, quick = true),
+    LabStep("exit", R.string.lab_step_last_card_gone, listOf(LabAction.RemoveAll), 2200, quick = true),
     LabStep(
-        "interrupt", R.string.u_059,
+        "interrupt", R.string.lab_step_card_returns,
         listOf(
             LabAction.Post(LabCard.MUSIC), LabAction.Wait(1600), LabAction.RemoveAll,
             LabAction.Wait(LAB_INTERRUPT_AFTER_MS), LabAction.Post(LabCard.MUSIC)
         ), 2400, quick = false
     ),
     LabStep(
-        "dot_tap", R.string.u_102,
+        "dot_tap", R.string.lab_step_expand_idle_circle_tap,
         listOf(LabAction.Expand, LabAction.Wait(1500), LabAction.TapIdleDot), 3000, quick = false
     ),
-    LabStep("end", R.string.u_061, listOf(LabAction.RemoveAll), 600, quick = true)
+    LabStep("end", R.string.lab_action_clear, listOf(LabAction.RemoveAll), 600, quick = true)
 )
 
 fun labStepsFor(quick: Boolean): List<LabStep> = labSteps().filter { !quick || it.quick }

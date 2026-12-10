@@ -120,10 +120,10 @@ fun LandscapeLabSection(notificationRepository: INotificationRepository?) {
                 val shown = progress.stage
                 Text(
                     text = when {
-                        progress.waitingForLandscape || !landscape -> stringResource(R.string.u_309)
+                        progress.waitingForLandscape || !landscape -> stringResource(R.string.lab_desc_waiting_for_landscape)
                         shown != null -> "${progress.stageIndex + 1} / ${progress.stageCount}: ${stringResource(shown.rotation.labelRes)}, " +
                             "${stringResource(shown.idle.labelRes)}, ${stringResource(shown.pill.labelRes)}"
-                        else -> stringResource(R.string.u_262)
+                        else -> stringResource(R.string.lab_status_starting)
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
@@ -143,13 +143,13 @@ fun LandscapeLabSection(notificationRepository: INotificationRepository?) {
                     )
                 }
                 OutlinedButton(onClick = { LandscapeDemo.stop(notificationRepository) }, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.u_266))
+                    Text(stringResource(R.string.exp_action_stop))
                 }
             } else {
                 Text(
                     text = when {
-                        notificationRepository == null -> stringResource(R.string.u_280)
-                        stages.isEmpty() -> stringResource(R.string.u_183)
+                        notificationRepository == null -> stringResource(R.string.lab_desc_island_not_ready)
+                        stages.isEmpty() -> stringResource(R.string.lab_empty_nothing_selected)
                         progress.finished -> "Done. ${stages.size} layouts played."
                         else -> "${stages.size} layout${if (stages.size == 1) "" else "s"}, about " +
                             "${totalSeconds / 60} min ${totalSeconds % 60} s."
@@ -162,7 +162,7 @@ fun LandscapeLabSection(notificationRepository: INotificationRepository?) {
                     enabled = notificationRepository != null && stages.isNotEmpty(),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(if (landscape) "Play" else stringResource(R.string.u_206))
+                    Text(if (landscape) "Play" else stringResource(R.string.lab_action_play))
                 }
             }
         }

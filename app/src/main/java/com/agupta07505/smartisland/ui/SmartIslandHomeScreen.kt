@@ -421,7 +421,7 @@ fun SmartIslandHomeScreen(
                         .togetherWith(slideOutHorizontally(targetOffsetX = { it }) + fadeOut())
                 }
             },
-            label = stringResource(R.string.hs_002)
+            label = stringResource(R.string.home_screen_transition)
         ) { detailSection ->
             Box(Modifier.fillMaxSize()) {
             ThemedBackdrop()
@@ -658,7 +658,7 @@ private fun StudioTopHeader(
             if (appIcon != null) {
                 Image(
                     bitmap = appIcon,
-                    contentDescription = stringResource(R.string.hs_005),
+                    contentDescription = stringResource(R.string.home_smart_island_logo),
                     modifier = Modifier
                         .size(42.dp)
                         .clip(RoundedCornerShape(12.dp))
@@ -791,8 +791,8 @@ private fun MasterPowerCard(
                     .padding(bottom = 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                SetupChip(stringResource(R.string.hs_006), overlayGranted, onSetupPermissionsClick)
-                SetupChip(stringResource(R.string.hs_007), notificationGranted, onSetupPermissionsClick)
+                SetupChip(stringResource(R.string.home_chip_accessibility), overlayGranted, onSetupPermissionsClick)
+                SetupChip(stringResource(R.string.home_chip_notifications), notificationGranted, onSetupPermissionsClick)
             }
             Box(
                 modifier = Modifier
@@ -826,7 +826,7 @@ private fun MasterPowerCard(
 
 @Composable
 private fun ThemeModeSelector(selected: String, onSelected: (String) -> Unit) {
-    val options = listOf("system" to stringResource(R.string.hs_008), "light" to stringResource(R.string.hs_009), "dark" to stringResource(R.string.hs_010))
+    val options = listOf("system" to stringResource(R.string.demo_app_system), "light" to stringResource(R.string.home_theme_light), "dark" to stringResource(R.string.home_theme_dark))
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -904,7 +904,7 @@ private fun SettingsOverviewSection(
         SettingsCategoryGroup(title = stringResource(R.string.category_system_core)) {
             FeatureStudioNavigationCard(
                 title = stringResource(R.string.card_permissions_setup_title),
-                subtitle = stringResource(R.string.hs_011),
+                subtitle = stringResource(R.string.home_subtitle_permissions),
                 icon = Icons.Rounded.Shield,
                 iconColor = BadgeGreen,
                 statusText = if (!canEnable) stringResource(R.string.status_action_required) else null,
@@ -914,7 +914,7 @@ private fun SettingsOverviewSection(
 
             FeatureStudioNavigationCard(
                 title = stringResource(R.string.card_backup_restore_title),
-                subtitle = stringResource(R.string.hs_012),
+                subtitle = stringResource(R.string.home_subtitle_backup),
                 icon = Icons.Rounded.SettingsBackupRestore,
                 iconColor = BadgeBlue,
                 onClick = { onNavigateTo(FeatureDetailSection.BackupRestore) }
@@ -922,7 +922,7 @@ private fun SettingsOverviewSection(
 
             FeatureStudioNavigationCard(
                 title = stringResource(R.string.card_updates_downloads_title),
-                subtitle = stringResource(R.string.hs_013),
+                subtitle = stringResource(R.string.home_subtitle_updates),
                 icon = Icons.Rounded.Download,
                 iconColor = BadgeTeal,
                 onClick = { onNavigateTo(FeatureDetailSection.UpdatesAndDownloads) }
@@ -930,7 +930,7 @@ private fun SettingsOverviewSection(
 
             FeatureStudioNavigationCard(
                 title = stringResource(R.string.card_support_requests_title),
-                subtitle = stringResource(R.string.hs_014),
+                subtitle = stringResource(R.string.home_subtitle_support),
                 icon = Icons.Rounded.People,
                 iconColor = BadgePink,
                 onClick = { onNavigateTo(FeatureDetailSection.SupportCommunity) }
@@ -938,10 +938,10 @@ private fun SettingsOverviewSection(
 
             FeatureStudioNavigationCard(
                 title = stringResource(R.string.card_developer_options_title),
-                subtitle = stringResource(R.string.hs_015),
+                subtitle = stringResource(R.string.home_subtitle_developer_options),
                 icon = Icons.Rounded.Code,
                 iconColor = BadgeSlate,
-                statusText = if (settings.recordLogs) stringResource(R.string.hs_016) else null,
+                statusText = if (settings.recordLogs) stringResource(R.string.home_status_recording) else null,
                 statusColor = MaterialTheme.colorScheme.primary,
                 onClick = { onNavigateTo(FeatureDetailSection.DeveloperOptions) }
             )
@@ -976,7 +976,7 @@ private fun SettingsOverviewSection(
 
                 FeatureStudioNavigationCard(
                     title = stringResource(R.string.card_color_studio_title),
-                    subtitle = stringResource(R.string.hs_017),
+                    subtitle = stringResource(R.string.home_subtitle_color_studio),
                     icon = Icons.Rounded.Palette,
                     iconColor = BadgeViolet,
                     statusText = stringResource(R.string.card_color_studio_status, (settings.opacity * 100).toInt()),
@@ -986,7 +986,7 @@ private fun SettingsOverviewSection(
                 CollapsibleCard(
                     title = stringResource(R.string.island_font_title),
                     stateKey = "settings_appearance_fonts",
-                    summary = stringResource(R.string.hs_018),
+                    summary = stringResource(R.string.home_summary_font_mixing),
                     icon = Icons.Rounded.FontDownload,
                     initiallyExpanded = false
                 ) {
@@ -1001,7 +1001,7 @@ private fun SettingsOverviewSection(
             SettingsCategoryGroup(title = stringResource(R.string.category_behaviors_launcher)) {
                 FeatureStudioNavigationCard(
                     title = stringResource(R.string.card_notifications_privacy_title),
-                    subtitle = stringResource(R.string.hs_019),
+                    subtitle = stringResource(R.string.home_subtitle_notifications_privacy),
                     icon = Icons.Rounded.Notifications,
                     statusText = if (settings.showOnLockScreen) stringResource(R.string.card_notifications_privacy_status_lock) else null,
                     onClick = { onNavigateTo(FeatureDetailSection.NotificationRules) }
@@ -1009,7 +1009,7 @@ private fun SettingsOverviewSection(
 
                 FeatureStudioNavigationCard(
                     title = stringResource(R.string.card_notification_history_title),
-                    subtitle = stringResource(R.string.hs_020),
+                    subtitle = stringResource(R.string.home_subtitle_notification_history),
                     icon = Icons.Rounded.History,
                     iconColor = BadgeIndigo,
                     statusText = if (settings.enableNotificationHistory) stringResource(R.string.card_notification_history_status_active) else null,
@@ -1019,7 +1019,7 @@ private fun SettingsOverviewSection(
 
                 FeatureStudioNavigationCard(
                     title = stringResource(R.string.card_app_shortcuts_title),
-                    subtitle = stringResource(R.string.hs_021),
+                    subtitle = stringResource(R.string.home_subtitle_app_shortcuts),
                     icon = Icons.Rounded.Apps,
                     iconColor = BadgeTeal,
                     statusText = if (settings.enableAppShortcuts) {
@@ -1034,7 +1034,7 @@ private fun SettingsOverviewSection(
             SettingsCategoryGroup(title = stringResource(R.string.category_interaction)) {
                 FeatureStudioNavigationCard(
                     title = stringResource(R.string.card_gestures_guide_title),
-                    subtitle = stringResource(R.string.hs_022),
+                    subtitle = stringResource(R.string.home_subtitle_gestures),
                     icon = Icons.Rounded.Gesture,
                     iconColor = BadgePink,
                     onClick = { onNavigateTo(FeatureDetailSection.GesturesGuide) }
@@ -1277,7 +1277,7 @@ private fun DetailScreenHost(
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                    contentDescription = stringResource(R.string.hs_024),
+                    contentDescription = stringResource(R.string.home_action_back),
                     tint = MaterialTheme.colorScheme.onSurface
                 )
             }
@@ -1290,14 +1290,14 @@ private fun DetailScreenHost(
                 FeatureDetailSection.GesturesGuide -> stringResource(R.string.detail_title_gestures_guide)
                 FeatureDetailSection.PermissionsCenter -> stringResource(R.string.detail_title_permissions_center)
                 FeatureDetailSection.BackupRestore -> stringResource(R.string.detail_title_backup_restore)
-                FeatureDetailSection.Diagnostics -> stringResource(R.string.hs_025)
+                FeatureDetailSection.Diagnostics -> stringResource(R.string.home_diagnostic_log)
                 FeatureDetailSection.Timing -> stringResource(R.string.detail_title_timing)
                 FeatureDetailSection.IdleWidgets -> stringResource(R.string.idle_widgets_title)
                 FeatureDetailSection.About -> stringResource(R.string.detail_title_about)
                 FeatureDetailSection.UpdatesAndDownloads -> stringResource(R.string.detail_title_updates_downloads)
                 FeatureDetailSection.SupportCommunity -> stringResource(R.string.detail_title_support_community)
                 FeatureDetailSection.DeveloperOptions -> stringResource(R.string.detail_title_developer_options)
-                FeatureDetailSection.FaceIdSettings -> stringResource(R.string.hs_026)
+                FeatureDetailSection.FaceIdSettings -> stringResource(R.string.home_face_id_settings)
                 FeatureDetailSection.WeatherSettings -> stringResource(R.string.weather_cfg_title)
                 FeatureDetailSection.NetSpeedSettings -> stringResource(R.string.net_cfg_title)
                 FeatureDetailSection.CalendarSettings -> stringResource(R.string.cal_cfg_title)
@@ -1490,7 +1490,7 @@ private fun WelcomeDialog(
                 if (appIcon != null) {
                     Image(
                         bitmap = appIcon,
-                        contentDescription = stringResource(R.string.hs_029),
+                        contentDescription = stringResource(R.string.home_smart_island_logo),
                         modifier = Modifier
                             .size(68.dp)
                             .clip(RoundedCornerShape(18.dp))
@@ -1595,7 +1595,7 @@ private fun WelcomeDialog(
                 }
 
                 TextButton(onClick = onTakeTour, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.hs_034), fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.home_action_take_gesture_tour), fontWeight = FontWeight.SemiBold)
                 }
             }
         }

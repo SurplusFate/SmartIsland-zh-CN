@@ -275,7 +275,7 @@ fun IslandExpandedContent(
             if (byFinger && !com.agupta07505.smartisland.model.PagerSelection.dragStillValid(shapeChangedDuringDrag)) {
                 // The pages moved under the finger: show the shown card's page again and write nothing.
                 com.agupta07505.smartisland.util.AppLogRecorder.i(
-                    context.getString(R.string.u_143),
+                    context.getString(R.string.exp_island_pager),
                     "Pager drag dropped: the cards changed during the drag (settledPage=$settled, selectedPage=${selectedPageNow.value})"
                 )
                 com.agupta07505.smartisland.model.PagerSelection.jumpTarget(settled, selectedPageNow.value, cards.size)

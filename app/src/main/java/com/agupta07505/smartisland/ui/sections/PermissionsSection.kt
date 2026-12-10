@@ -202,10 +202,10 @@ fun PermissionsSection(
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             val shizukuStateText = when {
-                                !ShizukuManager.isInstalled(context) -> stringResource(R.string.pm_001)
-                                !ShizukuManager.isBinderAvailable() -> stringResource(R.string.pm_002)
-                                !ShizukuManager.hasPermission() -> stringResource(R.string.pm_003)
-                                else -> stringResource(R.string.pm_004)
+                                !ShizukuManager.isInstalled(context) -> stringResource(R.string.perm_shizuku_not_installed)
+                                !ShizukuManager.isBinderAvailable() -> stringResource(R.string.perm_shizuku_not_running)
+                                !ShizukuManager.hasPermission() -> stringResource(R.string.perm_shizuku_permission_required)
+                                else -> stringResource(R.string.perm_shizuku_ready_to_grant)
                             }
                             Text(
                                 text = shizukuStateText,
@@ -267,7 +267,7 @@ fun PermissionsSection(
                                     result.onSuccess {
                                         Toast.makeText(
                                             context,
-                                            context.getString(R.string.pm_005),
+                                            context.getString(R.string.perm_accessibility_repaired),
                                             Toast.LENGTH_SHORT
                                         ).show()
                                         onRefreshPermissions()
@@ -286,7 +286,7 @@ fun PermissionsSection(
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                 ) {
                     Text(
-                        text = if (isRepairingAccessibility) stringResource(R.string.pm_006) else stringResource(R.string.pm_007),
+                        text = if (isRepairingAccessibility) stringResource(R.string.perm_accessibility_repairing) else stringResource(R.string.perm_action_repair_accessibility),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -476,7 +476,7 @@ fun PermissionsSection(
                         }
                         Column {
                             Text(
-                                text = stringResource(R.string.pm_008),
+                                text = stringResource(R.string.perm_action_suppress_overlay_warning),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -489,7 +489,7 @@ fun PermissionsSection(
                                         .padding(horizontal = 8.dp, vertical = 2.dp)
                                 ) {
                                     Text(
-                                        text = stringResource(R.string.pm_009),
+                                        text = stringResource(R.string.perm_state_configured),
                                         color = Color(0xFF0F9F6E),
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold
@@ -507,18 +507,18 @@ fun PermissionsSection(
                             }
                             context.safeStartActivity(
                                 intent,
-                                context.getString(R.string.pm_010)
+                                context.getString(R.string.perm_note_cannot_open_notif_settings)
                             )
                         },
                         shape = RoundedCornerShape(10.dp),
                         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
                     ) {
-                        Text(if (isOverlayWarningDisabled) stringResource(R.string.pm_011) else stringResource(R.string.pm_012), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        Text(if (isOverlayWarningDisabled) stringResource(R.string.perm_action_open) else stringResource(R.string.perm_action_hide_alert), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    text = stringResource(R.string.pm_013),
+                    text = stringResource(R.string.perm_note_suppress_overlay_warning),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     lineHeight = 16.sp
@@ -565,7 +565,7 @@ fun PermissionsSection(
                         }
                         Column {
                             Text(
-                                text = stringResource(R.string.pm_014),
+                                text = stringResource(R.string.perm_oem_autostart_title),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -578,7 +578,7 @@ fun PermissionsSection(
                                         .padding(horizontal = 8.dp, vertical = 2.dp)
                                 ) {
                                     Text(
-                                        text = stringResource(R.string.pm_015),
+                                        text = stringResource(R.string.perm_state_configured),
                                         color = Color(0xFF0F9F6E),
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold
@@ -596,7 +596,7 @@ fun PermissionsSection(
                                         val result = ShizukuManager.grantOemAutostartAndKillProtection(context)
                                         result.onSuccess {
                                             isOemAutostartEnabled = true
-                                            Toast.makeText(context, context.getString(R.string.pm_016), Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, context.getString(R.string.perm_oem_autostart_granted), Toast.LENGTH_SHORT).show()
                                         }.onFailure { err ->
                                             Toast.makeText(context, "Error: ${err.localizedMessage}", Toast.LENGTH_SHORT).show()
                                         }
@@ -605,7 +605,7 @@ fun PermissionsSection(
                                 shape = RoundedCornerShape(10.dp),
                                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                             ) {
-                                Text(stringResource(R.string.pm_017), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                Text(stringResource(R.string.perm_shizuku_label), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                             }
                         }
                         OutlinedButton(
@@ -616,13 +616,13 @@ fun PermissionsSection(
                             shape = RoundedCornerShape(10.dp),
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
                         ) {
-                            Text(stringResource(R.string.pm_018), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                            Text(stringResource(R.string.perm_action_fix_kills), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    text = stringResource(R.string.pm_019),
+                    text = stringResource(R.string.perm_note_oem_autostart),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     lineHeight = 16.sp

@@ -46,7 +46,7 @@ internal fun formatSeconds(ms: Float): String {
 
 internal fun formatMinutes(context: Context, minutes: Float): String {
     val m = minutes.roundToInt()
-    return if (m <= 0) context.getString(R.string.u_173) else "$m min"
+    return if (m <= 0) context.getString(R.string.timing_option_never) else "$m min"
 }
 
 /** Rounds [value] to the nearest multiple of [step] and keeps it inside [min]..[max]. */

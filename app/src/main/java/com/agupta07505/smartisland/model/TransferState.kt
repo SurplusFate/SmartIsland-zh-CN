@@ -7,11 +7,13 @@
 
 package com.agupta07505.smartisland.model
 
-/** Where a transfer card is in its life; shown as the badge on the expanded card. */
-enum class TransferState(val badge: String?) {
+import com.agupta07505.smartisland.R
+
+/** Where a transfer card is in its life; shown as the badge on the expanded card. [badgeRes] is a string resource id. */
+enum class TransferState(val badgeRes: Int?) {
     ACTIVE(null),
-    PAUSED("Paused"),
-    WAITING("Waiting"),
-    FAILED("Failed"),
-    COMPLETE("Done")
+    PAUSED(R.string.tr_paused),
+    WAITING(R.string.tr_waiting),
+    FAILED(R.string.tr_failed),
+    COMPLETE(R.string.tr_done)
 }

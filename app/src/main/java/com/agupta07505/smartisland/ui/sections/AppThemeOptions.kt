@@ -51,24 +51,24 @@ import com.agupta07505.smartisland.ui.glass.Switch
 // Settings > Appearance: the liquid glass switch, Material You, and the Material colour picker for the app's accent.
 
 private val MaterialAccentSwatches: List<Pair<Long, Int>> = listOf(
-    0xFFF44336L to R.string.u_401,
-    0xFFE91E63L to R.string.u_204,
-    0xFF9C27B0L to R.string.u_215,
-    0xFF673AB7L to R.string.u_079,
-    0xFF3F51B5L to R.string.u_138,
-    0xFF2196F3L to R.string.u_047,
-    0xFF03A9F4L to R.string.u_149,
-    0xFF00BCD4L to R.string.u_076,
-    0xFF009688L to R.string.u_279,
-    0xFF4CAF50L to R.string.u_121,
-    0xFF8BC34AL to R.string.u_150,
-    0xFFCDDC39L to R.string.u_154,
-    0xFFFFC107L to R.string.u_027,
-    0xFFFF9800L to R.string.u_190,
-    0xFFFF5722L to R.string.u_078,
-    0xFF795548L to R.string.u_053,
-    0xFF607D8BL to R.string.u_048,
-    0xFF4A8CFFL to R.string.u_039
+    0xFFF44336L to R.string.color_red,
+    0xFFE91E63L to R.string.color_pink,
+    0xFF9C27B0L to R.string.color_purple,
+    0xFF673AB7L to R.string.theme_colour_deep_purple,
+    0xFF3F51B5L to R.string.theme_colour_indigo,
+    0xFF2196F3L to R.string.theme_colour_blue,
+    0xFF03A9F4L to R.string.theme_colour_light_blue,
+    0xFF00BCD4L to R.string.theme_colour_cyan,
+    0xFF009688L to R.string.color_teal,
+    0xFF4CAF50L to R.string.theme_colour_green,
+    0xFF8BC34AL to R.string.theme_colour_light_green,
+    0xFFCDDC39L to R.string.theme_colour_lime,
+    0xFFFFC107L to R.string.theme_colour_amber,
+    0xFFFF9800L to R.string.color_orange,
+    0xFFFF5722L to R.string.theme_colour_deep_orange,
+    0xFF795548L to R.string.theme_colour_brown,
+    0xFF607D8BL to R.string.theme_colour_blue_grey,
+    0xFF4A8CFFL to R.string.theme_colour_azure_default
 )
 
 private const val SWATCHES_PER_ROW = 6
@@ -95,16 +95,16 @@ fun AppThemeOptions(
     val usingDynamic = settings.materialYou && dynamicAvailable
     Column {
         ThemeToggleRow(
-            title = stringResource(R.string.u_306),
-            subtitle = stringResource(R.string.u_294),
+            title = stringResource(R.string.theme_vibrant_colours),
+            subtitle = stringResource(R.string.theme_glass_panels_note),
             checked = settings.liquidGlassTheme,
             onChange = onLiquidGlassChange
         )
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
         if (dynamicAvailable) {
             ThemeToggleRow(
-                title = stringResource(R.string.u_163),
-                subtitle = stringResource(R.string.u_277),
+                title = stringResource(R.string.theme_material_you_colours),
+                subtitle = stringResource(R.string.theme_wallpaper_colours_note),
                 checked = settings.materialYou,
                 onChange = onMaterialYouChange
             )
@@ -119,13 +119,13 @@ fun AppThemeOptions(
         ) {
             Column {
                 Text(
-                    text = stringResource(R.string.u_022),
+                    text = stringResource(R.string.theme_accent_colour),
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = if (usingDynamic) stringResource(R.string.u_182) else stringResource(R.string.u_198),
+                    text = if (usingDynamic) stringResource(R.string.theme_note_material_you_on) else stringResource(R.string.theme_material_colour_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -192,7 +192,7 @@ private fun CustomHueSlider(accent: Long, enabled: Boolean, onAccentChange: (Lon
     var hue by remember(accent) { mutableFloatStateOf(hueOf(accent)) }
     val rainbow = remember { (0..12).map { Color.hsv(it * 30f, 0.80f, 0.95f) } }
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(stringResource(R.string.u_075), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.theme_colour_custom_hue), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Box(modifier = Modifier.fillMaxWidth().height(36.dp), contentAlignment = Alignment.Center) {
             Box(
                 modifier = Modifier

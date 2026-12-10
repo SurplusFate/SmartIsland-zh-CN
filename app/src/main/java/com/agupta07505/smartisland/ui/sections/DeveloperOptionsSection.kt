@@ -113,7 +113,7 @@ fun DeveloperOptionsSection(
     }
 
     val exportLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.CreateDocument(stringResource(R.string.u_395))
+        contract = ActivityResultContracts.CreateDocument(stringResource(R.string.mime_plain))
     ) { uri: Uri? ->
         if (uri == null) {
             isExporting = false
@@ -262,7 +262,7 @@ fun DeveloperOptionsSection(
 
                 Button(
                     onClick = {
-                        val timestamp = SimpleDateFormat(context.getString(R.string.u_408), Locale.US).format(Date())
+                        val timestamp = SimpleDateFormat(context.getString(R.string.date_pattern_filename), Locale.US).format(Date())
                         exportLauncher.launch("smartisland_logs_$timestamp.txt")
                     },
                     modifier = Modifier.fillMaxWidth(),
@@ -293,7 +293,7 @@ fun DeveloperOptionsSection(
                                     val sendIntent = Intent().apply {
                                         action = Intent.ACTION_SEND
                                         putExtra(Intent.EXTRA_TEXT, report)
-                                        type = context.getString(R.string.u_395)
+                                        type = context.getString(R.string.mime_plain)
                                     }
                                     val shareIntent = Intent.createChooser(sendIntent, context.getString(R.string.share_logs_title))
                                     context.startActivity(shareIntent)
@@ -318,7 +318,7 @@ fun DeveloperOptionsSection(
                                 val report = AppLogRecorder.generateDiagnosticReport(context, settings)
                                 withContext(Dispatchers.Main) {
                                     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                    val clip = ClipData.newPlainText(context.getString(R.string.u_257), report)
+                                    val clip = ClipData.newPlainText(context.getString(R.string.dev_island_diagnostic_logs), report)
                                     clipboard.setPrimaryClip(clip)
                                     Toast.makeText(context, context.getString(R.string.toast_logs_copied), Toast.LENGTH_SHORT).show()
                                 }
@@ -406,11 +406,11 @@ fun DeveloperOptionsSection(
                 )
                 DiagnosticItem(
                     label = "Overlay Permission",
-                    value = if (Settings.canDrawOverlays(context)) "Granted" else stringResource(R.string.u_080)
+                    value = if (Settings.canDrawOverlays(context)) "Granted" else stringResource(R.string.dev_permission_denied)
                 )
                 DiagnosticItem(
                     label = "Shizuku Status",
-                    value = if (ShizukuManager.isBinderAvailable() && ShizukuManager.hasPermission()) "Authorized" else stringResource(R.string.u_180)
+                    value = if (ShizukuManager.isBinderAvailable() && ShizukuManager.hasPermission()) "Authorized" else stringResource(R.string.dev_not_connected)
                 )
                 DiagnosticItem(
                     label = "Island Geometry",

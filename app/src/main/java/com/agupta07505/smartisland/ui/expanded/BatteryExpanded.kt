@@ -89,15 +89,15 @@ fun BatteryExpanded(
 
     val timeText = remember(pct, visual) {
         if (visual == BatteryVisual.PluggedIn) {
-            context.getString(R.string.u_060)
+            context.getString(R.string.exp_battery_charger_connected)
         } else if (visual == BatteryVisual.PluggedOut) {
-            context.getString(R.string.u_232)
+            context.getString(R.string.exp_battery_running_on_battery)
         } else if (visual == BatteryVisual.Full) {
-            context.getString(R.string.u_043)
+            context.getString(R.string.exp_battery_full)
         } else if (visual == BatteryVisual.Saver) {
-            context.getString(R.string.u_213)
+            context.getString(R.string.exp_battery_power_saver_active)
         } else if (visual == BatteryVisual.Low) {
-            context.getString(R.string.u_068)
+            context.getString(R.string.exp_battery_connect_charger)
         } else {
             val batteryManager = context.getSystemService(Context.BATTERY_SERVICE) as? android.os.BatteryManager
             val remainingMs = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
@@ -148,11 +148,11 @@ fun BatteryExpanded(
             Column {
                 Text(
                     text = notification.title.takeIf { it.isNotBlank() } ?: when (visual) {
-                        BatteryVisual.Saver -> stringResource(R.string.u_042)
-                        BatteryVisual.Low -> stringResource(R.string.u_161)
-                        BatteryVisual.PluggedIn -> stringResource(R.string.u_210)
-                        BatteryVisual.PluggedOut -> stringResource(R.string.u_303)
-                        BatteryVisual.Full -> stringResource(R.string.u_116)
+                        BatteryVisual.Saver -> stringResource(R.string.exp_battery_saver_on)
+                        BatteryVisual.Low -> stringResource(R.string.exp_battery_low)
+                        BatteryVisual.PluggedIn -> stringResource(R.string.exp_battery_plugged_in)
+                        BatteryVisual.PluggedOut -> stringResource(R.string.exp_battery_unplugged)
+                        BatteryVisual.Full -> stringResource(R.string.exp_battery_fully_charged)
                     },
                     color = LocalIslandPalette.current.text,
                     fontWeight = FontWeight.SemiBold,

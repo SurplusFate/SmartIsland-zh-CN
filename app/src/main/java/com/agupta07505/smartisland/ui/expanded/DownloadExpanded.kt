@@ -70,7 +70,7 @@ fun DownloadExpanded(
         com.agupta07505.smartisland.model.TransferState.WAITING -> LocalIslandPalette.current.warning
         else -> baseAccent
     }
-    val badgeLabel = state.badge ?: kind.badge
+    val badgeLabel = state.badgeRes?.let { stringResource(it) } ?: stringResource(kind.badgeRes)
     val containerBadgeBg = accentColor.copy(alpha = 0.2f)
 
     val progressFraction = remember(notification.progress, notification.progressMax) {
@@ -90,12 +90,13 @@ fun DownloadExpanded(
     }
 
     // Strip the duplicate percentage from the subtitle so it shows once, on the right.
-    val cleanSubtitle = remember(notification.text, kind) {
+    val kindBadge = stringResource(kind.badgeRes)
+    val cleanSubtitle = remember(notification.text, kindBadge) {
         notification.text
             .replace(Regex("""\s*[•·-]?\s*\d+%\s*"""), "")
             .replace(Regex("""\s*\d+%\s*[•·-]?\s*"""), "")
             .trim()
-            .ifBlank { "${kind.badge}..." }
+            .ifBlank { "$kindBadge..." }
     }
 
     Column(
@@ -166,7 +167,7 @@ fun DownloadExpanded(
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = notification.title.ifBlank { kind.fallbackTitle },
+                    text = notification.title.ifBlank { stringResource(kind.fallbackTitleRes) },
                     color = LocalIslandPalette.current.text,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -274,7 +275,7 @@ fun DownloadExpanded(
         // Speed / ETA read from the notification, or the measured speed of an estimated card
         val detailLine = listOfNotNull(
             notification.transferDetail.takeIf { it.isNotBlank() },
-            stringResource(R.string.u_094).takeIf { notification.isEstimatedTransfer }
+            stringResource(R.string.exp_download_estimated_from_network_speed).takeIf { notification.isEstimatedTransfer }
         ).joinToString(" · ")
         if (detailLine.isNotBlank()) {
             Text(

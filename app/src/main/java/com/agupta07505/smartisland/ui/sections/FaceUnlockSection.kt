@@ -54,10 +54,10 @@ fun FaceUnlockSection(
     repository: SmartIslandSettingsRepository
 ) {
     val context = LocalContext.current
-    val fuMsgNoPerm = stringResource(R.string.fu_014)
-    val fuMsgNoShell = stringResource(R.string.fu_015)
-    val fuShellCmd = stringResource(R.string.fu_017)
-    val fuLogMsg = stringResource(R.string.fu_018)
+    val fuMsgNoPerm = stringResource(R.string.faceid_error_shizuku_unavailable)
+    val fuMsgNoShell = stringResource(R.string.faceid_state_recording)
+    val fuShellCmd = stringResource(R.string.faceid_logcat_command)
+    val fuLogMsg = stringResource(R.string.faceid_capture_file_name)
     val scope = rememberCoroutineScope()
     var capturing by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
@@ -67,7 +67,7 @@ fun FaceUnlockSection(
     val lastUnlock by UnlockTypeTracker.last.collectAsState()
 
     val saveLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.CreateDocument(stringResource(R.string.fu_001))
+        contract = ActivityResultContracts.CreateDocument(stringResource(R.string.faceid_capture_mime_type))
     ) { uri: Uri? ->
         val text = captureText
         if (uri == null || text == null) return@rememberLauncherForActivityResult
@@ -77,7 +77,7 @@ fun FaceUnlockSection(
                     context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) } != null
                 }.getOrDefault(false)
             }
-            Toast.makeText(context, if (ok) context.getString(R.string.fu_002) else context.getString(R.string.fu_003), Toast.LENGTH_LONG).show()
+            Toast.makeText(context, if (ok) context.getString(R.string.faceid_status_capture_saved) else context.getString(R.string.faceid_status_save_failed), Toast.LENGTH_LONG).show()
         }
     }
 
@@ -90,21 +90,21 @@ fun FaceUnlockSection(
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Text(
-                text = stringResource(R.string.fu_004),
+                text = stringResource(R.string.faceid_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold
             )
             Text(
-                text = stringResource(R.string.fu_005) +
-                    stringResource(R.string.fu_006),
+                text = stringResource(R.string.faceid_note_unlock_trigger_intro) +
+                    stringResource(R.string.faceid_note_shizuku_requirement),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
                 text = lastUnlock?.let {
-                    "Last unlock seen in the log: ${it.type.label}, " +
-                        java.text.DateFormat.getTimeInstance().format(java.util.Date(it.atMillis))
-                } ?: stringResource(R.string.fu_007),
+                    stringResource(R.string.faceid_note_last_unlock, stringResource(it.type.labelRes)) +
+                        " " + java.text.DateFormat.getTimeInstance().format(java.util.Date(it.atMillis))
+                } ?: stringResource(R.string.faceid_note_last_unlock_none),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary
             )
@@ -112,23 +112,23 @@ fun FaceUnlockSection(
                 FilterChip(
                     selected = mode == FaceUnlockMode.FaceOnly,
                     onClick = { scope.launch { repository.setFaceUnlockMode(FaceUnlockMode.FaceOnly.id) } },
-                    label = { Text(stringResource(R.string.fu_008)) }
+                    label = { Text(stringResource(R.string.faceid_trigger_face_unlock_only)) }
                 )
                 FilterChip(
                     selected = mode == FaceUnlockMode.Any,
                     onClick = { scope.launch { repository.setFaceUnlockMode(FaceUnlockMode.Any.id) } },
-                    label = { Text(stringResource(R.string.fu_009)) }
+                    label = { Text(stringResource(R.string.faceid_trigger_any_unlock)) }
                 )
             }
             Text(
-                text = stringResource(R.string.fu_010),
+                text = stringResource(R.string.faceid_action_capture_log),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold
             )
             Text(
-                text = stringResource(R.string.fu_011) +
-                    stringResource(R.string.fu_012) +
-                    stringResource(R.string.fu_013),
+                text = stringResource(R.string.faceid_step_lock_and_unlock) +
+                    stringResource(R.string.faceid_step_app_unlock) +
+                    stringResource(R.string.faceid_step_stop_and_send),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -156,7 +156,7 @@ fun FaceUnlockSection(
                                 }
                             }
                         }
-                    ) { Text(stringResource(R.string.fu_016)) }
+                    ) { Text(stringResource(R.string.faceid_action_start)) }
                 } else {
                     Button(
                         enabled = !busy,
@@ -201,12 +201,12 @@ fun FaceUnlockSection(
                                     "Unlocks: $unlockSummary."
                             }
                         }
-                    ) { Text(stringResource(R.string.fu_019)) }
+                    ) { Text(stringResource(R.string.faceid_action_stop)) }
                 }
                 OutlinedButton(
                     enabled = captureText != null && !capturing,
                     onClick = { saveLauncher.launch("smartisland_face_unlock_capture.txt") }
-                ) { Text(stringResource(R.string.fu_020)) }
+                ) { Text(stringResource(R.string.faceid_action_save_capture)) }
             }
             status?.let {
                 Text(
@@ -225,17 +225,17 @@ internal fun FaceStyleChips(selected: String, onSelect: (String) -> Unit) {
         FilterChip(
             selected = selected == "square_tick",
             onClick = { onSelect("square_tick") },
-            label = { Text(stringResource(R.string.fu_021)) }
+            label = { Text(stringResource(R.string.faceid_mode_expanded)) }
         )
         FilterChip(
             selected = selected != "cutout" && selected != "square_tick",
             onClick = { onSelect("square") },
-            label = { Text(stringResource(R.string.fu_022)) }
+            label = { Text(stringResource(R.string.faceid_mode_mix)) }
         )
         FilterChip(
             selected = selected == "cutout",
             onClick = { onSelect("cutout") },
-            label = { Text(stringResource(R.string.fu_023)) }
+            label = { Text(stringResource(R.string.faceid_mode_cutout)) }
         )
     }
 }

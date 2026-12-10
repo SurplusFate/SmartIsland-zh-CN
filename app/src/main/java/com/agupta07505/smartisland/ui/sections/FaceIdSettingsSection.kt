@@ -59,7 +59,7 @@ fun FaceIdSettingsSection(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = stringResource(R.string.u_107),
+                    text = stringResource(R.string.faceid_fingerprint_animation),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -69,8 +69,8 @@ fun FaceIdSettingsSection(
                 )
             }
             Text(
-                text = stringResource(R.string.u_208) +
-                    stringResource(R.string.u_186),
+                text = stringResource(R.string.faceid_desc_fingerprint_scan_play) +
+                    stringResource(R.string.faceid_desc_fingerprint_off),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -81,7 +81,7 @@ fun FaceIdSettingsSection(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = stringResource(R.string.u_030),
+                    text = stringResource(R.string.faceid_app_face_id),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -91,14 +91,14 @@ fun FaceIdSettingsSection(
                 )
             }
             Text(
-                text = stringResource(R.string.u_209) +
-                    stringResource(R.string.u_318),
+                text = stringResource(R.string.faceid_desc_face_scan_app_lock) +
+                    stringResource(R.string.faceid_desc_face_scan_log_shizuku),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             if (settings.appFaceIdEnabled) {
                 Text(
-                    text = stringResource(R.string.u_032),
+                    text = stringResource(R.string.faceid_app_animation_style),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold
                 )

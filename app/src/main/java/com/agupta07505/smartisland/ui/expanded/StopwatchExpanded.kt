@@ -244,12 +244,12 @@ private fun StopwatchExpandedMiui(
                     "Paused"
                 } else if (lapCount > 1) {
                     "Lap $lapCount"
-                } else if (notifText.isNotBlank() && !notifText.equals(stringResource(R.string.u_267), ignoreCase = true) && !notifText.contains("00:")) {
+                } else if (notifText.isNotBlank() && !notifText.equals(stringResource(R.string.exp_stopwatch), ignoreCase = true) && !notifText.contains("00:")) {
                     notifText
                 } else if (notifTitle.isNotBlank() && !notifTitle.equals("Stopwatch", ignoreCase = true) && !notifTitle.contains("00:")) {
                     notifTitle
                 } else {
-                    stringResource(R.string.u_268)
+                    stringResource(R.string.exp_status_stopwatch_active)
                 }
                 Text(
                     text = subtitle,
@@ -337,7 +337,7 @@ private fun StopwatchExpandedMiui(
             ) {
                 Icon(
                     imageVector = if (isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
-                    contentDescription = if (isPaused) "Resume" else stringResource(R.string.u_194),
+                    contentDescription = if (isPaused) "Resume" else stringResource(R.string.exp_media_pause),
                     tint = Color.Black,
                     modifier = Modifier.size(18.dp)
                 )
@@ -364,7 +364,7 @@ private fun StopwatchExpandedMiui(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Refresh,
-                    contentDescription = stringResource(R.string.u_224),
+                    contentDescription = stringResource(R.string.exp_action_reset),
                     tint = Color(0xFFE4E4E7),
                     modifier = Modifier.size(16.dp)
                 )
@@ -456,12 +456,12 @@ private fun StopwatchExpandedCurrent(
                 val notifTitle = notification?.title.orEmpty()
                 val subtitle = if (isPaused) {
                     "Paused"
-                } else if (notifText.isNotBlank() && !notifText.equals(stringResource(R.string.u_267), ignoreCase = true) && !notifText.contains("00:")) {
+                } else if (notifText.isNotBlank() && !notifText.equals(stringResource(R.string.exp_stopwatch), ignoreCase = true) && !notifText.contains("00:")) {
                     notifText
                 } else if (notifTitle.isNotBlank() && !notifTitle.equals("Stopwatch", ignoreCase = true) && !notifTitle.contains("00:")) {
                     notifTitle
                 } else {
-                    stringResource(R.string.u_268)
+                    stringResource(R.string.exp_status_stopwatch_active)
                 }
                 Text(
                     text = subtitle,

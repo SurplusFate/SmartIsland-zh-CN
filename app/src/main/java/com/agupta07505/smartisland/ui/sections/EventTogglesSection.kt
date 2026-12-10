@@ -179,7 +179,7 @@ fun EventTogglesSection(
             CollapsibleCard(
                 title = stringResource(events.first().groupRes),
                 stateKey = "events_${if (landscape) "land" else "port"}_$group",
-                summary = stringResource(R.string.mi_003, onCount, events.size),
+                summary = stringResource(R.string.preset_count_enabled, onCount, events.size),
                 icon = iconFor(events.first()),
                 initiallyExpanded = groupIndex == 0,
                 searchKeyPrefix = "event.$group.",
@@ -258,17 +258,17 @@ fun EventTogglesSection(
                         val needsLocation = event == IslandEvent.WIFI && !locationGranted
                         val needsLocationSwitch = event == IslandEvent.WIFI && locationGranted && !locationOn
                         val note = when {
-                            needsLocation -> stringResource(R.string.u_311)
-                            needsLocationSwitch -> stringResource(R.string.u_312)
-                            event == IslandEvent.VPN && !settings.allowNetworkChecks -> stringResource(R.string.u_305)
+                            needsLocation -> stringResource(R.string.event_wifi_permission_hint)
+                            needsLocationSwitch -> stringResource(R.string.event_wifi_location_hint)
+                            event == IslandEvent.VPN && !settings.allowNetworkChecks -> stringResource(R.string.event_vpn_location_hint)
                             else -> null
                         }
                         if (note != null) {
                             EventNote(
                                 text = note,
                                 actionLabel = when {
-                                    needsLocation -> stringResource(R.string.u_118)
-                                    needsLocationSwitch -> stringResource(R.string.u_298)
+                                    needsLocation -> stringResource(R.string.event_action_grant)
+                                    needsLocationSwitch -> stringResource(R.string.event_action_turn_on)
                                     else -> null
                                 },
                                 onAction = {
