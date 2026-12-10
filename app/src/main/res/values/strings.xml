@@ -3794,4 +3794,7 @@
     <string name="slider_expanded_width">Card width</string>
     <string name="slider_expanded_max_height">Max card height</string>
     <string name="expanded_width_follows_content">follows content</string>
+    <string name="faceid_state_locked">Locked</string>
+    <string name="faceid_state_unlocked">Unlocked</string>
+    <string name="faceid_error_no_detection_source">Shizuku is needed to tell an unlock happened.</string>
 </resources>

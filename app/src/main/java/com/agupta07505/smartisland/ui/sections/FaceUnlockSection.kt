@@ -47,6 +47,13 @@ import com.agupta07505.smartisland.util.UnlockTypeTracker
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import android.app.KeyguardManager
+import android.content.Context
+import androidx.compose.material3.Surface
+import androidx.compose.foundation.shape.RoundedCornerShape
+import kotlinx.coroutines.delay
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
 
 @Composable
 fun FaceUnlockSection(
@@ -65,6 +72,22 @@ fun FaceUnlockSection(
     var captureText by remember { mutableStateOf<String?>(null) }
     val mode = FaceUnlockMode.fromId(settings.faceUnlockMode)
     val lastUnlock by UnlockTypeTracker.last.collectAsState()
+    // Whether the phone is locked right now. The lock screen is the only reliable source for this.
+    val keyguard = remember(context) {
+        context.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+    }
+    var lockedNow by remember { mutableStateOf(keyguard?.isKeyguardLocked == true) }
+    // Poll the lock state: it changes without the screen telling us.
+    LaunchedEffect(Unit) {
+        while (true) {
+            lockedNow = keyguard?.isKeyguardLocked == true
+            delay(1000)
+        }
+    }
+    val shizukuReady = remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        shizukuReady.value = runCatching { ShizukuManager.isInstalled(context) && ShizukuManager.hasPermission() }.getOrDefault(false)
+    }
 
     val saveLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument(stringResource(R.string.faceid_capture_mime_type))
@@ -100,6 +123,37 @@ fun FaceUnlockSection(
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            // Is the phone locked right now? Without this the user cannot tell whether the island
+            // is showing an unlock that happened or one it missed.
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(6.dp),
+                    color = if (lockedNow) MaterialTheme.colorScheme.errorContainer
+                            else MaterialTheme.colorScheme.secondaryContainer
+                ) {
+                    Text(
+                        text = stringResource(
+                            if (lockedNow) R.string.faceid_state_locked else R.string.faceid_state_unlocked
+                        ),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = if (lockedNow) MaterialTheme.colorScheme.onErrorContainer
+                                else MaterialTheme.colorScheme.onSecondaryContainer,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+                // Can the island tell an unlock happened at all? Face-only mode reads the system's
+                // unlock log, which needs Shizuku; without it the island never sees an unlock.
+                if (mode == FaceUnlockMode.FaceOnly && !shizukuReady.value) {
+                    Text(
+                        text = stringResource(R.string.faceid_error_no_detection_source),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+            }
             Text(
                 text = lastUnlock?.let {
                     stringResource(R.string.faceid_note_last_unlock, stringResource(it.type.labelRes)) +

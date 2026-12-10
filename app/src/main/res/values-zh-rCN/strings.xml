@@ -3796,4 +3796,7 @@
     <string name="slider_expanded_width">卡片宽度</string>
     <string name="slider_expanded_max_height">卡片最大高度</string>
     <string name="expanded_width_follows_content">跟随内容</string>
+    <string name="faceid_state_locked">已锁屏</string>
+    <string name="faceid_state_unlocked">已解锁</string>
+    <string name="faceid_error_no_detection_source">需要 Shizuku 才能判断是否已解锁。</string>
 </resources>
