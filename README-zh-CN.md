@@ -53,6 +53,22 @@ Stopwatch→「停止监视」、Shizuku→「静音」、collapsed→「崩溃�
 - 日志 tag、调试标签、多语言语音关键词表（`PAUSE_WORDS` 等）、日期格式串、
   命令行、品牌名（GitHub / Shizuku / Open-Meteo）**保持原文**。
 
+
+## 分支说明
+
+| 分支 | 内容 |
+|---|---|
+| `main` | 简体中文本地化（纯翻译，不含功能改动） |
+| `feature/adaptive-layout` | 布局预设按屏幕宽度自适应（从上游 v7.6.0 基线出发，不含汉化） |
+
+两条分支互相独立：`main` 只有本地化改动，`feature/adaptive-layout` 只有自适应改动，
+想同时用可以 cherry-pick 或把两个分支合并。
+
+## 字符串资源命名规范
+
+见 [`docs/STRING_RESOURCE_CONVENTION.md`](docs/STRING_RESOURCE_CONVENTION.md)。
+新增或本地化文案时按该规范命名，避免再出现 `u_001` 这类无语义编号。
+
 ## 构建
 
 ```bash
