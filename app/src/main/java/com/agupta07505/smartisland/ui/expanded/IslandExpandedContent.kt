@@ -157,7 +157,7 @@ fun IslandExpandedContent(
                 .onSizeChanged {
                     val measuredHeight = with(density) { it.height.toDp() }
                     if (measuredHeight > 0.dp) {
-                        val clamped = measuredHeight.coerceIn(80.dp, 260.dp)
+                        val clamped = measuredHeight.coerceIn(80.dp, settings.expandedMaxHeightDp.dp)
                         onHeightMeasured(clamped)
                     }
                 }
@@ -356,7 +356,7 @@ fun IslandExpandedContent(
             val nextHeight = (nextHeightRaw?.let { clampHeightForMode(nextNotification, it) }
                 ?: com.agupta07505.smartisland.ui.defaultEstimatedHeightForMode(nextNotification?.mode))
             val fraction = kotlin.math.abs(offsetFraction)
-            (currentPageHeight + (nextHeight - currentPageHeight) * fraction).coerceIn(72.dp, 260.dp)
+            (currentPageHeight + (nextHeight - currentPageHeight) * fraction).coerceIn(72.dp, settings.expandedMaxHeightDp.dp)
         }
         // The gesture supplies the dragged step's height (the shell reads it directly), so nothing here recomposes per frame.
         val stepDrag = LocalStepDrag.current
@@ -465,7 +465,7 @@ fun IslandExpandedContent(
         val shownHeight = when {
             pictureBeside -> pictureIslandStepHeight(fullSize = besideSteps.depth == com.agupta07505.smartisland.model.CardDepth.Picture)
             sideBySide && splitIslandIsPicture[0] -> pictureIslandStepHeight(fullSize = heldBesideFull)
-            sideBySide -> maxOf(targetHeight, siblingPickerHeight(splitPickerSiblings.size, compact = true)).coerceAtMost(260.dp)
+            sideBySide -> maxOf(targetHeight, siblingPickerHeight(splitPickerSiblings.size, compact = true)).coerceAtMost(settings.expandedMaxHeightDp.dp)
             pickerShown -> siblingPickerHeight(pickerSiblings.size)
             else -> targetHeight
         }
@@ -695,7 +695,7 @@ fun IslandExpandedContent(
                         .layout { measurable, constraints ->
                             val naturalPx = shownHeight.roundToPx()
                             val hPx = if (stepDrag.active && stepDrag.heightDp >= 0f) {
-                                (stepDrag.heightDp * density.density).roundToInt().coerceIn(1, 260.dp.roundToPx())
+                                (stepDrag.heightDp * density.density).roundToInt().coerceIn(1, settings.expandedMaxHeightDp.dp.roundToPx())
                             } else naturalPx
                             val placeable = measurable.measure(constraints.copy(minHeight = hPx, maxHeight = hPx))
                             layout(placeable.width, hPx) { placeable.place(0, 0) }

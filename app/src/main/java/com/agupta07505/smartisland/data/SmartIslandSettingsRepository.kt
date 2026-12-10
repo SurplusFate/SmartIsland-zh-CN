@@ -172,6 +172,8 @@ class SmartIslandSettingsRepository(private val context: Context) {
         val IdleOffAfterLongPressLandscape = booleanPreferencesKey("idle_off_after_long_press_landscape")
         val ContentPillSameAsIdle = booleanPreferencesKey("content_pill_same_as_idle")
         val ContentPillMatchCard = booleanPreferencesKey("content_pill_match_card")
+        val ExpandedWidthPercent = floatPreferencesKey("expanded_width_percent")
+        val ExpandedMaxHeightDp = floatPreferencesKey("expanded_max_height_dp")
         val ContentPillWidthPercent = floatPreferencesKey("content_pill_width_percent")
         val IslandExemptApps = stringSetPreferencesKey("island_exempt_apps")
         val IslandExemptAppsLandscape = stringSetPreferencesKey("island_exempt_apps_landscape")
@@ -491,6 +493,8 @@ class SmartIslandSettingsRepository(private val context: Context) {
                 idleOffWhenStored = prefs[Keys.IdleOffWhenStored] ?: defaults.idleOffWhenStored,
                 contentPillSameAsIdle = prefs[Keys.ContentPillSameAsIdle] ?: defaults.contentPillSameAsIdle,
                 contentPillMatchCard = prefs[Keys.ContentPillMatchCard] ?: defaults.contentPillMatchCard,
+                expandedWidthPercent = prefs[Keys.ExpandedWidthPercent] ?: defaults.expandedWidthPercent,
+                expandedMaxHeightDp = prefs[Keys.ExpandedMaxHeightDp] ?: defaults.expandedMaxHeightDp,
                 islandExemptApps = prefs[Keys.IslandExemptApps]
                     ?.filter { it.isNotBlank() && it.length <= MAX_PACKAGE_NAME_LENGTH }?.toSet() ?: defaults.islandExemptApps,
                 islandExemptAppsLandscape = prefs[Keys.IslandExemptAppsLandscape]
@@ -1060,6 +1064,20 @@ class SmartIslandSettingsRepository(private val context: Context) {
             it[Keys.IslandExemptApps] = off + packageName
         }
     }
+    suspend fun setExpandedWidthPercent(value: Float) = editSafely {
+        it[Keys.ExpandedWidthPercent] = value.coerceIn(
+            SmartIslandSettings.MIN_EXPANDED_WIDTH_PERCENT,
+            SmartIslandSettings.MAX_EXPANDED_WIDTH_PERCENT
+        )
+    }
+
+    suspend fun setExpandedMaxHeightDp(value: Float) = editSafely {
+        it[Keys.ExpandedMaxHeightDp] = value.coerceIn(
+            SmartIslandSettings.MIN_EXPANDED_MAX_HEIGHT_DP,
+            SmartIslandSettings.MAX_EXPANDED_MAX_HEIGHT_DP
+        )
+    }
+
     suspend fun setContentPillMatchCard(value: Boolean) = editSafely {
         it[Keys.ContentPillMatchCard] = value
     }

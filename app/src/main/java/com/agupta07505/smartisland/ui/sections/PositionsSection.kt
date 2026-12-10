@@ -88,8 +88,11 @@ fun PositionsSection(
     var localCutoutHeight by remember(settings.cameraCutoutHeight) { mutableFloatStateOf(settings.cameraCutoutHeight) }
     var localCornerRadius by remember(settings.cornerRadius) { mutableFloatStateOf(settings.cornerRadius) }
     var localShadowElevation by remember(settings.shadowElevation) { mutableFloatStateOf(settings.shadowElevation) }
+    var localExpandedWidthPercent by remember(settings.expandedWidthPercent) { mutableFloatStateOf(settings.expandedWidthPercent) }
+    var localExpandedMaxHeight by remember(settings.expandedMaxHeightDp) { mutableFloatStateOf(settings.expandedMaxHeightDp) }
 
     val screenWidthDp = configuration.screenWidthDp.toFloat()
+    val followsContentLabel = stringResource(R.string.expanded_width_follows_content)
     // 预设是「相对默认宽度」的调整：用户在下面把默认宽度改了，预设跟着走（见 PresetGeometry）。
     val centerPreset = PresetGeometry.center(settings.width)
     val widePreset = PresetGeometry.wide(settings.width)
@@ -457,6 +460,45 @@ fun PositionsSection(
                     range = SmartIslandSettings.MIN_HEIGHT..SmartIslandSettings.MAX_HEIGHT,
                     onValueChange = { localHeight = it },
                     onValueChangeFinished = { scope.launch { repository.setHeight(localHeight) } }
+                )
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
+
+                // The expanded card: how wide it is and how tall it may grow.
+                Text(
+                    text = stringResource(R.string.pos_item_expanded_size),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Text(
+                    text = stringResource(R.string.pos_desc_expanded_size),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(bottom = 4.dp)
+                )
+                SliderSettingItem(
+                    label = stringResource(R.string.slider_expanded_width),
+                    value = localExpandedWidthPercent,
+                    range = SmartIslandSettings.MIN_EXPANDED_WIDTH_PERCENT..SmartIslandSettings.MAX_EXPANDED_WIDTH_PERCENT,
+                    suffix = "%",
+                    step = 5f,
+                    // 0 = follow the card's content; otherwise a fixed share of the screen.
+                    valueText = { percent ->
+                        if (percent <= 0f) followsContentLabel
+                        else "${screenWidthDp.toInt() * percent.toInt() / 100} dp"
+                    },
+                    onValueChange = { localExpandedWidthPercent = it },
+                    onValueChangeFinished = { scope.launch { repository.setExpandedWidthPercent(localExpandedWidthPercent) } }
+                )
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
+                SliderSettingItem(
+                    label = stringResource(R.string.slider_expanded_max_height),
+                    value = localExpandedMaxHeight,
+                    range = SmartIslandSettings.MIN_EXPANDED_MAX_HEIGHT_DP..SmartIslandSettings.MAX_EXPANDED_MAX_HEIGHT_DP,
+                    suffix = "dp",
+                    step = 10f,
+                    onValueChange = { localExpandedMaxHeight = it },
+                    onValueChangeFinished = { scope.launch { repository.setExpandedMaxHeightDp(localExpandedMaxHeight) } }
                 )
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
 

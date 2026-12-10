@@ -3791,4 +3791,9 @@
     <string name="content_pill_room_hint">药丸撑到最宽也只能到这么宽：再宽就会超出屏幕（或被拉回屏幕边缘）。</string>
     <string name="content_pill_match_card_title">跟随卡片宽度</string>
     <string name="content_pill_match_card_desc">有卡片时，药丸宽度跟着卡片内容走，长消息能完整显示。</string>
+    <string name="pos_item_expanded_size">展开后的卡片</string>
+    <string name="pos_desc_expanded_size">卡片展开后有多宽、最多能长到多高</string>
+    <string name="slider_expanded_width">卡片宽度</string>
+    <string name="slider_expanded_max_height">卡片最大高度</string>
+    <string name="expanded_width_follows_content">跟随内容</string>
 </resources>

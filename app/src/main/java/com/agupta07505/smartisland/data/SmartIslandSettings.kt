@@ -169,7 +169,16 @@ data class SmartIslandSettings(
      * With a card on it, the pill takes the card's own width instead of a share of its idle width.
      * The card knows how wide its content wants to be; the pill follows it.
      */
-    val contentPillMatchCard: Boolean = false,
+    val contentPillMatchCard: Boolean = true,
+    /**
+     * The expanded card's width as a share of the screen width (portrait). 0 = follow the card's
+     * content; otherwise the card is laid out at this share of the screen.
+     */
+    val expandedWidthPercent: Float = DEFAULT_EXPANDED_WIDTH_PERCENT,
+    /**
+     * The expanded card's maximum height in dp. The card scrolls inside it when its content is taller.
+     */
+    val expandedMaxHeightDp: Float = DEFAULT_EXPANDED_MAX_HEIGHT_DP,
     val contentPillWidthPercent: Float = DEFAULT_CONTENT_PILL_PERCENT,
     /**
      * Landscape: the pill with a card on it against the pill that only carries the idle widgets (the landscape
@@ -586,6 +595,8 @@ data class SmartIslandSettings(
         settingsObj.put("idleOffWhenStored", idleOffWhenStored)
         settingsObj.put("contentPillSameAsIdle", contentPillSameAsIdle)
         settingsObj.put("contentPillMatchCard", contentPillMatchCard)
+        settingsObj.put("expandedWidthPercent", expandedWidthPercent.toDouble())
+        settingsObj.put("expandedMaxHeightDp", expandedMaxHeightDp.toDouble())
         settingsObj.put("islandExemptApps", JSONArray().also { a -> islandExemptApps.forEach { a.put(it) } })
         settingsObj.put("islandExemptAppsLandscape", JSONArray().also { a -> islandExemptAppsLandscape.forEach { a.put(it) } })
         settingsObj.put("islandExemptAppsStatic", JSONArray().also { a -> islandExemptAppsStatic.forEach { a.put(it) } })
@@ -785,6 +796,13 @@ data class SmartIslandSettings(
         const val BACKUP_FORMAT_VERSION = 1
 
         const val MIN_CONTENT_PILL_PERCENT = 100f
+        /** The expanded card follows its content's width (no fixed share of the screen). */
+        const val DEFAULT_EXPANDED_WIDTH_PERCENT = 0f
+        const val MIN_EXPANDED_WIDTH_PERCENT = 0f
+        const val MAX_EXPANDED_WIDTH_PERCENT = 100f
+        const val DEFAULT_EXPANDED_MAX_HEIGHT_DP = 260f
+        const val MIN_EXPANDED_MAX_HEIGHT_DP = 120f
+        const val MAX_EXPANDED_MAX_HEIGHT_DP = 560f
         const val MAX_CONTENT_PILL_PERCENT = 250f
         const val DEFAULT_CONTENT_PILL_PERCENT = 110f
         const val MIN_WIDTH = 76f
@@ -1039,6 +1057,8 @@ data class SmartIslandSettings(
                 idleOffWhenStored = obj.optBoolean("idleOffWhenStored", defaults.idleOffWhenStored),
                 contentPillSameAsIdle = obj.optBoolean("contentPillSameAsIdle", defaults.contentPillSameAsIdle),
                 contentPillMatchCard = obj.optBoolean("contentPillMatchCard", defaults.contentPillMatchCard),
+                expandedWidthPercent = obj.optDouble("expandedWidthPercent", defaults.expandedWidthPercent.toDouble()).toFloat(),
+                expandedMaxHeightDp = obj.optDouble("expandedMaxHeightDp", defaults.expandedMaxHeightDp.toDouble()).toFloat(),
                 islandExemptApps = safeStringSet("islandExemptApps", defaults.islandExemptApps),
                 islandExemptAppsLandscape = safeStringSet("islandExemptAppsLandscape", defaults.islandExemptAppsLandscape),
                 islandExemptAppsStatic = safeStringSet("islandExemptAppsStatic", defaults.islandExemptAppsStatic),

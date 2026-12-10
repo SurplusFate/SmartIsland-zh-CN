@@ -279,7 +279,8 @@ internal fun rememberIslandLayout(
         screenHeightDp = configuration.screenHeightDp.toFloat(),
         pickerSideBySide = pickerSideBySide,
         splitCardWidthDp = if (splitCardWidthDp > 0f) splitCardWidthDp else null,
-        naturalContentWidthDp = if (naturalContentWidthDp > 0f) naturalContentWidthDp else null
+        naturalContentWidthDp = if (naturalContentWidthDp > 0f) naturalContentWidthDp else null,
+        expandedWidthPercent = settings.expandedWidthPercent
     ).dp
     val singleExpandedWidth = calculateExpandedWidth(
         isLandscape = isLandscape,

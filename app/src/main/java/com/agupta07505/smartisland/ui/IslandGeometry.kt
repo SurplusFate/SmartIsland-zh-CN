@@ -83,7 +83,9 @@ internal fun calculateExpandedWidth(
     // Measured natural width of the card island (split layout); null = not measured yet.
     splitCardWidthDp: Float? = null,
     // Measured natural width of the shown card's content (portrait); null = not measured yet.
-    naturalContentWidthDp: Float? = null
+    naturalContentWidthDp: Float? = null,
+    // The user's chosen share of the screen width for the expanded card (portrait); 0 = follow the content.
+    expandedWidthPercent: Float = 0f
 ): Float {
     return if (isLandscape && pickerSideBySide) {
         // Card island (its natural width) + gap + picker island, never wider than the screen
@@ -102,9 +104,18 @@ internal fun calculateExpandedWidth(
         // Upstream used a fixed share of the screen (95%), so a long message wrapped to a narrow
         // column and got cut off — the width never depended on what the card said. Now the card's
         // measured natural width decides, and the screen is the ceiling.
+        //
+        // [expandedWidthPercent] lets the user pin the width to a share of the screen instead
+        // (0 = follow the content).
         val screen = screenWidthDp * ratio
         val natural = naturalContentWidthDp ?: 0f
-        if (natural <= 0f) screen else natural.coerceAtMost(screen).coerceAtLeast(0f)
+        if (expandedWidthPercent > 0f) {
+            screenWidthDp * (expandedWidthPercent / 100f)
+        } else if (natural <= 0f) {
+            screen
+        } else {
+            natural.coerceAtMost(screen).coerceAtLeast(0f)
+        }
     }
 }
 
